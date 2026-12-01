@@ -369,7 +369,8 @@ const FIREBASE_CONFIG = {
 function firebaseAdapter(fs){
   return {
     collection(name){
-      const c = fs.collection(name);
+      const uid = firebase.auth().currentUser ? firebase.auth().currentUser.uid : '_sem_login';
+const c = fs.collection('lojas').doc(uid).collection(name);
       return {
         doc: id => ({
           set: d => c.doc(id).set(d),
