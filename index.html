@@ -10,185 +10,227 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <style>
-/* Visual limpo e neutro: foco em leitura rápida durante o atendimento. */
+/* Martins Padaria v3.0 — visual novo, igual à imagem de referência.
+   Só cores, cantos, espaçamento e tipografia. Nenhuma função mudou. */
 :root{
-  --bg:#1d0b3d; --surface:#2c1357; --ink:#f4eeff; --muted:#bfaee8; --line:#43267a;
-  --brand:#a78bfa; --brand-ink:#1d0b3d; --brand-soft:#3d2170;
-  --novo:#d8c8ff; --novo-bg:#4a2394;
-  --preparo:#f0d9ff; --preparo-bg:#5b2a8f;
-  --pronto:#c4a8ff; --pronto-bg:#3f1d80;
-  --entregue:#bfaee8; --entregue-bg:#33195f;
-  --balcao:#e9d5ff; --balcao-bg:#6b21a8;
+  --bg:#1c0533; --surface:#2b0b4e; --surface-2:#33125e; --ink:#ffffff; --muted:#c9a5f2; --line:#5b2d8f;
+  --brand:#a855f7; --brand-2:#7c3aed; --brand-light:#c084fc; --brand-ink:#ffffff; --brand-soft:#3b1470;
+  --novo:#e9d5ff; --novo-bg:#7e22ce;
+  --preparo:#f5d0fe; --preparo-bg:#9333ea;
+  --pronto:#ddd6fe; --pronto-bg:#6d28d9;
+  --entregue:#d8b4fe; --entregue-bg:#581c87;
+  --balcao:#f0abfc; --balcao-bg:#a21caf;
   --danger:#f9a8d4;
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
-  background:var(--bg); color:var(--ink);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(120% 34% at 50% 0%, #5b21b6 0%, #2a0a4d 55%, transparent 100%),
+    linear-gradient(180deg,#2a0a4d 0%,#1c0533 34%,#150227 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   padding-block:0 110px;
   padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px));
 }
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+:focus-visible{outline:2px solid var(--brand-light);outline-offset:2px}
 
-.notice{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--brand-soft);color:var(--danger);font-weight:600;font-size:14px}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);padding-block:16px 10px}
+.notice{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--brand-soft);color:var(--danger);font-weight:600;font-size:15px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:linear-gradient(180deg,#2a0a4d 0%,rgba(28,5,51,.92) 100%);padding-block:10px 12px;margin-inline:calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px))}
 .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .top-right{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;justify-content:flex-end}
-h1{font-size:20px;margin:0;font-weight:750;letter-spacing:-.01em}
-.count{font-size:13px;color:var(--muted);white-space:nowrap}
-.switch{color:var(--brand);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
-.tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.01em}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.switch{color:var(--brand-light);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+
+/* Cabeçalho da marca, como na imagem: chapéu de chef, Martins branco + Padaria roxo claro, slogan */
+.brand-hero{text-align:center;padding:20px 12px 24px;margin:0 -14px 6px;background:radial-gradient(90% 130% at 50% 0%,#6d28d9 0%,#3b1470 55%,#2a0a4d 100%);border-radius:0 0 32px 32px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand-chef{width:64px;height:52px;margin:0 auto 4px;display:block;color:#fff}
+.brand-title{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.brand-title span{color:var(--brand-light)}
+.brand-slogan{margin:8px 0 0;font-size:14px;font-style:italic;color:#e9d5ff}
+.brand-slogan::before,.brand-slogan::after{content:"—";color:var(--brand-light);margin:0 8px;opacity:.7}
+.brand-mini{display:flex;align-items:center;gap:10px}
+.brand-mini .brand-chef{width:38px;height:30px;margin:0}
+.brand-mini .brand-title{font-size:23px}
+
+.tabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
-.tab .n{background:var(--bg);border-radius:999px;padding:1px 8px;font-size:12px;font-variant-numeric:tabular-nums}
-.tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.tab[aria-selected="true"] .n{background:rgba(29,11,61,.25)}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.tab .n{background:#1c0533;border-radius:999px;padding:1px 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.tab[aria-selected="true"] .n{background:rgba(0,0,0,.25);color:#fff}
 
 .board{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
 @media (min-width:900px){
-  .board{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+  .board{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
   .tabs{display:none}
   .col[hidden]{display:flex!important}
 }
-.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .col.hide-mobile{display:none}
 .col.show-mobile{display:flex}
-.col-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 2px}
-.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+.col-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 2px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:20px;padding:24px;text-align:center;color:var(--muted);font-size:16px}
 
-.order{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.who{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.order{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:16px;min-width:0;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.who{font-weight:700;font-size:19px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
 .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}
-.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge{font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .badge.novo{background:var(--novo-bg);color:var(--novo)}
 .badge.preparo{background:var(--preparo-bg);color:var(--preparo)}
 .badge.pronto{background:var(--pronto-bg);color:var(--pronto)}
 .badge.entregue{background:var(--entregue-bg);color:var(--entregue)}
 .badge.balcao{background:var(--balcao-bg);color:var(--balcao)}
-.items{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.items li{display:flex;gap:8px}
-.items .q{font-weight:700;min-width:34px;font-variant-numeric:tabular-nums}
-.obs{margin:10px 0 0;background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.items{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.items li{display:flex;gap:8px;font-size:17px;line-height:1.35}
+.items .q{font-weight:700;min-width:42px;font-variant-numeric:tabular-nums}
+.obs{margin:12px 0 0;background:var(--brand-soft);color:var(--brand-light);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .obs::before{content:"Obs.: ";font-weight:800}
 .actions{margin-top:12px;display:flex;gap:8px}
-.btn{flex:1;border:0;border-radius:12px;min-height:46px;padding:10px 12px;font-weight:700;font-size:15px}
-.btn.primary{background:var(--brand);color:var(--brand-ink)}
-.btn.pronto-btn{background:var(--brand);color:var(--brand-ink)}
-.btn.preparo-btn{background:var(--pronto);color:var(--brand-ink)}
+.btn{flex:1;border:0;border-radius:16px;min-height:52px;padding:12px 14px;font-weight:700;font-size:17px}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.btn.pronto-btn{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.btn.preparo-btn{background:#c084fc;color:#2a0b4e}
 .btn.done{background:var(--entregue-bg);color:var(--entregue)}
 .btn:disabled{opacity:.5;cursor:default}
-.delivered-note{font-size:13px;color:var(--muted);margin-top:8px}
+.delivered-note{font-size:15px;color:var(--muted);margin-top:8px}
 
 .fab{position:fixed;left:0;right:0;bottom:0;padding:12px max(14px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:5}
-.fab button{width:100%;max-width:640px;margin:0 auto;display:block;border:0;background:var(--brand);color:var(--brand-ink);border-radius:14px;min-height:54px;font-weight:750;font-size:17px;box-shadow:0 6px 18px rgba(109,40,217,.28)}
+.fab button{width:100%;max-width:640px;margin:0 auto;display:block;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:18px;min-height:58px;font-weight:800;font-size:19px;box-shadow:0 8px 22px rgba(147,51,234,.45)}
 
 /* Modal de novo pedido */
-.overlay{position:fixed;inset:0;background:rgba(46,16,101,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.overlay{position:fixed;inset:0;background:rgba(21,2,39,.72);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 @media (min-width:640px){.overlay{align-items:center}}
-.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
-@media (min-width:640px){.sheet{border-radius:18px}}
+.sheet{background:linear-gradient(180deg,#2a0a4d 0%,#1c0533 100%);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;border:1px solid rgba(192,132,252,.25)}
+@media (min-width:640px){.sheet{border-radius:28px}}
 .sheet-head{display:flex;justify-content:space-between;align-items:center}
-.sheet h2{margin:0;font-size:18px}
-.x{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:18px;line-height:1}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
-input.txt,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--ink);min-height:48px}
-textarea{min-height:64px;resize:vertical}
-.idrow{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px}
+.sheet h2{margin:0;font-size:21px}
+.x{border:0;background:#1c0533;width:42px;height:42px;border-radius:50%;font-size:20px;line-height:1;flex:0 0 auto}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:var(--muted)}
+input.txt,textarea{width:100%;border:1px solid var(--line);background:#1c0533;border-radius:16px;padding:12px 14px;font-size:18px;color:var(--ink);min-height:52px}
+textarea{min-height:72px;resize:vertical}
+.idrow{display:flex;justify-content:space-between;align-items:center;background:#1c0533;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
 .idrow strong{font-variant-numeric:tabular-nums;font-size:18px}
-.menu{display:grid;grid-template-columns:1fr;gap:8px}
+
+/* Cabeçalho do Novo pedido, como na imagem: cartão com sacola + "Pedido Nº 01" */
+.np-card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.np-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.np-title{display:flex;align-items:center;gap:10px;min-width:0}
+.np-bag{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:flex;align-items:center;justify-content:center;color:#fff}
+.np-bag svg{width:26px;height:26px}
+.np-title h2{font-size:22px;font-weight:800}
+.np-pill{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:#3b1470;border:1px solid rgba(192,132,252,.35);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;color:#e9d5ff;white-space:nowrap}
+.np-pill svg{width:18px;height:18px}
+.np-pill #new-num{font-variant-numeric:tabular-nums;font-weight:800;color:#fff}
+.field-icon{position:relative}
+.field-icon svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--brand-light);pointer-events:none}
+.field-icon input.txt{padding-left:46px}
+
+.menu{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:480px){.menu{grid-template-columns:1fr 1fr}}
-.mi{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);min-width:0}
-.mi .nm{font-weight:600;overflow-wrap:anywhere}
-.stepper{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.stepper button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:18px;font-weight:700}
-.stepper button.plus{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.stepper span{min-width:26px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:16px 14px;background:linear-gradient(180deg,var(--surface-2),var(--surface));min-width:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mi .nm{font-weight:700;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.stepper{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.stepper button{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--brand);background:transparent;color:#fff;font-size:24px;font-weight:700}
+.stepper button.plus{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent}
+.stepper span{min-width:32px;text-align:center;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
-.summary{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
-.summary ul{margin:6px 0 0;padding-left:18px}
+.chip{border:1px solid var(--line);background:#1c0533;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+.summary{background:#1c0533;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px}
+.summary ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.summary li{display:flex;justify-content:space-between;gap:10px;font-size:16px;padding:2px 0}
 .summary.empty-sum{color:var(--muted)}
-.msg{color:var(--danger);font-size:14px;font-weight:600;min-height:0}
+.summary.empty-sum::before{content:"ⓘ";color:var(--brand-light);font-weight:800;margin-right:8px}
+.msg{color:var(--danger);font-size:15px;font-weight:600;min-height:0}
 .msg.okm{color:var(--ink)}
-.sheet-actions{display:flex;gap:8px;position:sticky;bottom:0;background:var(--surface);padding-top:4px}
-.sheet-actions button{flex:1;min-height:50px;border-radius:12px;border:0;font-weight:750;font-size:15px}
-.sheet-actions .cancel{background:var(--bg);color:var(--ink)}
-.sheet-actions .save{background:var(--brand);color:var(--brand-ink)}
+.sheet-actions{display:flex;gap:8px;position:sticky;bottom:0;background:linear-gradient(180deg,#2a0a4d,#1c0533);padding-top:4px}
+.sheet-actions button{flex:1;min-height:54px;border-radius:16px;border:0;font-weight:750;font-size:17px}
+.sheet-actions .cancel{background:#1c0533;color:var(--ink);border:1px solid var(--line)}
+.sheet-actions .save{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
 .sheet-actions .save:disabled{opacity:.4}
+
+/* Barra de Total + Enviar pedido, como na imagem */
+.total-bar{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:14px 16px}
+.total-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.total-left svg{width:34px;height:34px;color:#fff;flex:0 0 auto}
+.total-left .total-lbl{font-size:15px;color:var(--muted);display:block;line-height:1.2}
+.total-left strong{font-size:28px;color:#fff;line-height:1.1}
+.total-bar .save{flex:1.4;border:0;border-radius:16px;min-height:60px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px}
+.total-bar .save svg{width:24px;height:24px}
+.total-bar .save:disabled{opacity:.4}
+.total-row{display:flex;justify-content:space-between;align-items:center;background:#1c0533;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:18px;font-weight:700}
+.total-row strong{font-size:30px;color:#fff}
 
 /* Tela de produtos */
 .addbox{display:flex;gap:8px;margin-top:14px}
 .addbox input{flex:1;min-width:0}
 .addbox .btn{flex:0 0 auto;min-width:112px;min-height:48px}
-.plist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.prow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap}
-.prow .pname{font-weight:700;overflow-wrap:anywhere;min-width:0;flex:1 1 160px}
+.plist{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.prow{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap}
+.prow .pname{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:anywhere;min-width:0;flex:1 1 160px}
 .prow .pact{display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap}
 .prow input.txt{flex:1 1 180px;min-width:0;min-height:44px}
-.small-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;min-height:38px}
-.small-btn.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.small-btn.danger{background:var(--danger);color:var(--brand-ink);border-color:var(--danger)}
+.small-btn{border:1px solid var(--line);background:#1c0533;color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:700;font-size:16px;min-height:44px}
+.small-btn.on{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.small-btn.danger{background:var(--danger);color:#2a0b4e;border-color:var(--danger)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 /* Tela de entrada */
-#login{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 30% 10%,#3a1656,#1e0b33 70%);font-family:inherit}
+#login{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 0%,#6d28d9,#2a0a4d 55%,#150227 100%);font-family:inherit}
 #login[hidden]{display:none}
-#login .lcard{width:100%;max-width:420px;background:#241040;border:1px solid #3d2663;border-radius:24px;padding:28px 24px}
-#login .lmark{width:56px;height:56px;border-radius:14px;background:#8b5cf6;color:#1e0b33;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+#login .lcard{width:100%;max-width:420px;background:linear-gradient(180deg,#33125e,#241040);border:1px solid rgba(192,132,252,.3);border-radius:28px;padding:28px 24px}
+#login .lmark{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
 #login h1{margin:18px 0 6px;font-size:28px;color:#f3edff}
 #login p{margin:0 0 20px;color:#c3b3e0;font-size:15px}
 #login label{display:block;font-size:14px;font-weight:600;color:#c3b3e0;margin:14px 0 6px}
-#login input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid #3d2663;background:#170a2b;color:#f3edff;font-size:16px}
-#login input:focus{outline:2px solid #a78bfa;border-color:transparent}
-#login button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:16px;background:#a78bfa;color:#1e0b33;font-weight:700;font-size:17px;cursor:pointer}
+#login input{width:100%;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid #3d2663;background:#170a2b;color:#f3edff;font-size:16px}
+#login input:focus{outline:2px solid var(--brand-light);border-color:transparent}
+#login button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 #login .lerr{min-height:20px;margin-top:12px;color:#fca5a5;font-size:14px}
 #login .ldemo{margin-top:18px;padding:14px;border-radius:14px;background:#2d1a4a;color:#c3b3e0;font-size:13px;line-height:1.6}
 /* Preços, totais e exclusão de pedidos entregues */
-.pr{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
-.order-total{margin-top:10px;font-size:15px;font-weight:600;color:var(--muted)}
-.order-total strong{color:var(--brand);font-size:16px}
-.total-big{margin-top:8px;font-size:18px;font-weight:800;color:var(--brand)}
+.pr{color:var(--brand-light);font-weight:600;font-size:15px;white-space:nowrap}
+.order-total{margin-top:12px;font-size:17px;font-weight:600;color:var(--muted)}
+.order-total strong{color:#fff;font-size:21px}
+.total-big{margin-top:8px;font-size:21px;font-weight:800;color:#fff}
 .delivered-row{display:flex;align-items:center;gap:8px;width:100%}
 .delivered-row .delivered-note{flex:1}
-.trash{flex:0 0 auto;width:46px;min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--danger);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.trash{flex:0 0 auto;width:50px;min-height:50px;border:1px solid var(--line);background:#1c0533;color:var(--danger);border-radius:14px;display:flex;align-items:center;justify-content:center}
 /* Novo pedido: tela simples para uma mão */
 .mi-info{display:flex;flex-direction:column;min-width:0;flex:1}
-.mi-info .pr{color:var(--muted);font-size:13px;font-weight:600}
+.mi-info .pr{color:var(--brand-light);font-size:16px;font-weight:600}
 .novo-pedido .menu{grid-template-columns:1fr}
-.novo-pedido .mi{padding:10px 12px}
-.novo-pedido .stepper button{width:44px;height:44px;font-size:20px}
-.novo-pedido .summary ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.novo-pedido .summary li{display:flex;justify-content:space-between;gap:10px}
-.total-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700}
-.total-row strong{font-size:24px;color:var(--brand)}
+.novo-pedido .mi{padding:16px 14px}
+.novo-pedido .stepper button{width:52px;height:52px;font-size:24px}
+.novo-pedido .summary li{font-size:16px;padding:2px 0}
 .novo-pedido textarea{min-height:56px}
 .novo-pedido .sheet-actions{padding-bottom:4px}
 .novo-pedido .sheet-actions .cancel{flex:1}
-.novo-pedido .sheet-actions .save{flex:2;min-height:60px;font-size:18px}
 .delivered-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .delivered-foot .delivered-note{flex:1}
 .numrow{display:flex;align-items:baseline;gap:8px}
 .pnum{font-size:34px;font-weight:800;line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums}
-.plbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.plbl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
 .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
-.hora{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hora{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Martins Padaria v2.0: função por aparelho, balcão e notificações */
+/* Martins Padaria v3.0: função por aparelho, balcão e notificações */
 .rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.role-chip{background:var(--brand);color:var(--brand-ink);font-weight:800;border-radius:999px;padding:6px 12px;font-size:14px}
-.alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:#a78bfa;color:#1d0b3d;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.role-chip{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px}
+.alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .alert-banner button{border:0;background:#1d0b3d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
-#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 30% 10%,#3a1656,#1e0b33 70%)}
+#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 0%,#6d28d9,#2a0a4d 55%,#150227 100%)}
 #rolePicker[hidden]{display:none}
-#rolePicker .lcard{width:100%;max-width:420px;background:#241040;border:1px solid #3d2663;border-radius:24px;padding:28px 24px}
+#rolePicker .lcard{width:100%;max-width:420px;background:linear-gradient(180deg,#33125e,#241040);border:1px solid rgba(192,132,252,.3);border-radius:28px;padding:28px 24px}
 #rolePicker h1{margin:0 0 6px;font-size:26px;color:#f3edff}
 #rolePicker p{margin:0 0 20px;color:#c3b3e0;font-size:15px}
-.role-btn{width:100%;margin-top:10px;padding:16px;border:1px solid #3d2663;border-radius:16px;background:#170a2b;color:#f3edff;font-weight:700;font-size:18px;text-align:left}
+.role-btn{width:100%;margin-top:10px;padding:16px;border:1px solid #3d2663;border-radius:18px;background:#170a2b;color:#f3edff;font-weight:700;font-size:18px;text-align:left}
 .role-btn small{display:block;font-weight:400;color:#c3b3e0;font-size:14px;margin-top:4px}
 /* Legibilidade: letras um pouco maiores em todas as telas */
 body{font-size:16px;line-height:1.5}
@@ -221,19 +263,15 @@ h1{font-size:23px}
 label.f{font-size:15px}
 input.txt,textarea{font-size:18px;min-height:52px}
 textarea{min-height:72px}
-.mi{padding:12px 12px;gap:10px}
-.mi .nm{font-size:18px;line-height:1.3}
-.mi-info .pr{font-size:15px}
-.stepper button{width:42px;height:42px;font-size:21px}
-.stepper span{min-width:32px;font-size:18px}
+.mi{padding:16px 14px;gap:10px}
+.mi .nm{font-size:19px;line-height:1.3}
+.mi-info .pr{font-size:16px}
+.stepper button{width:52px;height:52px;font-size:24px}
+.stepper span{min-width:32px;font-size:22px}
 .summary{font-size:16px;padding:14px 16px}
 .novo-pedido .summary li{font-size:16px;padding:2px 0}
-.total-row{font-size:18px;padding:16px 18px}
-.total-row strong{font-size:30px}
-.total-big{font-size:21px}
 .msg{font-size:15px}
 .sheet-actions button{font-size:17px;min-height:54px}
-.novo-pedido .sheet-actions .save{min-height:64px;font-size:20px}
 .x{width:42px;height:42px;font-size:20px}
 .prow{padding:14px 16px}
 .prow .pname{font-size:18px;line-height:1.3}
@@ -254,11 +292,12 @@ textarea{min-height:72px}
   .who{font-size:17px}
   .items li{font-size:16px}
   .btn{font-size:16px}
-  .novo-pedido .sheet-actions .save{font-size:18px}
+  .total-bar .save{font-size:17px}
 }
+
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4a1e63">
+<meta name="theme-color" content="#2a0a4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Martins Padaria">
 <link rel="icon" href="icon-192.png">
@@ -271,9 +310,12 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <div id="login">
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="lmark">M</div>
-    <h1>Martins Padaria</h1>
-    <p>Entre para acessar o painel de pedidos.</p>
+    <div class="brand-hero" style="margin:-28px -24px 0;border-radius:28px 28px 0 0">
+      <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
+      <h1 class="brand-title" style="font-size:30px">Martins <span>Padaria</span></h1>
+      <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+    </div>
+    <p style="margin-top:18px">Entre para acessar o painel de pedidos.</p>
     <label for="lEmail">E-mail</label>
     <input id="lEmail" type="email" placeholder="seu@email.com" autocomplete="username" required>
     <label for="lPass">Senha</label>
@@ -300,6 +342,11 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- v2.0: escolha da função deste aparelho (Atendente, Chapa ou Balcão) -->
 <div id="rolePicker" hidden>
   <div class="lcard">
+    <div class="brand-hero" style="margin:-28px -24px 18px;border-radius:28px 28px 0 0">
+      <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
+      <h1 class="brand-title" style="font-size:28px">Martins <span>Padaria</span></h1>
+      <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+    </div>
     <h1>Quem está usando este celular?</h1>
     <p>Escolha a função deste aparelho. As três pessoas da mesma padaria usam o mesmo login, mas cada celular tem a sua função.</p>
     <button type="button" class="role-btn" data-funcao="atendente">🧾 Atendente<small>Registra pedidos e acompanha o quadro.</small></button>
@@ -310,9 +357,14 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
+  <div class="brand-hero">
+    <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
+    <h1 class="brand-title">Martins <span>Padaria</span></h1>
+    <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+  </div>
   <div class="top">
     <div class="top-row">
-      <h1>Martins <span style="color:var(--brand)">Padaria</span></h1>
+      <h1>Pedidos</h1>
       <div class="top-right">
         <span class="count" id="count-open">0 em aberto</span>
         <a class="switch" id="link-produtos" href="#produtos">Produtos</a>
@@ -328,16 +380,19 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
   <div class="overlay" id="overlay" hidden>
     <form class="sheet novo-pedido" id="form" role="dialog" aria-modal="true" aria-labelledby="sheet-title" novalidate>
-      <div class="sheet-head">
-        <h2 id="sheet-title">Novo pedido</h2>
-        <button type="button" class="x" id="btn-close" aria-label="Fechar">×</button>
+      <div class="np-card">
+        <div class="np-head">
+          <div class="np-title">
+            <span class="np-bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+            <h2 id="sheet-title">Novo pedido</h2>
+          </div>
+          <span class="np-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg> Pedido Nº&nbsp;<span id="new-num">01</span></span>
+          <button type="button" class="x" id="btn-close" aria-label="Fechar">×</button>
+        </div>
+        <div class="field-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5Z"/></svg>
+          <input class="txt" id="cliente" maxlength="40" autocomplete="off" placeholder="Nome do cliente (opcional)" aria-label="Nome do cliente">
+        </div>
       </div>
-
-      <div class="idrow">
-        <div class="numrow"><span class="pnum" id="new-num">01</span><span class="plbl">PEDIDO</span></div>
-      </div>
-
-      <input class="txt" id="cliente" maxlength="40" autocomplete="off" placeholder="Nome do cliente (opcional)" aria-label="Nome do cliente">
 
       <div class="menu" id="menu"></div>
 
@@ -345,13 +400,17 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
       <textarea id="obs" maxlength="160" placeholder="Observações ou produto que não está na lista" aria-label="Observações"></textarea>
 
-      <div class="total-row"><span>Total</span><strong id="total-val">R$ 0,00</strong></div>
-
       <div class="msg" id="msg" role="status"></div>
+
+      <div class="total-bar">
+        <div class="total-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
+          <div><span class="total-lbl">Total</span><strong id="total-val">R$ 0,00</strong></div>
+        </div>
+        <button type="submit" class="save" id="btn-save" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 11.2 21.5 3.5c.6-.2 1 .4.7 1L16 21.5c-.3.6-1.1.6-1.4 0l-3.9-6.3-6.3-3.9c-.6-.3-.6-1 0-1.4Zm6.2 3.4 2.4 3.9 3.5-10.1-6 6.2Zm3.3-1.6 3.4-3.4"/></svg> Enviar pedido</button>
+      </div>
 
       <div class="sheet-actions">
         <button type="button" class="cancel" id="btn-cancel">Cancelar</button>
-        <button type="submit" class="save" id="btn-save" disabled>Enviar pedido</button>
       </div>
     </form>
   </div>
@@ -361,7 +420,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="chapaView" hidden>
   <div class="top">
     <div class="top-row">
-      <h1>Chapa</h1>
+      <h1><span style="color:var(--brand-light)">Martins Padaria</span> · Chapa</h1>
       <div class="top-right">
         <span class="count" id="chapa-count">0 na fila</span>
         <a class="switch" href="#">← Atendimento</a>
@@ -375,7 +434,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="balcaoView" hidden>
   <div class="top">
     <div class="top-row">
-      <h1>Balcão</h1>
+      <h1><span style="color:var(--brand-light)">Martins Padaria</span> · Balcão</h1>
       <div class="top-right">
         <span class="count" id="balcao-count">0 para entregar</span>
         <a class="switch" href="#">← Atendimento</a>
@@ -389,7 +448,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="prodView" hidden>
   <div class="top">
     <div class="top-row">
-      <h1>Produtos</h1>
+      <h1><span style="color:var(--brand-light)">Martins Padaria</span> · Produtos</h1>
       <div class="top-right">
         <span class="count" id="prod-count">0 produtos</span>
         <a class="switch" href="#">← Atendimento</a>
@@ -478,9 +537,25 @@ if (minhaFuncao && !FUNCOES[minhaFuncao]) minhaFuncao = null;
    'preparo' não notifica ninguém (a chapa já está com o pedido na mão).
    'entregue' também não notifica (o ciclo acabou). */
 const STATUS_PARA_FUNCAO = {novo:'chapa', pronto:'atendente', balcao:'balcao'};
-/* Último status visto de cada pedido, só na memória deste aparelho.
+/* Último status visto de cada pedido, guardado NESTE aparelho (localStorage).
+   v2.2: antes era só na memória — quando fechava e abria o app, o Balcão
+   perdia o que já tinha visto e não apitava para pedidos que chegaram
+   enquanto o app estava fechado. Agora, ao abrir, ele compara com o
+   último status guardado e apita se o pedido mudou há pouco tempo.
    Serve para avisar UMA vez por mudança de status, e não a cada atualização. */
+const STATUS_VISTOS_KEY = 'martins-status-vistos-v2';
 const lastStatusById = new Map();
+try {
+  const salvo = JSON.parse(localStorage.getItem(STATUS_VISTOS_KEY) || '{}');
+  Object.keys(salvo).forEach(id => lastStatusById.set(id, salvo[id]));
+} catch (e) {}
+function salvarStatusVistos(){
+  try {
+    const obj = {};
+    lastStatusById.forEach((v, k) => { obj[k] = v; });
+    localStorage.setItem(STATUS_VISTOS_KEY, JSON.stringify(obj));
+  } catch (e) {}
+}
 
 /* Push em segundo plano / com o app fechado: Firebase Cloud Messaging.
    NÃO invente uma chave aqui. A chave VAPID real vem do Firebase Console
@@ -527,13 +602,20 @@ async function connect(){
        compara o status de cada pedido com o último status visto neste aparelho.
        Só avisa quando o status MUDA (ou quando chega um pedido novo) e só se o
        novo status for relevante para a função DESTE aparelho. Uma vez por mudança. */
-    if (hasLoadedOrders) {
-      nextOrders.forEach(o => {
-        const prev = lastStatusById.get(o.id);
-        if (prev !== o.st) notifyForOrder(o, prev);
-      });
-    }
+    /* v2.2: avisa também na primeira carga, se o pedido mudou enquanto o
+       app estava fechado — mas só se a mudança foi há menos de 15 minutos,
+       para não apitar por pedidos antigos ao abrir o app. */
+    nextOrders.forEach(o => {
+      const prev = lastStatusById.get(o.id);
+      if (prev !== undefined && prev !== o.st) {
+        notifyForOrder(o, prev);
+      } else if (prev === undefined && o.atualizadoEm) {
+        const idadeMin = (Date.now() - new Date(o.atualizadoEm).getTime()) / 60000;
+        if (idadeMin >= 0 && idadeMin < 15) notifyForOrder(o, prev);
+      }
+    });
     nextOrders.forEach(o => lastStatusById.set(o.id, o.st));
+    salvarStatusVistos();
     orders = nextOrders; knownOrderIds = new Set(orders.map(o => o.id)); hasLoadedOrders = true;
     ready = true;
     notice('');
