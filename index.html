@@ -446,7 +446,7 @@ const STATUS = {
   balcao:   {label:'No balcão',  next:'Entregar ao cliente',  btn:'pronto-btn'},
   entregue: {label:'Entregue',   next:null}
 };
-const ORDER_KEYS = ['novo','preparo','pronto','balcao','entregue'];
+const ORDER_KEYS = ['novo','preparo','pronto','balcao'];
 const numDisp = n => String(Number(n) || 0).padStart(2, '0');
 const brl = v => (Number(v) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const totalOf = o => Math.round((o.total != null ? Number(o.total)
