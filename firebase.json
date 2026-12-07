@@ -1,7 +1,1 @@
-{
-  "firestore": { "rules": "firestore.rules" },
-  "hosting": {
-    "public": ".",
-    "ignore": ["firebase.json", "firestore.rules", "README.txt"]
-  }
-}
+{"firestore":{"rules":"firestore.rules"},"functions":[{"codebase":"default","runtime":"nodejs20","source":"functions"}],"hosting":{"ignore":["firebase.json","firestore.rules","README.txt"],"public":"."}}
