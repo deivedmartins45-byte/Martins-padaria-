@@ -8,6 +8,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <style>
 /* Visual limpo e neutro: foco em leitura rápida durante o atendimento. */
 :root{
@@ -17,6 +18,7 @@
   --preparo:#f0d9ff; --preparo-bg:#5b2a8f;
   --pronto:#c4a8ff; --pronto-bg:#3f1d80;
   --entregue:#bfaee8; --entregue-bg:#33195f;
+  --balcao:#e9d5ff; --balcao-bg:#6b21a8;
   --danger:#f9a8d4;
   color-scheme:light;
 }
@@ -49,7 +51,7 @@ h1{font-size:20px;margin:0;font-weight:750;letter-spacing:-.01em}
 
 .board{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
 @media (min-width:900px){
-  .board{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+  .board{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
   .tabs{display:none}
   .col[hidden]{display:flex!important}
 }
@@ -68,6 +70,7 @@ h1{font-size:20px;margin:0;font-weight:750;letter-spacing:-.01em}
 .badge.preparo{background:var(--preparo-bg);color:var(--preparo)}
 .badge.pronto{background:var(--pronto-bg);color:var(--pronto)}
 .badge.entregue{background:var(--entregue-bg);color:var(--entregue)}
+.badge.balcao{background:var(--balcao-bg);color:var(--balcao)}
 .items{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .items li{display:flex;gap:8px}
 .items .q{font-weight:700;min-width:34px;font-variant-numeric:tabular-nums}
@@ -175,6 +178,18 @@ textarea{min-height:64px;resize:vertical}
 .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
 .hora{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
+/* Martins Padaria v2.0: função por aparelho, balcão e notificações */
+.rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.role-chip{background:var(--brand);color:var(--brand-ink);font-weight:800;border-radius:999px;padding:6px 12px;font-size:14px}
+.alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:#a78bfa;color:#1d0b3d;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.alert-banner button{border:0;background:#1d0b3d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 30% 10%,#3a1656,#1e0b33 70%)}
+#rolePicker[hidden]{display:none}
+#rolePicker .lcard{width:100%;max-width:420px;background:#241040;border:1px solid #3d2663;border-radius:24px;padding:28px 24px}
+#rolePicker h1{margin:0 0 6px;font-size:26px;color:#f3edff}
+#rolePicker p{margin:0 0 20px;color:#c3b3e0;font-size:15px}
+.role-btn{width:100%;margin-top:10px;padding:16px;border:1px solid #3d2663;border-radius:16px;background:#170a2b;color:#f3edff;font-weight:700;font-size:18px;text-align:left}
+.role-btn small{display:block;font-weight:400;color:#c3b3e0;font-size:14px;margin-top:4px}
 /* Legibilidade: letras um pouco maiores em todas as telas */
 body{font-size:16px;line-height:1.5}
 h1{font-size:23px}
@@ -271,6 +286,28 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <div class="notice" id="notice" role="status" hidden></div>
 
+<!-- v2.0: função deste aparelho + botão de notificações (visível depois do login) -->
+<div class="rolebar" id="rolebar" hidden>
+  <span class="role-chip" id="role-chip">Função: —</span>
+  <button type="button" class="small-btn" id="btn-notify">🔔 Ativar notificações</button>
+  <button type="button" class="small-btn" id="btn-trocar-funcao">Trocar função</button>
+</div>
+<div class="alert-banner" id="alert-banner" role="alert" hidden>
+  <span id="alert-text"></span>
+  <button type="button" id="alert-close" aria-label="Fechar aviso">×</button>
+</div>
+
+<!-- v2.0: escolha da função deste aparelho (Atendente, Chapa ou Balcão) -->
+<div id="rolePicker" hidden>
+  <div class="lcard">
+    <h1>Quem está usando este celular?</h1>
+    <p>Escolha a função deste aparelho. As três pessoas da mesma padaria usam o mesmo login, mas cada celular tem a sua função.</p>
+    <button type="button" class="role-btn" data-funcao="atendente">🧾 Atendente<small>Registra pedidos e acompanha o quadro.</small></button>
+    <button type="button" class="role-btn" data-funcao="chapa">🍳 Chapa<small>Recebe os pedidos novos e marca como pronto.</small></button>
+    <button type="button" class="role-btn" data-funcao="balcao">🛎️ Balcão<small>Recebe os pedidos prontos e entrega ao cliente.</small></button>
+  </div>
+</div>
+
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
   <div class="top">
@@ -278,8 +315,8 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       <h1>Martins <span style="color:var(--brand)">Padaria</span></h1>
       <div class="top-right">
         <span class="count" id="count-open">0 em aberto</span>
-        <a class="switch" href="#produtos">Produtos</a>
-        <a class="switch" href="#chapa">Chapa →</a>
+        <a class="switch" id="link-produtos" href="#produtos">Produtos</a>
+        <a class="switch" id="link-chapa" href="#chapa">Chapa →</a>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Status dos pedidos" id="tabs"></div>
@@ -334,6 +371,20 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
   <main class="board" id="chapa-list" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></main>
 </div>
 
+<!-- TELA DO BALCÃO v2.0 (só pedidos em 'balcao') -->
+<div id="balcaoView" hidden>
+  <div class="top">
+    <div class="top-row">
+      <h1>Balcão</h1>
+      <div class="top-right">
+        <span class="count" id="balcao-count">0 para entregar</span>
+        <a class="switch" href="#">← Atendimento</a>
+      </div>
+    </div>
+  </div>
+  <main class="board" id="balcao-list" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></main>
+</div>
+
 <!-- TELA DE PRODUTOS (cardápio da padaria) -->
 <div id="prodView" hidden>
   <div class="top">
@@ -386,13 +437,16 @@ const c = fs.collection('lojas').doc(uid).collection(name);
 
 const CHIPS = ['Sem açúcar', 'Retirar no balcão', 'Embalar para viagem', 'Aquecer', 'Sem glúten', 'Sem cebola'];
 
+/* v2.0: novo status 'balcao' entre 'pronto' e 'entregue'.
+   Fluxo: novo -> preparo -> pronto -> balcao -> entregue */
 const STATUS = {
   novo:     {label:'Novo',       next:'Iniciar preparo',      btn:'primary'},
   preparo:  {label:'Em preparo', next:'Marcar como pronto',   btn:'preparo-btn'},
-  pronto:   {label:'Pronto',     next:'Finalizar e entregar', btn:'pronto-btn'},
+  pronto:   {label:'Pronto',     next:'Encaminhar ao balcão', btn:'pronto-btn'},
+  balcao:   {label:'No balcão',  next:'Entregar ao cliente',  btn:'pronto-btn'},
   entregue: {label:'Entregue',   next:null}
 };
-const ORDER_KEYS = ['novo','preparo','pronto','entregue'];
+const ORDER_KEYS = ['novo','preparo','pronto','balcao','entregue'];
 const numDisp = n => String(Number(n) || 0).padStart(2, '0');
 const brl = v => (Number(v) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const totalOf = o => Math.round((o.total != null ? Number(o.total)
@@ -407,7 +461,34 @@ const parsePreco = s => {
 /* Pedido entregue e já pago sai das listas, mas continua salvo no Firestore */
 const isNaLista = (o, k) => o.st === k && !(k === 'entregue' && o.pago === true);
 const TRASH_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
-const FLOW = ['novo','preparo','pronto','entregue'];
+const FLOW = ['novo','preparo','pronto','balcao','entregue'];
+
+/* ---------- Martins Padaria v2.0 ---------- */
+/* Função por aparelho: guardada SÓ neste celular (localStorage).
+   É o uso correto de localStorage aqui — diferente do número do pedido,
+   que precisa ser igual nos dois celulares e por isso vive no Firestore.
+   A função NÃO vai para o Firestore e NÃO é compartilhada entre aparelhos. */
+const FUNCAO_KEY = 'martins-funcao-v2';
+const FUNCOES = {atendente:'Atendente', chapa:'Chapa', balcao:'Balcão'};
+let minhaFuncao = null;
+try { minhaFuncao = localStorage.getItem(FUNCAO_KEY) || null; } catch (e) { minhaFuncao = null; }
+if (minhaFuncao && !FUNCOES[minhaFuncao]) minhaFuncao = null;
+
+/* Para onde vai a notificação quando o pedido muda de status.
+   'preparo' não notifica ninguém (a chapa já está com o pedido na mão).
+   'entregue' também não notifica (o ciclo acabou). */
+const STATUS_PARA_FUNCAO = {novo:'chapa', pronto:'atendente', balcao:'balcao'};
+/* Último status visto de cada pedido, só na memória deste aparelho.
+   Serve para avisar UMA vez por mudança de status, e não a cada atualização. */
+const lastStatusById = new Map();
+
+/* Push em segundo plano / com o app fechado: Firebase Cloud Messaging.
+   NÃO invente uma chave aqui. A chave VAPID real vem do Firebase Console
+   (veja LEIA-PRIMEIRO-v2.md). Enquanto for o texto abaixo, o app continua
+   funcionando com as notificações em primeiro plano e só avisa no console. */
+const VAPID_KEY = 'COLOCAR_A_CHAVE_VAPID_AQUI';
+let messaging = null;
+let fcmToken = null;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -441,7 +522,19 @@ async function connect(){
   db.collection('pedidos').onSnapshot(snap => {
     /* Só mostra na tela o que o servidor confirmou */
     if (snap.metadata && snap.metadata.hasPendingWrites) return;
-    const nextOrders = snap.docs.filter(d => d.exists).map(d => ({...d.data(), id: d.id})); const newOrderArrived = hasLoadedOrders && location.hash === '#chapa' && nextOrders.some(o => o.st === 'novo' && !knownOrderIds.has(o.id)); orders = nextOrders; knownOrderIds = new Set(orders.map(o => o.id)); hasLoadedOrders = true; if (newOrderArrived && 'vibrate' in navigator) navigator.vibrate([250, 100, 250]);
+    const nextOrders = snap.docs.filter(d => d.exists).map(d => ({...d.data(), id: d.id}));
+    /* v2.0 — notificações em primeiro plano (reais, via onSnapshot, não simuladas):
+       compara o status de cada pedido com o último status visto neste aparelho.
+       Só avisa quando o status MUDA (ou quando chega um pedido novo) e só se o
+       novo status for relevante para a função DESTE aparelho. Uma vez por mudança. */
+    if (hasLoadedOrders) {
+      nextOrders.forEach(o => {
+        const prev = lastStatusById.get(o.id);
+        if (prev !== o.st) notifyForOrder(o, prev);
+      });
+    }
+    nextOrders.forEach(o => lastStatusById.set(o.id, o.st));
+    orders = nextOrders; knownOrderIds = new Set(orders.map(o => o.id)); hasLoadedOrders = true;
     ready = true;
     notice('');
     renderAll();
@@ -547,15 +640,176 @@ async function nextNumber() {
 async function setStatus(id, st, extra){
   if (!db || busy.has(id)) return;
   busy.add(id);
-  try { await write(() => colOf('pedidos').doc(id).update({st, ...(extra || {})})); }
+  /* v2.0: registra também quando o pedido mudou de status */
+  try { await write(() => colOf('pedidos').doc(id).update({st, atualizadoEm: new Date().toISOString(), ...(extra || {})})); }
   finally { busy.delete(id); }
+}
+
+/* ---------- v2.0: função por aparelho ---------- */
+function getFuncao(){ return minhaFuncao; }
+function setFuncao(f){
+  if (!FUNCOES[f]) return;
+  minhaFuncao = f;
+  try { localStorage.setItem(FUNCAO_KEY, f); } catch (e) {}
+  document.getElementById('rolePicker').hidden = true;
+  document.getElementById('rolebar').hidden = false;
+  applyFuncao();
+  initMessaging();
+}
+function showRolePicker(){
+  document.getElementById('rolebar').hidden = true;
+  document.getElementById('rolePicker').hidden = false;
+}
+function applyFuncao(){
+  const chip = document.getElementById('role-chip');
+  if (chip) chip.textContent = 'Função: ' + (FUNCOES[minhaFuncao] || '—');
+  const fab = document.querySelector('.fab');
+  const linkProd = document.getElementById('link-produtos');
+  const linkChapa = document.getElementById('link-chapa');
+  /* Atendente: vê tudo. Chapa: sem botão Novo pedido e sem Produtos.
+     Balcão: sem botão Novo pedido e sem Produtos. */
+  const isAtendente = minhaFuncao === 'atendente';
+  if (fab) fab.hidden = !isAtendente;
+  if (linkProd) linkProd.style.display = isAtendente ? '' : 'none';
+  if (linkChapa) linkChapa.style.display = minhaFuncao === 'balcao' ? 'none' : '';
+  /* Direciona a tela inicial de cada função (só se ainda não estiver lá) */
+  if (minhaFuncao === 'chapa' && location.hash !== '#chapa') location.hash = '#chapa';
+  else if (minhaFuncao === 'balcao' && location.hash !== '#balcao') location.hash = '#balcao';
+  else if (minhaFuncao === 'atendente' && (location.hash === '#chapa' || location.hash === '#balcao')) location.hash = '';
+  renderAll();
+}
+
+/* ---------- v2.0: notificações em primeiro plano (reais) ---------- */
+function playBeep(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [0, 0.18].forEach((delay, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = i === 0 ? 880 : 1174;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.15);
+      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.16);
+    });
+  } catch (e) {}
+}
+function showAlertBanner(text){
+  const banner = document.getElementById('alert-banner');
+  const txt = document.getElementById('alert-text');
+  if (!banner || !txt) return;
+  txt.textContent = text;
+  banner.hidden = false;
+  clearTimeout(showAlertBanner._t);
+  showAlertBanner._t = setTimeout(() => { banner.hidden = true; }, 12000);
+}
+function notifyForOrder(o, prevStatus){
+  const destino = STATUS_PARA_FUNCAO[o.st];
+  if (!destino) return;                    /* preparo / entregue: sem aviso */
+  if (minhaFuncao && minhaFuncao !== destino) return; /* não é para este aparelho */
+  const label = STATUS[o.st] ? STATUS[o.st].label : o.st;
+  const text = 'Pedido ' + numDisp(o.num) + ' — ' + label +
+    (o.cliente ? ' (' + o.cliente + ')' : '') +
+    (o.st === 'novo' ? ': chegou um pedido novo!' : o.st === 'pronto' ? ': já pode ir ao balcão!' : ': está no balcão para entregar!');
+  showAlertBanner(text);
+  playBeep();
+  if ('vibrate' in navigator) { try { navigator.vibrate([250, 100, 250]); } catch (e) {} }
+  /* Notificação do navegador (só aparece se a permissão foi concedida) */
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('Martins Padaria', {body: text, tag: 'pedido-' + o.id + '-' + o.st});
+    }
+  } catch (e) {}
+}
+async function pedirPermissaoNotificacao(){
+  try {
+    if (!('Notification' in window)) { notice('Este aparelho não aceita notificações do navegador.'); return; }
+    const perm = await Notification.requestPermission();
+    if (perm === 'granted') { notice(''); showAlertBanner('Notificações ativadas neste aparelho.'); initMessaging(); }
+    else notice('Permissão de notificação negada neste aparelho. Ative nas configurações do navegador.');
+  } catch (e) { notice('Não foi possível pedir a permissão de notificação.'); }
+}
+
+/* ---------- v2.0: FCM — push em segundo plano / com o app fechado ---------- */
+function initMessaging(){
+  if (messaging) return;
+  try {
+    if (!window.firebase || !firebase.messaging || !firebase.messaging.isSupported()) {
+      console.log('[Martins v2] FCM não suportado neste navegador/aparelho. Só notificações em primeiro plano.');
+      return;
+    }
+    if (!VAPID_KEY || VAPID_KEY === 'COLOCAR_A_CHAVE_VAPID_AQUI') {
+      console.log('[Martins v2] Chave VAPID ainda não configurada. Push em segundo plano desligado; notificações em primeiro plano continuam.');
+      return;
+    }
+    messaging = firebase.messaging();
+    messaging.onMessage(payload => {
+      /* Push recebido com o app aberto: usa o mesmo aviso da tela */
+      const data = (payload && payload.data) || {};
+      const num = data.numero ? Number(data.numero) : null;
+      const st = data.status || '';
+      const fake = {num: num || 0, st: st, cliente: data.cliente || '', id: data.pedidoId || 'push'};
+      if (STATUS_PARA_FUNCAO[st]) notifyForOrder(fake, null);
+      else showAlertBanner((payload.notification && payload.notification.title) || 'Martins Padaria: ' + ((payload.notification && payload.notification.body) || 'atualização de pedido.'));
+    });
+    messaging.getToken({vapidKey: VAPID_KEY}).then(async token => {
+      if (!token) return;
+      fcmToken = token;
+      await saveFcmToken(token);
+    }).catch(e => console.log('[Martins v2] Não foi possível obter o token FCM:', e && e.code ? e.code : e));
+  } catch (e) { console.log('[Martins v2] FCM indisponível:', e); }
+}
+async function saveFcmToken(token){
+  /* O token fica DENTRO da loja deste login: lojas/{uid}/dispositivos/{token}.
+     As regras atuais já permitem lojas/{uid}/** para o dono. Outra padaria
+     (outro uid) não lê nem escreve aqui. Não existe coleção global. */
+  try {
+    const user = firebase.auth().currentUser;
+    if (!user || !minhaFuncao) return;
+    await firebase.firestore().collection('lojas').doc(user.uid).collection('dispositivos').doc(token)
+      .set({funcao: minhaFuncao, token: token, atualizadoEm: new Date().toISOString()}, {merge: true});
+  } catch (e) { console.log('[Martins v2] Não foi possível salvar o token do aparelho:', e); }
+}
+
+/* ---------- v2.0: Balcão ---------- */
+function balcaoCard(o){
+  const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
+  const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
+  return `
+    <article class="order" aria-label="${who}">
+      <div class="order-head">
+        <div style="min-width:0">
+          <div class="numrow"><span class="pnum">${numDisp(o.num)}</span><span class="plbl">PEDIDO</span></div>
+          ${o.cliente ? `<div class="who">${esc(o.cliente)}</div>` : ''}
+        </div>
+        <div class="head-right"><span class="badge ${o.st}">${STATUS[o.st].label}</span><span class="hora">${esc(o.hora || '')}</span></div>
+      </div>
+      <ul class="items">${itens}</ul>
+      <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
+      ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
+      <div class="actions"><button class="btn pronto-btn" data-balcao="${o.id}">Entregar ao cliente</button></div>
+    </article>`;
+}
+function renderBalcao(){
+  const list = orders.filter(o => o.st === 'balcao')
+                     .sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.id).localeCompare(String(b.id)));
+  const countEl = document.getElementById('balcao-count');
+  if (countEl) countEl.textContent = list.length + ' para entregar';
+  const box = document.getElementById('balcao-list');
+  if (!box) return;
+  box.innerHTML = !ready
+    ? '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'
+    : list.length
+      ? list.map(balcaoCard).join('')
+      : '<div class="empty" style="grid-column:1/-1">Nenhum pedido no balcão agora.</div>';
 }
 
 /* ---------- Atendimento ---------- */
 function renderTabs(){
   const counts = {};
   ORDER_KEYS.forEach(k => counts[k] = orders.filter(o => isNaLista(o, k)).length);
-  const open = counts.novo + counts.preparo + counts.pronto;
+  const open = counts.novo + counts.preparo + counts.pronto + counts.balcao; /* v2.0: balcão também está em aberto */
   $('#count-open').textContent = open + ' em aberto';
   $('#tabs').innerHTML = ORDER_KEYS.map(k => `
     <button class="tab" role="tab" data-tab="${k}" aria-selected="${k === activeTab}">
@@ -780,6 +1034,15 @@ document.addEventListener('click', async e => {
     else if (o.st === 'preparo') setStatus(o.id, 'pronto');
     return;
   }
+  const b = e.target.closest('[data-balcao]');
+  if (b) {
+    const o = orders.find(x => x.id === b.dataset.balcao);
+    if (!o) return;
+    if (o.st === 'balcao') setStatus(o.id, 'entregue', {hora: nowHora()});
+    return;
+  }
+  const rf = e.target.closest('[data-funcao]');
+  if (rf) { setFuncao(rf.dataset.funcao); return; }
   const t = e.target.closest('[data-tab]');
   if (t) { activeTab = t.dataset.tab; renderAll(); }
 });
@@ -868,7 +1131,9 @@ $('#form').addEventListener('submit', async e => {
     total,
     obs: $('#obs').value.trim(),
     st: 'novo',
-    hora: nowHora()
+    hora: nowHora(),
+    atualizadoEm: new Date().toISOString(),
+    criadoPorFuncao: 'atendente'
   };
   sending = true;
   msgEl.textContent = '';
@@ -887,17 +1152,28 @@ $('#form').addEventListener('submit', async e => {
   }
 });
 
+/* v2.0: botões da barra de função e do aviso na tela */
+document.getElementById('btn-notify').addEventListener('click', pedirPermissaoNotificacao);
+document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
+document.getElementById('alert-close').addEventListener('click', () => { document.getElementById('alert-banner').hidden = true; });
+
 /* ---------- Navegação entre telas ---------- */
 function renderAll(){
-  renderTabs(); renderBoard(); renderChapa(); renderProducts();
+  renderTabs(); renderBoard(); renderChapa(); renderBalcao(); renderProducts();
 }
 
 function applyView(){
-  const h = location.hash;
+  let h = location.hash;
+  /* v2.0: Chapa e Balcão não entram na tela de Produtos; Chapa não abre o Balcão e vice-versa */
+  if (minhaFuncao === 'chapa' && (h === '#produtos' || h === '#balcao')) { location.hash = '#chapa'; return; }
+  if (minhaFuncao === 'balcao' && (h === '#produtos' || h === '#chapa')) { location.hash = '#balcao'; return; }
   const chapa = h === '#chapa';
+  const balcao = h === '#balcao';
   const prod = h === '#produtos';
-  $('#atend').hidden = chapa || prod;
+  $('#atend').hidden = chapa || prod || balcao;
   $('#chapaView').hidden = !chapa;
+  const bv = document.getElementById('balcaoView');
+  if (bv) bv.hidden = !balcao;
   $('#prodView').hidden = !prod;
   if (prod) editingId = null;
   renderAll();
@@ -922,9 +1198,15 @@ applyView();
   auth.onAuthStateChanged(function(user){
     if (user) {
       box.hidden = true;
+      /* v2.0: depois do login, cada aparelho escolhe a sua função.
+         Se já escolheu antes, a função continua guardada neste celular. */
+      if (!minhaFuncao) showRolePicker();
+      else { document.getElementById('rolebar').hidden = false; applyFuncao(); initMessaging(); }
       if (!started) { started = true; connect(); }
     } else {
       box.hidden = false;
+      document.getElementById('rolePicker').hidden = true;
+      document.getElementById('rolebar').hidden = true;
     }
   });
   function msgErro(code){
