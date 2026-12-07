@@ -372,7 +372,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
-  <div class="brand-hero">
+  <div class="brand-hero" id="brand-app">
     <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
     <h1 class="brand-title">Martins <span>Padaria</span></h1>
     <p class="brand-slogan">Sabor e qualidade todo dia!</p>
@@ -1332,6 +1332,24 @@ applyView();
       if (labelDono) labelDono.hidden = false;
     }
   });
+  /* v3.5: você já está logado, então não vê a tela de login para
+     marcar a caixinha. Por isso, dentro do app, toca 5 vezes no
+     título "Martins Padaria" do quadro de pedidos: isso liga o modo
+     do dono neste celular e mostra o botão "Sair". Aí toca em "Sair",
+     e na tela de login a caixinha já aparece marcada. */
+  var toquesApp = 0, ultimoToqueApp = 0;
+  var brandApp = document.getElementById('brand-app');
+  if (brandApp) brandApp.addEventListener('click', function(){
+    var agora = Date.now();
+    if (agora - ultimoToqueApp > 3000) toquesApp = 0;
+    ultimoToqueApp = agora;
+    toquesApp++;
+    if (toquesApp >= 5) {
+      toquesApp = 0;
+      try { localStorage.setItem(LOGIN_SEMPRE_KEY, '1'); } catch (e) {}
+      mostrarSairSeDono();
+    }
+  });
   if (pedirSempre) {
     try { auth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
   }
@@ -1351,6 +1369,7 @@ applyView();
         var donoAgora = false;
         try { donoAgora = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
         labelDono.hidden = !donoAgora;
+        if (chkSempre) chkSempre.checked = donoAgora;
       }
       document.getElementById('rolePicker').hidden = true;
       document.getElementById('rolebar').hidden = true;
