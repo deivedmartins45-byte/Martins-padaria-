@@ -546,8 +546,9 @@ if (minhaFuncao && !FUNCOES[minhaFuncao]) minhaFuncao = null;
 /* Para onde vai a notificação quando o pedido muda de status.
    'preparo' não notifica ninguém (a chapa já está com o pedido na mão).
    'entregue' também não notifica (o ciclo acabou).
-   v3.1: 'pronto' e 'balcao' avisam Balcão E Atendente — o notifyForOrder
-   amplia o destino; este mapa só diz que o status notifica alguém. */
+   v3.2: 'pronto' avisa só a Atendente, que encaminha ao balcão na mão;
+   'balcao' avisa Balcão E Atendente — o notifyForOrder amplia o destino;
+   este mapa só diz que o status notifica alguém. */
 const STATUS_PARA_FUNCAO = {novo:'chapa', pronto:'atendente', balcao:'balcao'};
 /* Último status visto de cada pedido, guardado NESTE aparelho (localStorage).
    v2.2: antes era só na memória — quando fechava e abria o app, o Balcão
@@ -739,20 +740,9 @@ async function setStatus(id, st, extra){
   finally { busy.delete(id); }
 }
 
-/* v3.1: Pronto vai sozinho ao balcão. Quando a Chapa marca como pronto,
-   o pedido aparece na aba Pronto e, 3 segundos depois, vai sozinho para o
-   balcão, sem ninguém precisar tocar em nada e sem esperar a Atendente.
-   Só vai se o pedido ainda estiver em 'pronto' nessa hora — se a Atendente
-   já encaminhou antes, ou o pedido mudou por outro motivo, não duplica
-   nem volta. Se a Chapa fechar o app nesses 3 segundos, o pedido fica em
-   Pronto e a Atendente pode encaminhar pelo botão "Encaminhar ao balcão". */
-function agendarIdaAoBalcao(id){
-  setTimeout(() => {
-    const o = orders.find(x => x.id === id);
-    if (!o || o.st !== 'pronto') return;
-    setStatus(id, 'balcao');
-  }, 3000);
-}
+/* v3.2: Pronto volta para a Atendente. Quando a Chapa marca como pronto,
+   o pedido fica na aba Pronto até a Atendente tocar em
+   "Encaminhar ao balcão". Não vai mais sozinho ao balcão. */
 
 /* ---------- v2.0: função por aparelho ---------- */
 function getFuncao(){ return minhaFuncao; }
@@ -814,11 +804,9 @@ function showAlertBanner(text){
   showAlertBanner._t = setTimeout(() => { banner.hidden = true; }, 12000);
 }
 function notifyForOrder(o, prevStatus){
-  /* v3.1: 'pronto' e 'balcao' avisam o Balcão E a Atendente. O Pronto voltou
-     a aparecer no quadro, mas ninguém precisa encaminhar: o pedido vai
-     sozinho ao balcão em poucos segundos, então o Balcão já precisa saber
-     quando fica pronto, e a Atendente também. */
-  const destinos = (o.st === 'balcao' || o.st === 'pronto') ? ['balcao', 'atendente'] : [STATUS_PARA_FUNCAO[o.st]];
+  /* v3.2: 'pronto' avisa só a Atendente, que encaminha ao balcão na mão.
+     'balcao' avisa o Balcão e a Atendente. */
+  const destinos = o.st === 'balcao' ? ['balcao', 'atendente'] : [STATUS_PARA_FUNCAO[o.st]];
   if (!destinos[0]) return;                    /* preparo / entregue: sem aviso */
   if (minhaFuncao && !destinos.includes(minhaFuncao)) return; /* não é para este aparelho */
   const label = STATUS[o.st] ? STATUS[o.st].label : o.st;
@@ -1144,7 +1132,7 @@ document.addEventListener('click', async e => {
     const o = orders.find(x => x.id === c.dataset.chapa);
     if (!o) return;
     if (o.st === 'novo') setStatus(o.id, 'preparo');
-    else if (o.st === 'preparo') { setStatus(o.id, 'pronto'); agendarIdaAoBalcao(o.id); } /* v3.1: Chapa marca pronto (aparece na aba Pronto) e o pedido vai sozinho ao balcão em 3 segundos, sem esperar a Atendente */
+    else if (o.st === 'preparo') { setStatus(o.id, 'pronto'); } /* v3.2: Chapa marca pronto e o pedido fica na aba Pronto, esperando a Atendente encaminhar ao balcão */
     return;
   }
   const b = e.target.closest('[data-balcao]');
