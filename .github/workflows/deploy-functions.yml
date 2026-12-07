@@ -1,0 +1,48 @@
+name: Publicar função na nuvem (Martins Padaria)
+
+# Publica a Cloud Function (o push com a aba fechada) sem precisar de computador.
+# Roda sozinho quando um destes arquivos muda no GitHub, ou quando você toca
+# em "Run workflow" na aba Actions do repositório.
+#
+# Segredo necessário no GitHub (Settings > Secrets and variables > Actions):
+#   FIREBASE_SERVICE_ACCOUNT = o conteúdo do arquivo JSON gerado em
+#   Firebase Console > Configurações do projeto > Contas de serviço >
+#   "Gerar nova chave privada". Nunca cole essa chave no chat e nunca
+#   suba o arquivo JSON para o repositório — só no segredo do GitHub.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "functions/**"
+      - "firebase.json"
+      - ".github/workflows/deploy-functions.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Entrar no Google com a chave do Firebase
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Instalar o Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Instalar o que a função precisa
+        working-directory: ./functions
+        run: npm install
+
+      - name: Publicar só a função na nuvem
+        run: firebase deploy --only functions --project martins-padaria --non-interactive
