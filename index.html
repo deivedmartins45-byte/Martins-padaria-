@@ -68,7 +68,7 @@ h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.01em}
 
 .board{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
 @media (min-width:900px){
-  .board{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .board{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start} /* v3.1: 4 colunas, uma por aba (Novo, Em preparo, Pronto, No balcão) */
   .tabs{display:none}
   .col[hidden]{display:flex!important}
 }
@@ -156,14 +156,23 @@ textarea{min-height:72px;resize:vertical}
 .sheet-actions .save{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
 .sheet-actions .save:disabled{opacity:.4}
 
-/* Barra de Total + Enviar pedido, como na imagem */
-.total-bar{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:14px 16px}
-.total-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-.total-left svg{width:34px;height:34px;color:#fff;flex:0 0 auto}
-.total-left .total-lbl{font-size:15px;color:var(--muted);display:block;line-height:1.2}
-.total-left strong{font-size:28px;color:#fff;line-height:1.1}
-.total-bar .save{flex:1.4;border:0;border-radius:16px;min-height:60px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px}
-.total-bar .save svg{width:24px;height:24px}
+/* Barra de Total + Enviar pedido, como na imagem.
+   v3.1: o botão estava grande demais e cortava o Total em celular estreito
+   (~360px). Botão menor, Total com fonte menor e sem quebrar linha, para
+   os dois caberem lado a lado sem cortar o valor. */
+.total-bar{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:12px}
+.total-left{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0}
+.total-left svg{width:28px;height:28px;color:#fff;flex:0 0 auto}
+.total-left .total-lbl{font-size:13px;color:var(--muted);display:block;line-height:1.2}
+.total-left strong{font-size:22px;color:#fff;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total-bar .save{flex:0 1 auto;border:0;border-radius:14px;min-height:52px;padding:10px 14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.total-bar .save svg{width:20px;height:20px;flex:0 0 auto}
+@media (max-width:380px){
+  .total-bar{gap:8px;padding:10px}
+  .total-left svg{width:26px;height:26px}
+  .total-left strong{font-size:20px}
+  .total-bar .save{font-size:15px;padding:10px 12px;min-height:48px}
+}
 .total-bar .save:disabled{opacity:.4}
 .total-row{display:flex;justify-content:space-between;align-items:center;background:#1c0533;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:18px;font-weight:700}
 .total-row strong{font-size:30px;color:#fff}
@@ -292,7 +301,8 @@ textarea{min-height:72px}
   .who{font-size:17px}
   .items li{font-size:16px}
   .btn{font-size:16px}
-  .total-bar .save{font-size:17px}
+  .total-bar .save{font-size:15px}
+  .total-left strong{font-size:20px}
 }
 
 </style>
@@ -505,7 +515,7 @@ const STATUS = {
   balcao:   {label:'No balcão',  next:'Entregar ao cliente',  btn:'pronto-btn'},
   entregue: {label:'Entregue',   next:null}
 };
-const ORDER_KEYS = ['novo','preparo','balcao'];
+const ORDER_KEYS = ['novo','preparo','pronto','balcao']; /* v3.1: aba Pronto de volta, visível no quadro */
 const numDisp = n => String(Number(n) || 0).padStart(2, '0');
 const brl = v => (Number(v) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const totalOf = o => Math.round((o.total != null ? Number(o.total)
@@ -535,7 +545,9 @@ if (minhaFuncao && !FUNCOES[minhaFuncao]) minhaFuncao = null;
 
 /* Para onde vai a notificação quando o pedido muda de status.
    'preparo' não notifica ninguém (a chapa já está com o pedido na mão).
-   'entregue' também não notifica (o ciclo acabou). */
+   'entregue' também não notifica (o ciclo acabou).
+   v3.1: 'pronto' e 'balcao' avisam Balcão E Atendente — o notifyForOrder
+   amplia o destino; este mapa só diz que o status notifica alguém. */
 const STATUS_PARA_FUNCAO = {novo:'chapa', pronto:'atendente', balcao:'balcao'};
 /* Último status visto de cada pedido, guardado NESTE aparelho (localStorage).
    v2.2: antes era só na memória — quando fechava e abria o app, o Balcão
@@ -727,6 +739,21 @@ async function setStatus(id, st, extra){
   finally { busy.delete(id); }
 }
 
+/* v3.1: Pronto vai sozinho ao balcão. Quando a Chapa marca como pronto,
+   o pedido aparece na aba Pronto e, 3 segundos depois, vai sozinho para o
+   balcão, sem ninguém precisar tocar em nada e sem esperar a Atendente.
+   Só vai se o pedido ainda estiver em 'pronto' nessa hora — se a Atendente
+   já encaminhou antes, ou o pedido mudou por outro motivo, não duplica
+   nem volta. Se a Chapa fechar o app nesses 3 segundos, o pedido fica em
+   Pronto e a Atendente pode encaminhar pelo botão "Encaminhar ao balcão". */
+function agendarIdaAoBalcao(id){
+  setTimeout(() => {
+    const o = orders.find(x => x.id === id);
+    if (!o || o.st !== 'pronto') return;
+    setStatus(id, 'balcao');
+  }, 3000);
+}
+
 /* ---------- v2.0: função por aparelho ---------- */
 function getFuncao(){ return minhaFuncao; }
 function setFuncao(f){
@@ -787,9 +814,11 @@ function showAlertBanner(text){
   showAlertBanner._t = setTimeout(() => { banner.hidden = true; }, 12000);
 }
 function notifyForOrder(o, prevStatus){
-  /* v2.1: 'balcao' avisa o Balcão E a Atendente, porque a Chapa já manda
-     direto ao balcão, sem esperar a Atendente encaminhar. */
-  const destinos = o.st === 'balcao' ? ['balcao', 'atendente'] : [STATUS_PARA_FUNCAO[o.st]];
+  /* v3.1: 'pronto' e 'balcao' avisam o Balcão E a Atendente. O Pronto voltou
+     a aparecer no quadro, mas ninguém precisa encaminhar: o pedido vai
+     sozinho ao balcão em poucos segundos, então o Balcão já precisa saber
+     quando fica pronto, e a Atendente também. */
+  const destinos = (o.st === 'balcao' || o.st === 'pronto') ? ['balcao', 'atendente'] : [STATUS_PARA_FUNCAO[o.st]];
   if (!destinos[0]) return;                    /* preparo / entregue: sem aviso */
   if (minhaFuncao && !destinos.includes(minhaFuncao)) return; /* não é para este aparelho */
   const label = STATUS[o.st] ? STATUS[o.st].label : o.st;
@@ -1115,7 +1144,7 @@ document.addEventListener('click', async e => {
     const o = orders.find(x => x.id === c.dataset.chapa);
     if (!o) return;
     if (o.st === 'novo') setStatus(o.id, 'preparo');
-    else if (o.st === 'preparo') setStatus(o.id, 'balcao'); /* v2.1: pronto vai direto ao balcão, sem esperar a Atendente encaminhar */
+    else if (o.st === 'preparo') { setStatus(o.id, 'pronto'); agendarIdaAoBalcao(o.id); } /* v3.1: Chapa marca pronto (aparece na aba Pronto) e o pedido vai sozinho ao balcão em 3 segundos, sem esperar a Atendente */
     return;
   }
   const b = e.target.closest('[data-balcao]');
