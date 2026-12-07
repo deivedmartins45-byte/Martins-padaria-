@@ -202,6 +202,9 @@ textarea{min-height:72px;resize:vertical}
 #login input:focus{outline:2px solid var(--brand-light);border-color:transparent}
 #login button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 #login .lerr{min-height:20px;margin-top:12px;color:#fca5a5;font-size:14px}
+#login .lcheck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:#c3b3e0;font-size:14px;line-height:1.4;cursor:pointer}
+#login .lcheck input{width:auto;margin-top:3px;accent-color:#a855f7}
+#login .lcheck small{display:block;color:#9d8bc0;font-size:12px}
 #login .ldemo{margin-top:18px;padding:14px;border-radius:14px;background:#2d1a4a;color:#c3b3e0;font-size:13px;line-height:1.6}
 /* Preços, totais e exclusão de pedidos entregues */
 .pr{color:var(--brand-light);font-weight:600;font-size:15px;white-space:nowrap}
@@ -320,7 +323,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <div id="login">
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="brand-hero" style="margin:-28px -24px 0;border-radius:28px 28px 0 0">
+    <div class="brand-hero" id="brand-login" style="margin:-28px -24px 0;border-radius:28px 28px 0 0">
       <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
       <h1 class="brand-title" style="font-size:30px">Martins <span>Padaria</span></h1>
       <p class="brand-slogan">Sabor e qualidade todo dia!</p>
@@ -330,6 +333,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
     <input id="lEmail" type="email" placeholder="seu@email.com" autocomplete="username" required>
     <label for="lPass">Senha</label>
     <input id="lPass" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+    <label class="lcheck" id="lcheck-dono" for="lSempreLogin" hidden><input type="checkbox" id="lSempreLogin"> <span>Pedir login sempre neste celular<small>Só neste celular. Os outros continuam entrando direto.</small></span></label>
     <button type="submit">Entrar no sistema →</button>
     <div class="lerr" id="lErr"></div>
     
@@ -343,6 +347,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
   <span class="role-chip" id="role-chip">Função: —</span>
   <button type="button" class="small-btn" id="btn-notify">🔔 Ativar notificações</button>
   <button type="button" class="small-btn" id="btn-trocar-funcao">Trocar função</button>
+  <button type="button" class="small-btn" id="btn-sair" hidden>Sair</button>
 </div>
 <div class="alert-banner" id="alert-banner" role="alert" hidden>
   <span id="alert-text"></span>
@@ -1296,9 +1301,45 @@ applyView();
   }
   if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
   var auth = firebase.auth();
+  /* v3.4: funções do dono ESCONDIDAS por padrão — só aparecem no
+     celular do dono. Na tela de login, toca 5 vezes no desenho/título
+     "Martins Padaria" para mostrar a caixinha. O botão "Sair" só
+     aparece dentro do app se este celular já estiver no modo do dono.
+     Nos outros celulares não aparece nada disso: só o login normal. */
+  var LOGIN_SEMPRE_KEY = 'martins-login-sempre-v3';
+  var pedirSempre = false;
+  try { pedirSempre = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
+  var chkSempre = document.getElementById('lSempreLogin');
+  var labelDono = document.getElementById('lcheck-dono');
+  if (chkSempre) chkSempre.checked = pedirSempre;
+  if (labelDono) labelDono.hidden = !pedirSempre;
+  var btnSair = document.getElementById('btn-sair');
+  function mostrarSairSeDono(){
+    var dono = false;
+    try { dono = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
+    if (btnSair) btnSair.hidden = !dono;
+  }
+  mostrarSairSeDono();
+  var toquesLogo = 0, ultimoToqueLogo = 0;
+  var brandLogin = document.getElementById('brand-login');
+  if (brandLogin) brandLogin.addEventListener('click', function(){
+    var agora = Date.now();
+    if (agora - ultimoToqueLogo > 3000) toquesLogo = 0;
+    ultimoToqueLogo = agora;
+    toquesLogo++;
+    if (toquesLogo >= 5) {
+      toquesLogo = 0;
+      if (labelDono) labelDono.hidden = false;
+    }
+  });
+  if (pedirSempre) {
+    try { auth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
+  }
+  if (btnSair) btnSair.addEventListener('click', function(){ auth.signOut(); });
   auth.onAuthStateChanged(function(user){
     if (user) {
       box.hidden = true;
+      mostrarSairSeDono();
       /* v2.0: depois do login, cada aparelho escolhe a sua função.
          Se já escolheu antes, a função continua guardada neste celular. */
       if (!minhaFuncao) showRolePicker();
@@ -1306,6 +1347,11 @@ applyView();
       if (!started) { started = true; connect(); }
     } else {
       box.hidden = false;
+      if (labelDono) {
+        var donoAgora = false;
+        try { donoAgora = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
+        labelDono.hidden = !donoAgora;
+      }
       document.getElementById('rolePicker').hidden = true;
       document.getElementById('rolebar').hidden = true;
     }
@@ -1321,8 +1367,17 @@ applyView();
     ev.preventDefault();
     var email = document.getElementById("lEmail").value.trim();
     var senha = document.getElementById("lPass").value;
+    var sempre = chkSempre && chkSempre.checked;
+    try {
+      if (sempre) localStorage.setItem(LOGIN_SEMPRE_KEY, '1');
+      else localStorage.removeItem(LOGIN_SEMPRE_KEY);
+    } catch (e) {}
+    var persistencia = sempre
+      ? firebase.auth.Auth.Persistence.SESSION
+      : firebase.auth.Auth.Persistence.LOCAL;
     err.textContent = "Entrando...";
-    auth.signInWithEmailAndPassword(email, senha)
+    auth.setPersistence(persistencia)
+      .then(function(){ return auth.signInWithEmailAndPassword(email, senha); })
       .then(function(){ err.textContent = ""; })
       .catch(function(e){ err.textContent = msgErro(e && e.code); });
   });
