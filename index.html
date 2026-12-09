@@ -12,6 +12,10 @@
 <style>
 /* Martins Padaria v3.0 — visual novo, igual à imagem de referência.
    Só cores, cantos, espaçamento e tipografia. Nenhuma função mudou. */
+/* Versão simples + pagamento: no Novo pedido a Atendente marca Pix, Débito,
+   Crédito ou Dinheiro e fica verde com ✓. O pagamento marcado fica salvo no
+   pedido e aparece só ele, verde, no cartão — no Balcão, bem grande no topo.
+   Pedido sem pagamento marcado mostra só "Pagamento não marcado". */
 :root{
   --bg:#1c0533; --surface:#2b0b4e; --surface-2:#33125e; --ink:#ffffff; --muted:#c9a5f2; --line:#5b2d8f;
   --brand:#a855f7; --brand-2:#7c3aed; --brand-light:#c084fc; --brand-ink:#ffffff; --brand-soft:#3b1470;
@@ -210,6 +214,36 @@ textarea{min-height:72px;resize:vertical}
 .pr{color:var(--brand-light);font-weight:600;font-size:15px;white-space:nowrap}
 .order-total{margin-top:12px;font-size:17px;font-weight:600;color:var(--muted)}
 .order-total strong{color:#fff;font-size:21px}
+
+/* Versão simples: pagamento no cartão do pedido — uma linha só, sem empilhar.
+   Só o pagamento marcado aparece, verde com ✓. */
+.pagamento-linha{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.pag-rotulo{color:var(--muted);font-weight:700;white-space:nowrap}
+.pag-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;border:1px solid var(--line);background:var(--brand-soft);color:var(--ink)}
+.pag-pill svg{width:16px;height:16px;flex:0 0 auto}
+.pag-pill.escolhido{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-color:transparent}
+.pag-pago{color:#4ade80;font-weight:800;font-size:13px;white-space:nowrap}
+.pag-opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.pag-opcao{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 6px;font-weight:700;font-size:14px;white-space:nowrap}
+.pag-opcao svg{width:17px;height:17px;flex:0 0 auto}
+.pag-opcao[aria-pressed="true"]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-color:transparent;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(22,163,74,.55)}
+.pag-opcao[aria-pressed="true"]::before{content:"\2713";font-weight:800}
+/* Versão simples: pedido sem pagamento marcado — nunca mostrar os 4 meios juntos */
+.pag-pill.nao-marcado{background:transparent;border:2px dashed #f59e0b;color:#fde68a}
+.pag-titulo{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 8px}
+@media (max-width:380px){.pag-opcao{font-size:13px;padding:9px 4px}}
+/* Versão simples: pagamento em destaque no Balcão — selo grande no topo do cartão,
+   para a mulher do balcão já saber e não precisar perguntar débito,
+   crédito ou dinheiro. Uma linha só, limpo, sem tapar total nem botão. */
+.pag-destaque{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.45)}
+.pag-destaque svg{width:30px;height:30px;flex:0 0 auto}
+.pag-destaque-texto{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
+.pag-destaque-rotulo{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.pag-destaque-nome{font-size:24px;font-weight:800;white-space:nowrap}
+.pag-destaque-pago{flex:0 0 auto;font-size:14px;font-weight:800;background:rgba(0,0,0,.25);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pag-destaque.sem-pagamento{background:transparent;border:2px dashed #f59e0b;color:#fde68a;box-shadow:none}
+.pag-destaque.sem-pagamento .pag-destaque-nome{font-size:20px;white-space:normal}
+@media (max-width:380px){.pag-destaque-nome{font-size:22px}.pag-destaque.sem-pagamento .pag-destaque-nome{font-size:18px}}
 .total-big{margin-top:8px;font-size:21px;font-weight:800;color:#fff}
 .delivered-row{display:flex;align-items:center;gap:8px;width:100%}
 .delivered-row .delivered-note{flex:1}
@@ -414,6 +448,16 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
       <textarea id="obs" maxlength="160" placeholder="Observações ou produto que não está na lista" aria-label="Observações"></textarea>
 
+      <div>
+        <p class="pag-titulo">Pagamento</p>
+        <div class="pag-opcoes" id="pag-opcoes" role="group" aria-label="Pagamento do pedido">
+          <button type="button" class="pag-opcao" data-pag="pix" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7 7-7 7-7-7 7-7zm0 4.2L8.2 10 12 13.8 15.8 10 12 7.2z"/></svg>Pix</button>
+          <button type="button" class="pag-opcao" data-pag="debito" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Débito</button>
+          <button type="button" class="pag-opcao" data-pag="credito" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M6 15h4"/></svg>Crédito</button>
+          <button type="button" class="pag-opcao" data-pag="dinheiro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Dinheiro</button>
+        </div>
+      </div>
+
       <div class="msg" id="msg" role="status"></div>
 
       <div class="total-bar">
@@ -534,6 +578,32 @@ const parsePreco = s => {
 /* Pedido entregue e já pago sai das listas, mas continua salvo no Firestore */
 const isNaLista = (o, k) => o.st === k && !(k === 'entregue' && o.pago === true);
 const TRASH_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
+/* Versão simples: pagamento do pedido (copiado da v13.6/v3.8). No Novo pedido a
+   Atendente marca Pix, Débito, Crédito ou Dinheiro e fica verde com ✓. No cartão
+   mostra só o pagamento marcado; sem marcação, mostra só "Pagamento não
+   marcado" — nunca os 4 meios juntos. */
+const PAGAMENTOS = {
+  pix: {label:'Pix', icone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7 7-7 7-7-7 7-7zm0 4.2L8.2 10 12 13.8 15.8 10 12 7.2z"/></svg>'},
+  debito: {label:'Débito', icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>'},
+  credito: {label:'Crédito', icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M6 15h4"/></svg>'},
+  dinheiro: {label:'Dinheiro', icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>'}
+};
+const pagamentoDe = o => {
+  const k = String((o && o.pagamento) || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return PAGAMENTOS[k] ? k : null;
+};
+function pagamentoHtml(o){
+  const k = pagamentoDe(o);
+  if (k) return `<div class="pagamento-linha"><span class="pag-rotulo">Pagamento:</span><span class="pag-pill escolhido">${PAGAMENTOS[k].icone}\u2713 ${PAGAMENTOS[k].label}</span>${o.pago ? '<span class="pag-pago">\u2713 Pago</span>' : ''}</div>`;
+  return `<div class="pagamento-linha"><span class="pag-pill nao-marcado">Pagamento não marcado</span></div>`;
+}
+/* Versão simples: pagamento em destaque só no Balcão — selo grande no topo do cartão,
+   para a mulher do balcão já saber e não precisar perguntar. */
+function pagamentoDestaque(o){
+  const k = pagamentoDe(o);
+  if (k) return `<div class="pag-destaque"><span aria-hidden="true">${PAGAMENTOS[k].icone}</span><span class="pag-destaque-texto"><span class="pag-destaque-rotulo">Pagamento</span><span class="pag-destaque-nome">\u2713 ${PAGAMENTOS[k].label}</span></span>${o.pago ? '<span class="pag-destaque-pago">\u2713 Pago</span>' : ''}</div>`;
+  return `<div class="pag-destaque sem-pagamento"><span class="pag-destaque-texto"><span class="pag-destaque-rotulo">Pagamento</span><span class="pag-destaque-nome">Pagamento não marcado</span></span></div>`;
+}
 const FLOW = ['novo','preparo','pronto','balcao','entregue'];
 
 /* ---------- Martins Padaria v2.0 ---------- */
@@ -890,6 +960,7 @@ function balcaoCard(o){
         </div>
         <div class="head-right"><span class="badge ${o.st}">${STATUS[o.st].label}</span><span class="hora">${esc(o.hora || '')}</span></div>
       </div>
+      ${pagamentoDestaque(o)}
       <ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
@@ -938,8 +1009,10 @@ function orderCard(o){
         </div>
         <div class="head-right"><span class="badge ${o.st}">${st.label}</span><span class="hora">${esc(o.hora || '')}</span></div>
       </div>
+      ${o.st === 'balcao' ? pagamentoDestaque(o) : ''}
       <ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
+      ${o.st === 'balcao' ? '' : pagamentoHtml(o)}
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
       ${o.st === 'entregue' ? '' : `<div class="actions">${action}</div>`}
       ${o.st === 'entregue' ? `<div class="actions"><button type="button" class="btn primary" data-pagar="${o.id}">Pagamento confirmado</button></div>
@@ -980,6 +1053,7 @@ function chapaCard(o){
       </div>
       <ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
+      ${pagamentoHtml(o)}
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
       <div class="actions"><button class="btn ${cls}" data-chapa="${o.id}">${label}</button></div>
     </article>`;
@@ -1154,12 +1228,15 @@ document.addEventListener('click', async e => {
 
 /* ---------- Novo pedido (tela simples, uma mão) ---------- */
 let draft = {};     // quantidade de cada produto neste pedido
+let pagamentoEscolhido = null; // versão simples: pagamento escolhido neste pedido (pix, debito, credito ou dinheiro)
 let sending = false;// impede envio duplo
 
 function resetDraft(){ draft = {}; }
 
 function openSheet(){
   resetDraft();
+  pagamentoEscolhido = null;
+  document.querySelectorAll('#pag-opcoes .pag-opcao').forEach(b => b.setAttribute('aria-pressed', 'false'));
   $('#cliente').value = '';
   $('#obs').value = '';
   $('#new-num').textContent = '…';
@@ -1211,6 +1288,14 @@ $('#menu').addEventListener('click', e => {
   if (p || m) { renderMenu(); renderSummary(); }
 });
 
+/* Versão simples: escolher o pagamento do pedido — tocar de novo tira a escolha */
+const pagBox = document.getElementById('pag-opcoes');
+if (pagBox) pagBox.addEventListener('click', e => {
+  const b = e.target.closest('[data-pag]');
+  if (!b) return;
+  pagamentoEscolhido = pagamentoEscolhido === b.dataset.pag ? null : b.dataset.pag;
+  pagBox.querySelectorAll('.pag-opcao').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pag === pagamentoEscolhido)));
+});
 $('#btn-new').addEventListener('click', openSheet);
 $('#btn-close').addEventListener('click', closeSheet);
 $('#btn-cancel').addEventListener('click', closeSheet);
@@ -1235,6 +1320,7 @@ $('#form').addEventListener('submit', async e => {
     itens,
     total,
     obs: $('#obs').value.trim(),
+    pagamento: pagamentoEscolhido,
     st: 'novo',
     hora: nowHora(),
     atualizadoEm: new Date().toISOString(),
