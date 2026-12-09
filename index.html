@@ -92,6 +92,8 @@ h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.01em}
 .badge.pronto{background:var(--pronto-bg);color:var(--pronto)}
 .badge.entregue{background:var(--entregue-bg);color:var(--entregue)}
 .badge.balcao{background:var(--balcao-bg);color:var(--balcao)}
+/* Só no Balcão: o selo lá em cima com o pagamento marcado fica verde. */
+.badge.pag-verde{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
 .items{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .items li{display:flex;gap:8px;font-size:17px;line-height:1.35}
 .items .q{font-weight:700;min-width:42px;font-variant-numeric:tabular-nums}
@@ -101,6 +103,7 @@ h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.01em}
 .btn{flex:1;border:0;border-radius:16px;min-height:52px;padding:12px 14px;font-weight:700;font-size:17px}
 .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
 .btn.pronto-btn{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.btn.pagamento-btn{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
 .btn.preparo-btn{background:#c084fc;color:#2a0b4e}
 .btn.done{background:var(--entregue-bg);color:var(--entregue)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -232,18 +235,9 @@ textarea{min-height:72px;resize:vertical}
 .pag-pill.nao-marcado{background:transparent;border:2px dashed #f59e0b;color:#fde68a}
 .pag-titulo{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 8px}
 @media (max-width:380px){.pag-opcao{font-size:13px;padding:9px 4px}}
-/* Versão simples: pagamento em destaque no Balcão — selo grande no topo do cartão,
-   para a mulher do balcão já saber e não precisar perguntar débito,
-   crédito ou dinheiro. Uma linha só, limpo, sem tapar total nem botão. */
-.pag-destaque{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.45)}
-.pag-destaque svg{width:30px;height:30px;flex:0 0 auto}
-.pag-destaque-texto{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
-.pag-destaque-rotulo{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
-.pag-destaque-nome{font-size:24px;font-weight:800;white-space:nowrap}
-.pag-destaque-pago{flex:0 0 auto;font-size:14px;font-weight:800;background:rgba(0,0,0,.25);border-radius:999px;padding:6px 10px;white-space:nowrap}
-.pag-destaque.sem-pagamento{background:transparent;border:2px dashed #f59e0b;color:#fde68a;box-shadow:none}
-.pag-destaque.sem-pagamento .pag-destaque-nome{font-size:20px;white-space:normal}
-@media (max-width:380px){.pag-destaque-nome{font-size:22px}.pag-destaque.sem-pagamento .pag-destaque-nome{font-size:18px}}
+/* Versão simples: o bloco verde grande do meio foi tirado, como o usuário pediu.
+   No Balcão, o pagamento marcado agora aparece só no selo verde lá em cima
+   e no botão Pagamento verde embaixo. */
 .total-big{margin-top:8px;font-size:21px;font-weight:800;color:#fff}
 .delivered-row{display:flex;align-items:center;gap:8px;width:100%}
 .delivered-row .delivered-note{flex:1}
@@ -560,7 +554,7 @@ const STATUS = {
   novo:     {label:'Novo',       next:'Iniciar preparo',      btn:'primary'},
   preparo:  {label:'Em preparo', next:'Marcar como pronto',   btn:'preparo-btn'},
   pronto:   {label:'Pronto',     next:'Encaminhar ao balcão', btn:'pronto-btn'},
-  balcao:   {label:'No balcão',  next:'Entregar ao cliente',  btn:'pronto-btn'},
+  balcao:   {label:'No balcão',  next:'Pagamento',  btn:'pagamento-btn'}, /* botão do Balcão verde — continua entregando o pedido, só mudou o texto e a cor */
   entregue: {label:'Entregue',   next:null}
 };
 const ORDER_KEYS = ['novo','preparo','pronto','balcao']; /* v3.1: aba Pronto de volta, visível no quadro */
@@ -597,12 +591,13 @@ function pagamentoHtml(o){
   if (k) return `<div class="pagamento-linha"><span class="pag-rotulo">Pagamento:</span><span class="pag-pill escolhido">${PAGAMENTOS[k].icone}\u2713 ${PAGAMENTOS[k].label}</span>${o.pago ? '<span class="pag-pago">\u2713 Pago</span>' : ''}</div>`;
   return `<div class="pagamento-linha"><span class="pag-pill nao-marcado">Pagamento não marcado</span></div>`;
 }
-/* Versão simples: pagamento em destaque só no Balcão — selo grande no topo do cartão,
-   para a mulher do balcão já saber e não precisar perguntar. */
-function pagamentoDestaque(o){
+/* Versão simples: só no cartão do Balcão — no lugar do selo "No balcão"
+   vai o pagamento marcado (ex.: Débito), verde lá em cima; sem marcação, vai
+   "Pagamento não marcado". O bloco verde grande do meio foi tirado, como o
+   usuário pediu — ele estava atrapalhando. */
+function pagamentoSelo(o){
   const k = pagamentoDe(o);
-  if (k) return `<div class="pag-destaque"><span aria-hidden="true">${PAGAMENTOS[k].icone}</span><span class="pag-destaque-texto"><span class="pag-destaque-rotulo">Pagamento</span><span class="pag-destaque-nome">\u2713 ${PAGAMENTOS[k].label}</span></span>${o.pago ? '<span class="pag-destaque-pago">\u2713 Pago</span>' : ''}</div>`;
-  return `<div class="pag-destaque sem-pagamento"><span class="pag-destaque-texto"><span class="pag-destaque-rotulo">Pagamento</span><span class="pag-destaque-nome">Pagamento não marcado</span></span></div>`;
+  return k ? PAGAMENTOS[k].label : 'Pagamento não marcado';
 }
 const FLOW = ['novo','preparo','pronto','balcao','entregue'];
 
@@ -958,13 +953,12 @@ function balcaoCard(o){
           <div class="numrow"><span class="pnum">${numDisp(o.num)}</span><span class="plbl">PEDIDO</span></div>
           ${o.cliente ? `<div class="who">${esc(o.cliente)}</div>` : ''}
         </div>
-        <div class="head-right"><span class="badge ${o.st}">${STATUS[o.st].label}</span><span class="hora">${esc(o.hora || '')}</span></div>
+        <div class="head-right"><span class="badge ${pagamentoDe(o) ? 'pag-verde' : o.st}">${pagamentoSelo(o)}</span><span class="hora">${esc(o.hora || '')}</span></div>
       </div>
-      ${pagamentoDestaque(o)}
       <ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
-      <div class="actions"><button class="btn pronto-btn" data-balcao="${o.id}">Entregar ao cliente</button></div>
+      <div class="actions"><button class="btn pagamento-btn" data-balcao="${o.id}">Pagamento</button></div>
     </article>`;
 }
 function renderBalcao(){
@@ -1007,9 +1001,8 @@ function orderCard(o){
           <div class="numrow"><span class="pnum">${numDisp(o.num)}</span><span class="plbl">PEDIDO</span></div>
           ${o.cliente ? `<div class="who">${esc(o.cliente)}</div>` : ''}
         </div>
-        <div class="head-right"><span class="badge ${o.st}">${st.label}</span><span class="hora">${esc(o.hora || '')}</span></div>
+        <div class="head-right"><span class="badge ${o.st === 'balcao' ? (pagamentoDe(o) ? 'pag-verde' : 'balcao') : o.st}">${o.st === 'balcao' ? pagamentoSelo(o) : st.label}</span><span class="hora">${esc(o.hora || '')}</span></div>
       </div>
-      ${o.st === 'balcao' ? pagamentoDestaque(o) : ''}
       <ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
       ${o.st === 'balcao' ? '' : pagamentoHtml(o)}
