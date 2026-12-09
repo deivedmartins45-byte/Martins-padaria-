@@ -14,8 +14,9 @@
    Só cores, cantos, espaçamento e tipografia. Nenhuma função mudou. */
 /* Versão simples + pagamento: no Novo pedido a Atendente marca Pix, Débito,
    Crédito ou Dinheiro e fica verde com ✓. O pagamento marcado fica salvo no
-   pedido e aparece só ele, verde, no cartão — no Balcão, bem grande no topo.
-   Pedido sem pagamento marcado mostra só "Pagamento não marcado". */
+   pedido e aparece só ele, verde, no cartão — no Balcão, no selo verde lá em
+   cima e no botão Pagamento verde. O pagamento é opcional: se a Atendente
+   não marcar nada, o cartão aparece normal, sem nenhuma linha de pagamento. */
 :root{
   --bg:#1c0533; --surface:#2b0b4e; --surface-2:#33125e; --ink:#ffffff; --muted:#c9a5f2; --line:#5b2d8f;
   --brand:#a855f7; --brand-2:#7c3aed; --brand-light:#c084fc; --brand-ink:#ffffff; --brand-soft:#3b1470;
@@ -232,7 +233,6 @@ textarea{min-height:72px;resize:vertical}
 .pag-opcao[aria-pressed="true"]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-color:transparent;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(22,163,74,.55)}
 .pag-opcao[aria-pressed="true"]::before{content:"\2713";font-weight:800}
 /* Versão simples: pedido sem pagamento marcado — nunca mostrar os 4 meios juntos */
-.pag-pill.nao-marcado{background:transparent;border:2px dashed #f59e0b;color:#fde68a}
 .pag-titulo{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 8px}
 @media (max-width:380px){.pag-opcao{font-size:13px;padding:9px 4px}}
 /* Versão simples: o bloco verde grande do meio foi tirado, como o usuário pediu.
@@ -574,8 +574,8 @@ const isNaLista = (o, k) => o.st === k && !(k === 'entregue' && o.pago === true)
 const TRASH_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
 /* Versão simples: pagamento do pedido (copiado da v13.6/v3.8). No Novo pedido a
    Atendente marca Pix, Débito, Crédito ou Dinheiro e fica verde com ✓. No cartão
-   mostra só o pagamento marcado; sem marcação, mostra só "Pagamento não
-   marcado" — nunca os 4 meios juntos. */
+   mostra só o pagamento marcado; sem marcação, não mostra nada — o pagamento
+   é opcional e nunca os 4 meios juntos. */
 const PAGAMENTOS = {
   pix: {label:'Pix', icone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7 7-7 7-7-7 7-7zm0 4.2L8.2 10 12 13.8 15.8 10 12 7.2z"/></svg>'},
   debito: {label:'Débito', icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>'},
@@ -589,15 +589,16 @@ const pagamentoDe = o => {
 function pagamentoHtml(o){
   const k = pagamentoDe(o);
   if (k) return `<div class="pagamento-linha"><span class="pag-rotulo">Pagamento:</span><span class="pag-pill escolhido">${PAGAMENTOS[k].icone}\u2713 ${PAGAMENTOS[k].label}</span>${o.pago ? '<span class="pag-pago">\u2713 Pago</span>' : ''}</div>`;
-  return `<div class="pagamento-linha"><span class="pag-pill nao-marcado">Pagamento não marcado</span></div>`;
+  return '';
 }
 /* Versão simples: só no cartão do Balcão — no lugar do selo "No balcão"
-   vai o pagamento marcado (ex.: Débito), verde lá em cima; sem marcação, vai
-   "Pagamento não marcado". O bloco verde grande do meio foi tirado, como o
-   usuário pediu — ele estava atrapalhando. */
+   vai o pagamento marcado (ex.: Débito), verde lá em cima; sem marcação,
+   o selo continua normal, "No balcão", sem nenhum aviso. O pagamento é
+   opcional. O bloco verde grande do meio foi tirado, como o usuário pediu
+   — ele estava atrapalhando. */
 function pagamentoSelo(o){
   const k = pagamentoDe(o);
-  return k ? PAGAMENTOS[k].label : 'Pagamento não marcado';
+  return k ? PAGAMENTOS[k].label : 'No balcão';
 }
 const FLOW = ['novo','preparo','pronto','balcao','entregue'];
 
