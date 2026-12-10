@@ -198,17 +198,33 @@ textarea{min-height:72px;resize:vertical}
 .small-btn.on{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
 .small-btn.danger{background:var(--danger);color:#2a0b4e;border-color:var(--danger)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-/* Tela de entrada */
-#login{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 0%,#6d28d9,#2a0a4d 55%,#150227 100%);font-family:inherit}
+/* Tela de entrada — visual da segunda imagem: fundo roxo escuro com ondas,
+   chapéu grande fora do cartão, cartão com borda roxa brilhante, ícones nos
+   rótulos e olho para ver a senha. Só a tela de login mudou. */
+#login{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(180deg,#1e0538 0%,#150227 60%,#1a0530 100%);font-family:inherit;overflow-y:auto;overflow-x:hidden}
+#login::before{content:"";position:absolute;top:-22%;left:-35%;width:95%;height:55%;background:linear-gradient(135deg,#7c3aed,#4c1d95);border-radius:50%;transform:rotate(-14deg);opacity:.75;pointer-events:none}
+#login::after{content:"";position:absolute;bottom:-28%;right:-40%;width:95%;height:55%;background:linear-gradient(135deg,#6d28d9,#2a0a4d);border-radius:50%;transform:rotate(-14deg);opacity:.7;pointer-events:none}
+#login>*{position:relative;z-index:1}
 #login[hidden]{display:none}
-#login .lcard{width:100%;max-width:420px;background:linear-gradient(180deg,#33125e,#241040);border:1px solid rgba(192,132,252,.3);border-radius:28px;padding:28px 24px}
+#login .brand-hero{background:transparent;box-shadow:none;margin:0;padding:0 0 22px;border-radius:0;text-align:center}
+#login .brand-chef{width:110px;height:92px}
+#login .brand-title{font-size:44px}
+#login .brand-slogan{font-size:17px;color:#e9d5ff}
+#login .brand-slogan::before,#login .brand-slogan::after{content:"";display:inline-block;width:52px;height:1px;background:#a855f7;vertical-align:middle;margin:0 12px;opacity:.8}
+#login .lcard{width:100%;max-width:420px;background:linear-gradient(180deg,#2b0b4e,#1e0a38);border:2px solid rgba(168,85,247,.55);border-radius:28px;padding:28px 24px;box-shadow:0 0 0 1px rgba(168,85,247,.15),0 20px 50px rgba(0,0,0,.5),0 0 32px rgba(147,51,234,.35)}
+#login .lcard>p{text-align:center}
 #login .lmark{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
 #login h1{margin:18px 0 6px;font-size:28px;color:#f3edff}
 #login p{margin:0 0 20px;color:#c3b3e0;font-size:15px}
-#login label{display:block;font-size:14px;font-weight:600;color:#c3b3e0;margin:14px 0 6px}
-#login input{width:100%;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid #3d2663;background:#170a2b;color:#f3edff;font-size:16px}
+#login label{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#c084fc;margin:14px 0 6px}
+#login label svg{width:22px;height:22px;color:#a855f7;flex:0 0 auto}
+#login input{width:100%;box-sizing:border-box;padding:14px;border-radius:16px;border:1.5px solid rgba(168,85,247,.5);background:#170a2b;color:#f3edff;font-size:16px}
 #login input:focus{outline:2px solid var(--brand-light);border-color:transparent}
-#login button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+#login .pass-wrap{position:relative}
+#login .pass-wrap input{padding-right:52px}
+#login .olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:#c9a5f2;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#login .olho svg{width:24px;height:24px}
+#login button[type="submit"]{width:100%;margin-top:24px;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 8px 22px rgba(147,51,234,.45)}
 #login .lerr{min-height:20px;margin-top:12px;color:#fca5a5;font-size:14px}
 #login .lcheck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:#c3b3e0;font-size:14px;line-height:1.4;cursor:pointer}
 #login .lcheck input{width:auto;margin-top:3px;accent-color:#a855f7}
@@ -350,17 +366,20 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <body>
 
 <div id="login">
+  <div class="brand-hero" id="brand-login">
+    <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
+    <h1 class="brand-title">Martins <span>Padaria</span></h1>
+    <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+  </div>
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="brand-hero" id="brand-login" style="margin:-28px -24px 0;border-radius:28px 28px 0 0">
-      <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
-      <h1 class="brand-title" style="font-size:30px">Martins <span>Padaria</span></h1>
-      <p class="brand-slogan">Sabor e qualidade todo dia!</p>
-    </div>
-    <p style="margin-top:18px">Entre para acessar o painel de pedidos.</p>
-    <label for="lEmail">E-mail</label>
+    <p>Entre para acessar o painel de pedidos.</p>
+    <label for="lEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg> E-mail</label>
     <input id="lEmail" type="email" placeholder="seu@email.com" autocomplete="username" required>
-    <label for="lPass">Senha</label>
-    <input id="lPass" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+    <label for="lPass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Senha</label>
+    <div class="pass-wrap">
+      <input id="lPass" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+      <button type="button" class="olho" id="btn-olho" aria-label="Mostrar senha" title="Mostrar senha"><svg id="olho-fechado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.9 3.9"/><path d="M6.6 6.6A16 16 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg id="olho-aberto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
     <label class="lcheck" id="lcheck-dono" for="lSempreLogin" hidden><input type="checkbox" id="lSempreLogin"> <span>Pedir login sempre neste celular<small>Só neste celular. Os outros continuam entrando direto.</small></span></label>
     <button type="submit">Entrar no sistema →</button>
     <div class="lerr" id="lErr"></div>
@@ -1373,6 +1392,21 @@ applyView();
   var box = document.getElementById("login");
   var form = document.getElementById("loginForm");
   var err = document.getElementById("lErr");
+  /* Olho da senha: toca no olho para mostrar / esconder a senha digitada. */
+  var inputSenha = document.getElementById("lPass");
+  var btnOlho = document.getElementById("btn-olho");
+  if (btnOlho && inputSenha) {
+    btnOlho.addEventListener("click", function(){
+      var mostrar = inputSenha.type === "password";
+      inputSenha.type = mostrar ? "text" : "password";
+      var olhoAberto = document.getElementById("olho-aberto");
+      var olhoFechado = document.getElementById("olho-fechado");
+      if (olhoAberto) olhoAberto.hidden = !mostrar;
+      if (olhoFechado) olhoFechado.hidden = mostrar;
+      btnOlho.setAttribute("aria-label", mostrar ? "Esconder senha" : "Mostrar senha");
+      inputSenha.focus();
+    });
+  }
   var started = false;
   if (!window.firebase || !firebase.auth) {
     err.textContent = "Não foi possível carregar o login. Verifique a internet.";
