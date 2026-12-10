@@ -293,12 +293,13 @@ textarea{min-height:72px;resize:vertical}
 .hora{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* Peddio v3.0: função por aparelho, balcão e notificações */
-/* Peddio v2.0: as três funções lá em cima, coladas no topo, como na
-   segunda foto (Martins antigo). Antes a barra tinha margin-top:12px e
-   ficava um espaço em cima; agora é 0, sem margem nem espaço acima.
-   Só a barra de funções muda; o quadrado grande do Peddio, os pedidos,
-   o fluxo e o pagamento não mudam. */
-.rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:0;padding-top:0}
+/* Peddio v2.0: as três funções lá em cima, como na segunda foto
+   (Martins antigo). Na v2.0 a barra ficou colada no teto
+   (margin-top:0); agora ela desce só um pouco, com margin-top:12px,
+   igual ao Martins antigo, para não ficar dando no teto. Só a barra
+   de funções muda; o quadrado grande do Peddio, os pedidos, o fluxo
+   e o pagamento não mudam. */
+.rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:0}
 .role-chip{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px}
 .alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .alert-banner button{border:0;background:#1d0b3d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
