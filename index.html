@@ -281,13 +281,30 @@ textarea{min-height:72px;resize:vertical}
 .role-chip{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px}
 .alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .alert-banner button{border:0;background:#1d0b3d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
-#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 0%,#6d28d9,#2a0a4d 55%,#150227 100%)}
+/* Tela de escolher função — visual da segunda imagem: fundo escuro com
+   faixas diagonais roxas, chapéu de chef neon, botões com borda neon e
+   seta à direita. Só essa tela mudou; tocar num botão continua abrindo
+   a mesma função de antes. */
+#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px 18px;background:#0d0218;overflow-y:auto;overflow-x:hidden}
+#rolePicker::before{content:"";position:absolute;top:-70px;left:-25%;width:130%;height:170px;background:linear-gradient(90deg,#7c3aed,#4c1d95);transform:rotate(-14deg);opacity:.55;pointer-events:none}
+#rolePicker::after{content:"";position:absolute;bottom:-90px;right:-30%;width:130%;height:190px;background:linear-gradient(90deg,#4c1d95,#7c3aed);transform:rotate(-14deg);opacity:.5;pointer-events:none}
 #rolePicker[hidden]{display:none}
-#rolePicker .lcard{width:100%;max-width:420px;background:linear-gradient(180deg,#33125e,#241040);border:1px solid rgba(192,132,252,.3);border-radius:28px;padding:28px 24px}
-#rolePicker h1{margin:0 0 6px;font-size:26px;color:#f3edff}
-#rolePicker p{margin:0 0 20px;color:#c3b3e0;font-size:15px}
-.role-btn{width:100%;margin-top:10px;padding:16px;border:1px solid #3d2663;border-radius:18px;background:#170a2b;color:#f3edff;font-weight:700;font-size:18px;text-align:left}
-.role-btn small{display:block;font-weight:400;color:#c3b3e0;font-size:14px;margin-top:4px}
+#rolePicker .lcard{position:relative;z-index:1;width:100%;max-width:420px;margin:auto;background:transparent;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center}
+#rolePicker .role-chef{width:118px;height:96px;color:#a855f7;filter:drop-shadow(0 0 14px rgba(168,85,247,.9)) drop-shadow(0 0 34px rgba(168,85,247,.45))}
+#rolePicker .role-glowline{width:100%;height:2px;margin:14px 0 18px;background:linear-gradient(90deg,transparent,#a855f7,transparent);box-shadow:0 0 18px rgba(168,85,247,.9)}
+#rolePicker .role-title{margin:0;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.01em;color:#fff;text-align:center}
+#rolePicker .role-title span{color:#a855f7}
+#rolePicker .role-list{width:100%;display:flex;flex-direction:column;gap:16px;margin-top:34px}
+.role-btn{width:100%;display:flex;align-items:center;padding:18px 20px;border:1px solid rgba(168,85,247,.65);border-left:6px solid #a855f7;border-radius:20px;background:rgba(43,11,78,.72);color:#fff;font-weight:700;font-size:21px;text-align:left;box-shadow:inset 0 0 18px rgba(168,85,247,.18)}
+.role-btn .role-ico{flex:0 0 auto;width:52px;height:44px;color:#a855f7;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 8px rgba(168,85,247,.7))}
+.role-btn .role-ico svg{width:48px;height:40px}
+.role-btn .role-sep{flex:0 0 auto;width:1px;height:44px;background:rgba(168,85,247,.55);margin:0 18px}
+.role-btn .role-name{flex:1;min-width:0}
+.role-btn .role-arrow{flex:0 0 auto;color:#a855f7;font-size:30px;font-weight:800;line-height:1}
+.role-btn:active{background:rgba(124,58,237,.55)}
+#rolePicker .role-foot{width:100%;display:flex;align-items:center;gap:14px;margin-top:38px}
+#rolePicker .role-foot::before,#rolePicker .role-foot::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#a855f7,transparent)}
+#rolePicker .role-foot svg{width:44px;height:26px;color:#a855f7;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(168,85,247,.7))}
 /* Legibilidade: letras um pouco maiores em todas as telas */
 body{font-size:16px;line-height:1.5}
 h1{font-size:23px}
@@ -404,16 +421,15 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- v2.0: escolha da função deste aparelho (Atendente, Chapa ou Balcão) -->
 <div id="rolePicker" hidden>
   <div class="lcard">
-    <div class="brand-hero" style="margin:-28px -24px 18px;border-radius:28px 28px 0 0">
-      <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
-      <h1 class="brand-title" style="font-size:28px">Martins <span>Padaria</span></h1>
-      <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+    <svg class="role-chef" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z"/></svg>
+    <div class="role-glowline" aria-hidden="true"></div>
+    <h1 class="role-title">Martins <span>Padaria</span></h1>
+    <div class="role-list">
+      <button type="button" class="role-btn" data-funcao="atendente"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Atendente</span><span class="role-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="role-btn" data-funcao="chapa"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Chapa</span><span class="role-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="role-btn" data-funcao="balcao"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 20h20"/><path d="M12 9V7"/><circle cx="12" cy="6" r="1"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Balcão</span><span class="role-arrow" aria-hidden="true">›</span></button>
     </div>
-    <h1>Quem está usando este celular?</h1>
-    <p>Escolha a função deste aparelho. As três pessoas da mesma padaria usam o mesmo login, mas cada celular tem a sua função.</p>
-    <button type="button" class="role-btn" data-funcao="atendente">🧾 Atendente<small>Registra pedidos e acompanha o quadro.</small></button>
-    <button type="button" class="role-btn" data-funcao="chapa">🍳 Chapa<small>Recebe os pedidos novos e marca como pronto.</small></button>
-    <button type="button" class="role-btn" data-funcao="balcao">🛎️ Balcão<small>Recebe os pedidos prontos e entrega ao cliente.</small></button>
+    <div class="role-foot" aria-hidden="true"><svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="24" cy="15" rx="18" ry="9"/><path d="M14 12l3 5M22 10l3 6M30 11l3 5"/></svg></div>
   </div>
 </div>
 
