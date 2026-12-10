@@ -1,6 +1,6 @@
 {
-  "name": "Martins Padaria",
-  "short_name": "Martins",
+  "name": "Peddio",
+  "short_name": "Peddio",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
