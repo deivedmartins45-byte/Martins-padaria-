@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Martins Padaria · Pedidos</title>
+<title>Peddio · Pedidos</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <style>
-/* Martins Padaria v3.0 — visual novo, igual à imagem de referência.
+/* Peddio v3.0 — visual novo, igual à imagem de referência.
    Só cores, cantos, espaçamento e tipografia. Nenhuma função mudou. */
 /* Versão simples + pagamento: no Novo pedido a Atendente marca Pix, Débito,
    Crédito ou Dinheiro e fica verde com ✓. O pagamento marcado fica salvo no
@@ -53,13 +53,29 @@ h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.01em}
 .count{font-size:14px;color:var(--muted);white-space:nowrap}
 .switch{color:var(--brand-light);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 
-/* Cabeçalho da marca, como na imagem: chapéu de chef, Martins branco + Padaria roxo claro, slogan */
+/* Cabeçalho da marca Peddio, como na foto: P grande roxo, "Ped" branco + "dio" roxo claro, slogan */
 .brand-hero{text-align:center;padding:20px 12px 24px;margin:0 -14px 6px;background:radial-gradient(90% 130% at 50% 0%,#6d28d9 0%,#3b1470 55%,#2a0a4d 100%);border-radius:0 0 32px 32px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .brand-chef{width:64px;height:52px;margin:0 auto 4px;display:block;color:#fff}
+.brand-p{width:88px;height:70px;margin:0 auto 2px;display:block;filter:drop-shadow(0 4px 14px rgba(168,85,247,.55))}
+#login .brand-p{width:118px;height:94px}
+#rolePicker .brand-p{width:118px;height:94px;color:#a855f7;filter:drop-shadow(0 0 14px rgba(168,85,247,.9)) drop-shadow(0 0 34px rgba(168,85,247,.45))}
 .brand-title{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
 .brand-title span{color:var(--brand-light)}
 .brand-slogan{margin:8px 0 0;font-size:14px;font-style:italic;color:#e9d5ff}
 .brand-slogan::before,.brand-slogan::after{content:"—";color:var(--brand-light);margin:0 8px;opacity:.7}
+/* Topo do quadro de pedidos (#brand-app): P e Peddio grandes, como o
+   chapéu e o "Martins Padaria" da segunda foto. O P era 64x52 e o nome
+   32px e ficavam pequenos; agora o P tem 100x80 e o "Peddio" tem 44px,
+   igual ao título grande da tela de login. Para o quadrado grande não
+   crescer e os pedidos não descerem, o espaço de cima e de baixo do
+   topo foi cortado na mesma medida (padding 6px/8px em vez de 20px/24px
+   e slogan com 4px em vez de 8px): a altura total do topo fica a mesma
+   de antes. Só o topo do quadro de pedidos muda; login e escolha de
+   função não mudam. */
+#brand-app{padding:6px 12px 8px}
+#brand-app .brand-p{width:100px;height:80px;margin:0 auto}
+#brand-app .brand-title{font-size:44px;line-height:1}
+#brand-app .brand-slogan{margin:4px 0 0}
 .brand-mini{display:flex;align-items:center;gap:10px}
 .brand-mini .brand-chef{width:38px;height:30px;margin:0}
 .brand-mini .brand-title{font-size:23px}
@@ -276,13 +292,18 @@ textarea{min-height:72px;resize:vertical}
 .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
 .hora{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Martins Padaria v3.0: função por aparelho, balcão e notificações */
-.rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* Peddio v3.0: função por aparelho, balcão e notificações */
+/* Peddio v2.0: as três funções lá em cima, coladas no topo, como na
+   segunda foto (Martins antigo). Antes a barra tinha margin-top:12px e
+   ficava um espaço em cima; agora é 0, sem margem nem espaço acima.
+   Só a barra de funções muda; o quadrado grande do Peddio, os pedidos,
+   o fluxo e o pagamento não mudam. */
+.rolebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:0;padding-top:0}
 .role-chip{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px}
 .alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .alert-banner button{border:0;background:#1d0b3d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
 /* Tela de escolher função — visual da segunda imagem: fundo escuro com
-   faixas diagonais roxas, chapéu de chef neon, botões com borda neon e
+   faixas diagonais roxas, P grande neon roxo, botões com borda neon e
    seta à direita. Só essa tela mudou; tocar num botão continua abrindo
    a mesma função de antes. */
 #rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px 18px;background:#0d0218;overflow-y:auto;overflow-x:hidden}
@@ -373,7 +394,7 @@ textarea{min-height:72px}
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a0a4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Martins Padaria">
+<meta name="apple-mobile-web-app-title" content="Peddio">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -384,9 +405,9 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <div id="login">
   <div class="brand-hero" id="brand-login">
-    <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
-    <h1 class="brand-title">Martins <span>Padaria</span></h1>
-    <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+    <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad)">P</text></svg>
+    <h1 class="brand-title">Ped<span>dio</span></h1>
+    <p class="brand-slogan">Sabor e praticidade todo dia!</p>
   </div>
   <form class="lcard" id="loginForm" autocomplete="on">
     <p>Entre para acessar o painel de pedidos.</p>
@@ -421,9 +442,9 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- v2.0: escolha da função deste aparelho (Atendente, Chapa ou Balcão) -->
 <div id="rolePicker" hidden>
   <div class="lcard">
-    <svg class="role-chef" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z"/></svg>
+    <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad3" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad3)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad3)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad3)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad3)">P</text></svg>
     <div class="role-glowline" aria-hidden="true"></div>
-    <h1 class="role-title">Martins <span>Padaria</span></h1>
+    <h1 class="role-title">Ped<span>dio</span></h1>
     <div class="role-list">
       <button type="button" class="role-btn" data-funcao="atendente"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Atendente</span><span class="role-arrow" aria-hidden="true">›</span></button>
       <button type="button" class="role-btn" data-funcao="chapa"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Chapa</span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -436,9 +457,9 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
   <div class="brand-hero" id="brand-app">
-    <svg class="brand-chef" viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z" fill="#fff"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z" fill="#fff"/></svg>
-    <h1 class="brand-title">Martins <span>Padaria</span></h1>
-    <p class="brand-slogan">Sabor e qualidade todo dia!</p>
+    <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad2" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad2)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad2)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad2)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad2)">P</text></svg>
+    <h1 class="brand-title">Ped<span>dio</span></h1>
+    <p class="brand-slogan">Sabor e praticidade todo dia!</p>
   </div>
   <div class="top">
     <div class="top-row">
@@ -507,7 +528,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="chapaView" hidden>
   <div class="top">
     <div class="top-row">
-      <h1><span style="color:var(--brand-light)">Martins Padaria</span> · Chapa</h1>
+      <h1><span style="color:var(--brand-light)">Peddio</span> · Chapa</h1>
       <div class="top-right">
         <span class="count" id="chapa-count">0 na fila</span>
         <a class="switch" href="#">← Atendimento</a>
@@ -521,7 +542,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="balcaoView" hidden>
   <div class="top">
     <div class="top-row">
-      <h1><span style="color:var(--brand-light)">Martins Padaria</span> · Balcão</h1>
+      <h1><span style="color:var(--brand-light)">Peddio</span> · Balcão</h1>
       <div class="top-right">
         <span class="count" id="balcao-count">0 para entregar</span>
         <a class="switch" href="#">← Atendimento</a>
@@ -535,7 +556,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="prodView" hidden>
   <div class="top">
     <div class="top-row">
-      <h1><span style="color:var(--brand-light)">Martins Padaria</span> · Produtos</h1>
+      <h1><span style="color:var(--brand-light)">Peddio</span> · Produtos</h1>
       <div class="top-right">
         <span class="count" id="prod-count">0 produtos</span>
         <a class="switch" href="#">← Atendimento</a>
@@ -637,7 +658,7 @@ function pagamentoSelo(o){
 }
 const FLOW = ['novo','preparo','pronto','balcao','entregue'];
 
-/* ---------- Martins Padaria v2.0 ---------- */
+/* ---------- Peddio v2.0 ---------- */
 /* Função por aparelho: guardada SÓ neste celular (localStorage).
    É o uso correto de localStorage aqui — diferente do número do pedido,
    que precisa ser igual nos dois celulares e por isso vive no Firestore.
@@ -924,7 +945,7 @@ function notifyForOrder(o, prevStatus){
   /* Notificação do navegador (só aparece se a permissão foi concedida) */
   try {
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('Martins Padaria', {body: text, tag: 'pedido-' + o.id + '-' + o.st});
+      new Notification('Peddio', {body: text, tag: 'pedido-' + o.id + '-' + o.st});
     }
   } catch (e) {}
 }
@@ -942,11 +963,11 @@ function initMessaging(){
   if (messaging) return;
   try {
     if (!window.firebase || !firebase.messaging || !firebase.messaging.isSupported()) {
-      console.log('[Martins v2] FCM não suportado neste navegador/aparelho. Só notificações em primeiro plano.');
+      console.log('[Peddio v2] FCM não suportado neste navegador/aparelho. Só notificações em primeiro plano.');
       return;
     }
     if (!VAPID_KEY || VAPID_KEY === 'COLOCAR_A_CHAVE_VAPID_AQUI') {
-      console.log('[Martins v2] Chave VAPID ainda não configurada. Push em segundo plano desligado; notificações em primeiro plano continuam.');
+      console.log('[Peddio v2] Chave VAPID ainda não configurada. Push em segundo plano desligado; notificações em primeiro plano continuam.');
       return;
     }
     messaging = firebase.messaging();
@@ -957,14 +978,14 @@ function initMessaging(){
       const st = data.status || '';
       const fake = {num: num || 0, st: st, cliente: data.cliente || '', id: data.pedidoId || 'push'};
       if (STATUS_PARA_FUNCAO[st]) notifyForOrder(fake, null);
-      else showAlertBanner((payload.notification && payload.notification.title) || 'Martins Padaria: ' + ((payload.notification && payload.notification.body) || 'atualização de pedido.'));
+      else showAlertBanner((payload.notification && payload.notification.title) || 'Peddio: ' + ((payload.notification && payload.notification.body) || 'atualização de pedido.'));
     });
     messaging.getToken({vapidKey: VAPID_KEY}).then(async token => {
       if (!token) return;
       fcmToken = token;
       await saveFcmToken(token);
-    }).catch(e => console.log('[Martins v2] Não foi possível obter o token FCM:', e && e.code ? e.code : e));
-  } catch (e) { console.log('[Martins v2] FCM indisponível:', e); }
+    }).catch(e => console.log('[Peddio v2] Não foi possível obter o token FCM:', e && e.code ? e.code : e));
+  } catch (e) { console.log('[Peddio v2] FCM indisponível:', e); }
 }
 async function saveFcmToken(token){
   /* O token fica DENTRO da loja deste login: lojas/{uid}/dispositivos/{token}.
@@ -975,7 +996,7 @@ async function saveFcmToken(token){
     if (!user || !minhaFuncao) return;
     await firebase.firestore().collection('lojas').doc(user.uid).collection('dispositivos').doc(token)
       .set({funcao: minhaFuncao, token: token, atualizadoEm: new Date().toISOString()}, {merge: true});
-  } catch (e) { console.log('[Martins v2] Não foi possível salvar o token do aparelho:', e); }
+  } catch (e) { console.log('[Peddio v2] Não foi possível salvar o token do aparelho:', e); }
 }
 
 /* ---------- v2.0: Balcão ---------- */
@@ -1432,7 +1453,7 @@ applyView();
   var auth = firebase.auth();
   /* v3.4: funções do dono ESCONDIDAS por padrão — só aparecem no
      celular do dono. Na tela de login, toca 5 vezes no desenho/título
-     "Martins Padaria" para mostrar a caixinha. O botão "Sair" só
+     "Peddio" para mostrar a caixinha. O botão "Sair" só
      aparece dentro do app se este celular já estiver no modo do dono.
      Nos outros celulares não aparece nada disso: só o login normal. */
   var LOGIN_SEMPRE_KEY = 'martins-login-sempre-v3';
@@ -1463,7 +1484,7 @@ applyView();
   });
   /* v3.5: você já está logado, então não vê a tela de login para
      marcar a caixinha. Por isso, dentro do app, toca 5 vezes no
-     título "Martins Padaria" do quadro de pedidos: isso liga o modo
+     título "Peddio" do quadro de pedidos: isso liga o modo
      do dono neste celular e mostra o botão "Sair". Aí toca em "Sair",
      e na tela de login a caixinha já aparece marcada. */
   var toquesApp = 0, ultimoToqueApp = 0;
