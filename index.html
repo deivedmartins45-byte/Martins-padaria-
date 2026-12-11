@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Peddio · Pedidos</title>
+<title>Peddio · Natal 🎄</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -32,8 +32,10 @@
 html,body{margin:0}
 body{
   background:
-    radial-gradient(120% 34% at 50% 0%, #5b21b6 0%, #2a0a4d 55%, transparent 100%),
-    linear-gradient(180deg,#2a0a4d 0%,#1c0533 34%,#150227 100%);
+    radial-gradient(120% 30% at 50% 0%, #bae6fd 0%, #38bdf8 28%, transparent 60%),
+    radial-gradient(90% 22% at 8% 12%, rgba(224,242,254,.55) 0%, transparent 60%),
+    radial-gradient(90% 22% at 92% 18%, rgba(224,242,254,.45) 0%, transparent 60%),
+    linear-gradient(180deg,#0b2a4a 0%,#1e3a5f 22%,#2a0a4d 55%,#150227 100%);
   background-attachment:fixed;
   color:var(--ink);
   font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -391,6 +393,90 @@ textarea{min-height:72px}
   .total-left strong{font-size:20px}
 }
 
+
+/* ===== NATAL — só visual, nada do funcionamento muda =====
+   Neve caindo, luzes de Natal, vermelho e verde com o roxo do Peddio.
+   Papai Noel e árvore aparecem no topo, sem empurrar os pedidos. */
+.brand-hero{position:relative}
+.natal-badge{margin:6px 0 0;font-size:15px;font-weight:800;color:#fde68a;letter-spacing:.02em}
+.natal-badge::before{content:"\1F384  "} .natal-badge::after{content:"  \1F384"}
+.natal-deco{position:absolute;top:6px;font-size:30px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.natal-deco.arvore{left:10px}
+.natal-deco.noel{right:10px}
+.luzes-natal{height:10px;margin:0 -12px 8px;border-radius:999px;background-image:radial-gradient(circle 4px at 12px 5px,#ef4444 95%,transparent),radial-gradient(circle 4px at 36px 5px,#22c55e 95%,transparent),radial-gradient(circle 4px at 60px 5px,#facc15 95%,transparent),radial-gradient(circle 4px at 84px 5px,#ef4444 95%,transparent),radial-gradient(circle 4px at 108px 5px,#22c55e 95%,transparent),radial-gradient(circle 4px at 132px 5px,#facc15 95%,transparent);background-size:144px 10px;background-repeat:repeat-x;animation:luzes-natal 1.2s ease-in-out infinite alternate}
+@keyframes luzes-natal{from{opacity:.65}to{opacity:1}}
+#brand-app{background:radial-gradient(90% 130% at 50% 0%,#b91c1c 0%,#6d28d9 45%,#14532d 100%);border-bottom:3px solid #facc15}
+#brand-app .brand-slogan{color:#fef3c7}
+/* Neve caindo por cima do app, sem bloquear nenhum toque */
+.neve{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.neve span{position:absolute;top:-8%;color:#fff;opacity:.9;animation:cair-neve linear infinite}
+@keyframes cair-neve{0%{transform:translateY(0) translateX(0)}100%{transform:translateY(115vh) translateX(24px)}}
+.neve span:nth-child(1){left:4%;font-size:18px;animation-duration:11s;animation-delay:0s}
+.neve span:nth-child(2){left:12%;font-size:26px;animation-duration:14s;animation-delay:2s}
+.neve span:nth-child(3){left:20%;font-size:14px;animation-duration:9s;animation-delay:1s}
+.neve span:nth-child(4){left:28%;font-size:22px;animation-duration:13s;animation-delay:4s}
+.neve span:nth-child(5){left:36%;font-size:16px;animation-duration:10s;animation-delay:0s}
+.neve span:nth-child(6){left:44%;font-size:28px;animation-duration:15s;animation-delay:3s}
+.neve span:nth-child(7){left:52%;font-size:15px;animation-duration:9s;animation-delay:2s}
+.neve span:nth-child(8){left:60%;font-size:24px;animation-duration:12s;animation-delay:5s}
+.neve span:nth-child(9){left:68%;font-size:17px;animation-duration:10s;animation-delay:1s}
+.neve span:nth-child(10){left:76%;font-size:27px;animation-duration:14s;animation-delay:4s}
+.neve span:nth-child(11){left:84%;font-size:15px;animation-duration:9s;animation-delay:0s}
+.neve span:nth-child(12){left:92%;font-size:23px;animation-duration:12s;animation-delay:2s}
+.neve span:nth-child(13){left:8%;font-size:13px;animation-duration:10s;animation-delay:6s}
+.neve span:nth-child(14){left:48%;font-size:19px;animation-duration:11s;animation-delay:7s}
+.neve span:nth-child(15){left:88%;font-size:14px;animation-duration:10s;animation-delay:6s}
+/* ===== NATAL 2.0 — bem mais natalino: neve e gelo, árvore grande,
+   botões com cores diferentes de Natal ===== */
+/* Chão de neve embaixo do app, com brilho de gelo */
+.chao-neve{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(224,242,254,.85) 45%,#ffffff 100%);border-radius:50% 50% 0 0/28px 28px 0 0;box-shadow:0 -6px 24px rgba(186,230,253,.55)}
+/* Flocos 16 a 30: mais neve, flocos maiores, caindo mais devagar */
+.neve span:nth-child(16){left:2%;font-size:34px;animation-duration:16s;animation-delay:1s}
+.neve span:nth-child(17){left:16%;font-size:20px;animation-duration:11s;animation-delay:8s}
+.neve span:nth-child(18){left:24%;font-size:38px;animation-duration:18s;animation-delay:3s}
+.neve span:nth-child(19){left:32%;font-size:18px;animation-duration:10s;animation-delay:9s}
+.neve span:nth-child(20){left:40%;font-size:30px;animation-duration:15s;animation-delay:5s}
+.neve span:nth-child(21){left:56%;font-size:36px;animation-duration:17s;animation-delay:2s}
+.neve span:nth-child(22){left:64%;font-size:19px;animation-duration:11s;animation-delay:8s}
+.neve span:nth-child(23){left:72%;font-size:32px;animation-duration:16s;animation-delay:4s}
+.neve span:nth-child(24){left:80%;font-size:21px;animation-duration:12s;animation-delay:7s}
+.neve span:nth-child(25){left:90%;font-size:37px;animation-duration:18s;animation-delay:1s}
+.neve span:nth-child(26){left:96%;font-size:17px;animation-duration:10s;animation-delay:6s}
+.neve span:nth-child(27){left:6%;font-size:26px;animation-duration:13s;animation-delay:10s}
+.neve span:nth-child(28){left:46%;font-size:33px;animation-duration:16s;animation-delay:9s}
+.neve span:nth-child(29){left:58%;font-size:16px;animation-duration:10s;animation-delay:11s}
+.neve span:nth-child(30){left:86%;font-size:28px;animation-duration:14s;animation-delay:10s}
+/* Enfeites dos cantos maiores */
+.natal-deco{font-size:46px}
+/* Árvore de Natal grande no topo do quadro, com enfeites e luzes */
+.arvore-natal{width:118px;margin:2px auto 0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(250,204,21,.35));animation:arvore-brilho 2.2s ease-in-out infinite alternate}
+.arvore-natal svg{display:block;width:118px;height:132px}
+@keyframes arvore-brilho{from{filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}to{filter:drop-shadow(0 6px 16px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(250,204,21,.6))}}
+/* Pingentes de gelo embaixo do topo do quadro */
+.gelo-topo{height:16px;margin:0 -12px -4px;background:linear-gradient(180deg,#e0f2fe 0%,#7dd3fc 60%,transparent 100%);clip-path:polygon(0 0,100% 0,100% 35%,94% 100%,88% 30%,80% 95%,72% 25%,64% 100%,56% 30%,48% 90%,40% 25%,32% 100%,24% 30%,16% 95%,8% 25%,0 90%);opacity:.9}
+/* Botões com cores diferentes de Natal, um de cada cor */
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#16a34a,#15803d);border-color:#facc15}
+.btn.primary{background:linear-gradient(135deg,#0284c7,#075985)}
+.btn.preparo-btn{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.btn.pronto-btn{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.btn.pagamento-btn{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.sheet-actions .save,.total-bar .save{background:linear-gradient(135deg,#16a34a,#15803d)}
+.fab button{background:linear-gradient(135deg,#dc2626,#7f1d1d);border:2px solid #facc15;box-shadow:0 8px 22px rgba(220,38,38,.5)}
+#login button[type="submit"]{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.addbox .btn{background:linear-gradient(135deg,#f59e0b,#b45309)}
+/* Botões de escolher função, um de cada cor de Natal */
+.role-btn[data-funcao="atendente"]{border-color:rgba(239,68,68,.8);border-left-color:#ef4444}
+.role-btn[data-funcao="chapa"]{border-color:rgba(34,197,94,.8);border-left-color:#22c55e}
+.role-btn[data-funcao="balcao"]{border-color:rgba(250,204,21,.85);border-left-color:#facc15}
+/* Topo do quadro: céu de gelo com vermelho e verde de Natal */
+#brand-app{background:radial-gradient(90% 130% at 50% 0%,#7dd3fc 0%,#b91c1c 42%,#14532d 78%,#0b2a4a 100%)}
+/* Botões principais em vermelho de Natal, com dourado; o botão de
+   pagamento continua verde, como antes. */
+/* As cores de cada botão estão no bloco NATAL 2.0, logo acima. */
+#login .brand-slogan{color:#fef3c7}
+#login .lcard{border-color:rgba(250,204,21,.6)}
+#rolePicker .role-title{color:#fff}
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a0a4d">
@@ -403,12 +489,16 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 </script>
 </head>
 <body>
+<div class="neve" aria-hidden="true"><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span></div>
+<div class="chao-neve" aria-hidden="true"></div>
+
 
 <div id="login">
   <div class="brand-hero" id="brand-login">
     <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad)">P</text></svg>
     <h1 class="brand-title">Ped<span>dio</span></h1>
     <p class="brand-slogan">Sabor e praticidade todo dia!</p>
+    <p class="natal-badge">Feliz Natal!</p>
   </div>
   <form class="lcard" id="loginForm" autocomplete="on">
     <p>Entre para acessar o painel de pedidos.</p>
@@ -446,6 +536,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
     <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad3" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad3)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad3)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad3)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad3)">P</text></svg>
     <div class="role-glowline" aria-hidden="true"></div>
     <h1 class="role-title">Ped<span>dio</span></h1>
+    <p class="natal-badge">🎄 Feliz Natal! 🎅</p>
     <div class="role-list">
       <button type="button" class="role-btn" data-funcao="atendente"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Atendente</span><span class="role-arrow" aria-hidden="true">›</span></button>
       <button type="button" class="role-btn" data-funcao="chapa"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6c-2 0-3.6 1.2-4.4 3C24 8.4 20.4 9.8 18 12.6 15.4 15.6 14.6 19.4 15.8 23c-2.4.8-4 3-4 5.6 0 3.3 2.7 6 6 6h28.4c3.3 0 6-2.7 6-6 0-2.6-1.6-4.8-4-5.6 1.2-3.6.4-7.4-2.2-10.4C43.6 9.8 40 8.4 36.4 9 35.6 7.2 34 6 32 6Z"/><path d="M24 36h16v8a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-8Z"/></svg></span><span class="role-sep" aria-hidden="true"></span><span class="role-name">Chapa</span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -458,9 +549,14 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
   <div class="brand-hero" id="brand-app">
+    <div class="luzes-natal" aria-hidden="true"></div>
+    <span class="natal-deco arvore" aria-hidden="true">🎄</span><span class="natal-deco noel" aria-hidden="true">🎅</span>
+    <div class="arvore-natal" aria-hidden="true"><svg viewBox="0 0 120 134"><polygon points="60,4 78,34 42,34" fill="#16a34a"/><polygon points="60,26 86,62 34,62" fill="#15803d"/><polygon points="60,50 94,92 26,92" fill="#166534"/><rect x="54" y="92" width="12" height="18" rx="2" fill="#92400e"/><polygon points="60,0 64,8 56,8" fill="#facc15"/><circle cx="48" cy="48" r="4" fill="#ef4444"/><circle cx="72" cy="52" r="4" fill="#facc15"/><circle cx="60" cy="72" r="4" fill="#38bdf8"/><circle cx="42" cy="80" r="4" fill="#facc15"/><circle cx="78" cy="80" r="4" fill="#ef4444"/><circle cx="54" cy="34" r="3.5" fill="#facc15"/><circle cx="66" cy="36" r="3.5" fill="#38bdf8"/><text x="60" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#fef3c7">🎄 Feliz Natal! 🎄</text></svg></div>
     <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad2" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad2)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad2)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad2)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad2)">P</text></svg>
     <h1 class="brand-title">Ped<span>dio</span></h1>
     <p class="brand-slogan">Sabor e praticidade todo dia!</p>
+    <p class="natal-badge">Feliz Natal!</p>
+    <div class="gelo-topo" aria-hidden="true"></div>
   </div>
   <div class="top">
     <div class="top-row">
