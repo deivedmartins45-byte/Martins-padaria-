@@ -509,6 +509,44 @@ textarea{min-height:72px}
 .vendas-aba .aba-qtd{font-variant-numeric:tabular-nums;opacity:.85}
 .vendas-ver-mais{margin-top:12px;width:100%;border:1px solid rgba(192,132,252,.65);border-radius:999px;min-height:48px;padding:11px 16px;background:rgba(59,20,112,.55);color:#f3edff;font-size:15px;font-weight:900;cursor:pointer}
 .vendas-ver-mais:active{transform:scale(.99)}
+/* Histórico no modelo da foto, no roxo do Peddio: "Peddio" pequeno,
+   "Vendas de hoje" grande, caixa grande roxa do total, caixa
+   "Por forma de pagamento", cartão de cada venda e, embaixo,
+   Enviar resumo + Voltar em largura cheia. */
+.vendas-modelo{text-align:left}
+.vendas-marca{margin:0;font-size:16px;font-weight:900;color:#c084fc}
+.vendas-titulo{margin:2px 0 16px;font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.01em;color:#fff}
+.vendas-total{background:linear-gradient(135deg,#7c3aed,#4c1d95);border:1px solid rgba(216,180,254,.55);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(124,58,237,.45)}
+.vendas-total small{display:block;font-size:16px;font-weight:700;color:#e9d5ff}
+.vendas-total strong{display:block;margin-top:2px;font-size:44px;line-height:1.1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vendas-total span{display:block;margin-top:4px;font-size:16px;font-weight:700;color:#e9d5ff}
+.vendas-formas{margin-top:14px;border:1px solid rgba(192,132,252,.45);border-radius:20px;padding:18px 20px 8px;background:linear-gradient(180deg,rgba(59,20,112,.72),rgba(21,2,39,.92))}
+.vendas-formas h4{margin:0 0 6px;font-size:19px;font-weight:900;color:#fff}
+.vendas-forma{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(192,132,252,.28);font-size:17px;color:#f3edff}
+.vendas-forma strong{font-weight:900;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vendas-modelo .vendas-abas{margin-top:14px}
+/* Botões Hoje / Ontem do Histórico: mesma pílula roxa das abas,
+   logo abaixo do título, com o dia escolhido em roxo forte. */
+.vendas-modelo .historico-dias{margin:0 0 16px}
+.historico-dias .vendas-aba{font-size:16px;min-height:50px}
+.vendas-modelo .vendas-lista{margin-top:14px}
+.vendas-modelo .venda-item{border-radius:20px;padding:16px 18px;background:linear-gradient(180deg,rgba(59,20,112,.72),rgba(21,2,39,.92))}
+.vendas-modelo .venda-cliente{font-size:18px}
+.vendas-modelo .venda-hora{font-size:15px;color:#c9a5f2}
+.vendas-modelo .venda-itens{font-size:16px}
+.vendas-modelo .venda-pag{font-size:16px;font-weight:800;color:#4ade80}
+.vendas-modelo .venda-pag.sem-forma{color:#c9a5f2}
+.vendas-modelo .venda-valor{font-size:18px;color:#fff}
+.vendas-modelo .resumo-lista{margin-top:14px}
+.vendas-acoes{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.btn-enviar-resumo{width:100%;border:0;border-radius:16px;min-height:58px;padding:14px 18px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:18px;font-weight:900;box-shadow:0 8px 22px rgba(147,51,234,.45);cursor:pointer}
+.btn-enviar-resumo:active{transform:scale(.99)}
+.btn-enviar-resumo:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn-voltar-historico{width:100%;border:1.5px solid rgba(216,180,254,.75);border-radius:16px;min-height:58px;padding:14px 18px;background:rgba(59,20,112,.55);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.btn-voltar-historico:active{transform:scale(.99)}
+.enviar-resumo-msg{margin:0;min-height:0;font-size:15px;font-weight:700;color:#4ade80;text-align:center}
+.enviar-resumo-msg:empty{display:none}
+@media (max-width:400px){.vendas-titulo{font-size:30px}.vendas-total strong{font-size:38px}}
 .plano-lista li.trancado{color:#d8b4fe}
 .plano-lista li.trancado::before{content:"\1F512";font-size:14px}
 .plano-lista li.lista-titulo::before{content:none}
@@ -729,12 +767,15 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
      botão tem cadeado e leva para liberar no Plus, sem mostrar
      número nenhum. -->
 <div id="historico-overlay" hidden>
-  <div class="historico-wrap" role="dialog" aria-modal="true" aria-label="Histórico de vendas de hoje">
-    <div id="vendas-detalhe-view" aria-label="Detalhe das vendas de hoje">
-      <div class="resumo-dia" id="vendas-detalhe"></div>
-      <button type="button" class="planos-fechar" id="btn-voltar-vendas" aria-label="Voltar para o Balcão">← Voltar</button>
+  <div class="historico-wrap" role="dialog" aria-modal="true" aria-label="Histórico de vendas">
+    <div id="vendas-detalhe-view" aria-label="Detalhe das vendas">
+      <div class="vendas-modelo" id="vendas-detalhe"></div>
+      <div class="vendas-acoes">
+        <button type="button" class="btn-enviar-resumo" id="btn-enviar-resumo">Enviar resumo</button>
+        <p class="enviar-resumo-msg" id="enviar-resumo-msg" aria-live="polite"></p>
+        <button type="button" class="btn-voltar-historico" id="btn-voltar-vendas" aria-label="Voltar para o Balcão">Voltar</button>
+      </div>
     </div>
-    <p class="planos-rodape">Peddio · Sabor e praticidade todo dia!</p>
   </div>
 </div>
 
@@ -1014,9 +1055,12 @@ const nowHora = () => new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', mi
 let db = null;            // armazenamento compartilhado entre atendimento, chapa e produtos
 let orders = [];          // pedidos vindos ao vivo do armazenamento
 let vendasHoje = [];      // vendas de hoje da gaveta de vendas
-let vendasReady = false;  // gaveta de vendas já respondeu
-let vendasErro = false;   // gaveta de vendas não carregou
-let vendasUnsub = null, vendasTimer = null, vendasDia = null;
+let vendasOntem = [];     // vendas de ontem da mesma gaveta, só para olhar
+let vendasReady = false;  // gaveta de vendas de hoje já respondeu
+let vendasErro = false;   // gaveta de vendas de hoje não carregou
+let vendasOntemReady = false; // gaveta de vendas de ontem já respondeu
+let vendasOntemErro = false;  // gaveta de vendas de ontem não carregou
+let vendasUnsub = null, vendasOntemUnsub = null, vendasTimer = null, vendasDia = null;
 let products = [];        // cardápio da padaria, vindo ao vivo
 let ready = false;        // pedidos já responderam
 let productsReady = false;// produtos já responderam
@@ -1111,6 +1155,8 @@ async function write(fn){
 
 const colOf = name => db.collection(name);
 const todayKey = () => new Date().toLocaleDateString('en-CA');
+/* Ontem no mesmo formato AAAA-MM-DD da data guardada em cada venda. */
+const ontemKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString('en-CA'); };
 /* Número compartilhado entre os celulares, em tempo real, via Firestore.
    1) Mesmo número nos dois: o próximo número vem do contador do dia, não do celular.
    2) Espelhado em tempo real: a tela Novo pedido escuta o contador (onSnapshot).
@@ -1158,10 +1204,10 @@ function temResumo(){ return planoAtual === 'plus' || planoAtual === 'pro'; }
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
-   nome do cliente, itens, valor, data e hora. Pedidos e
-   produtos existentes não são apagados nem alterados, e
-   essas vendas nunca aparecem no Balcão (o Balcão só lê a
-   gaveta pedidos).
+   nome do cliente, itens, valor, data e hora.
+   Pedidos e produtos existentes não são
+   apagados nem alterados, e essas vendas nunca aparecem no
+   Balcão (o Balcão só lê a gaveta pedidos).
    A regra atual lojas/{uid}/{document=**} já cobre essa gaveta,
    então nenhuma regra do Firebase muda.
    Venda só entra aqui pelo botão Pagamento do Balcão: marcar
@@ -1172,10 +1218,14 @@ function vendasRef(){
   if (!user) return null;
   return firebase.firestore().collection('lojas').doc(user.uid).collection(VENDAS_COLECAO);
 }
-/* Escuta só as vendas de hoje, em tempo real. Na virada do dia,
-   passa a escutar o dia novo sozinho. */
+/* Escuta as vendas de hoje e as de ontem, em tempo real, cada
+   dia separado pela data que cada venda já guarda. Na virada do
+   dia, passa a escutar o dia novo sozinho (e ontem vira o dia
+   que acabou de terminar). Nada é apagado nem alterado: ontem
+   é só leitura, para olhar. */
 function subscribeVendas(){
   if (vendasUnsub) { try { vendasUnsub(); } catch (e) {} vendasUnsub = null; }
+  if (vendasOntemUnsub) { try { vendasOntemUnsub(); } catch (e) {} vendasOntemUnsub = null; }
   const ref = vendasRef();
   if (!ref) return;
   vendasDia = todayKey();
@@ -1185,6 +1235,12 @@ function subscribeVendas(){
     vendasReady = true; vendasErro = false;
     renderResumo();
   }, () => { vendasReady = true; vendasErro = true; renderResumo(); });
+  vendasOntemReady = false; vendasOntemErro = false;
+  vendasOntemUnsub = ref.where('data', '==', ontemKey()).onSnapshot(snap => {
+    vendasOntem = snap.docs.filter(d => d.exists).map(d => ({...d.data(), id: d.id}));
+    vendasOntemReady = true; vendasOntemErro = false;
+    renderResumo();
+  }, () => { vendasOntemReady = true; vendasOntemErro = true; renderResumo(); });
   if (vendasTimer) clearInterval(vendasTimer);
   vendasTimer = setInterval(() => {
     if (todayKey() !== vendasDia) subscribeVendas();
@@ -1198,8 +1254,19 @@ function subscribeVendas(){
 function calcularResumo(lista){
   let totalVendido = 0;
   const porProduto = {};
+  /* Por forma de pagamento, das vendas reais do dia: Pix,
+     Dinheiro e Cartão (Débito + Crédito juntos, como na foto).
+     Venda sem forma marcada entra em semForma, para a soma
+     fechar com o total sem inventar forma nenhuma. */
+  const porForma = {pix:0, dinheiro:0, cartao:0, semForma:0};
   (lista || []).forEach(v => {
-    totalVendido += Number(v.valor != null ? v.valor : v.total) || 0;
+    const valorVenda = Number(v.valor != null ? v.valor : v.total) || 0;
+    totalVendido += valorVenda;
+    const forma = pagamentoDe(v);
+    if (forma === 'pix') porForma.pix += valorVenda;
+    else if (forma === 'dinheiro') porForma.dinheiro += valorVenda;
+    else if (forma === 'debito' || forma === 'credito') porForma.cartao += valorVenda;
+    else porForma.semForma += valorVenda;
     (Array.isArray(v.itens) ? v.itens : []).forEach(i => {
       const nome = String((i && i.n) || '').trim();
       if (!nome) return;
@@ -1213,10 +1280,12 @@ function calcularResumo(lista){
     .map(nome => ({nome: nome, qtd: porProduto[nome]}))
     .filter(x => x.qtd > 0)
     .sort((a, b) => b.qtd - a.qtd || a.nome.localeCompare(b.nome, 'pt-BR'));
+  Object.keys(porForma).forEach(k => { porForma[k] = Math.round(porForma[k] * 100) / 100; });
   return {
     totalVendido: Math.round(totalVendido * 100) / 100,
     pedidosPagos: (lista || []).length,
-    produtos: produtos
+    produtos: produtos,
+    porForma: porForma
   };
 }
 /* O histórico fica fora dos planos e só aparece na área do
@@ -1258,25 +1327,28 @@ function renderResumo(){
     } else {
       btn.classList.remove('trancado');
       btn.textContent = '🧾 Histórico';
-      btn.setAttribute('aria-label', 'Abrir o histórico de vendas de hoje');
+      btn.setAttribute('aria-label', 'Abrir o histórico de vendas');
     }
   }
   renderDetalheVendas();
 }
-/* Detalhe das vendas de hoje (só Plus e Pro), organizado para
-   não crescer sem fim conforme o dia vende:
-   - topo compacto: total vendido e pedidos pagos lado a lado;
-   - aba "Mais vendidos": só os 5 primeiros produtos, o resto
-     só aparece tocando em "Ver todos os produtos";
-   - aba "Vendas de hoje": os registros ficam só nessa aba,
-     sem empurrar o resto para baixo, e abrem com as 10 mais
-     recentes ("Ver todas as vendas" mostra o resto).
-   Cada venda mantém nome do cliente, itens, valor, hora e
-   forma de pagamento. Venda antiga, sem nome guardado, aparece
-   pelo número do pedido. A aba aberta e os "ver todos" ficam
-   guardados aqui para a tela não pular quando chega venda nova
-   em tempo real; ao abrir o detalhe de novo, volta ao começo. */
-let vendasAba = 'produtos';       // 'produtos' ou 'registros'
+/* Histórico no modelo da foto, no roxo do Peddio (só Plus e Pro):
+   "Peddio" pequeno, "Vendas de hoje" grande, botões Hoje e Ontem,
+   caixa grande roxa com o total vendido e os pedidos pagos, caixa
+   "Por forma de pagamento" (Pix, Dinheiro e Cartão, calculados das
+   vendas reais do dia escolhido) e o cartão de cada venda com nome,
+   hora, itens, "Pago no Pix" verde e valor. Embaixo ficam Enviar
+   resumo e Voltar. Hoje mostra o dia atual, como sempre; Ontem
+   mostra os mesmos números e a lista só de ontem, só para olhar,
+   sem apagar nem alterar nada. "Mais vendidos" continua acessível
+   na aba ao lado, sem bagunçar: só os 5 primeiros, o resto em
+   "Ver todos". A lista de vendas abre com as 10 mais recentes
+   ("Ver todas as vendas" mostra o resto). Nenhuma venda é
+   inventada: tudo vem da gaveta de vendas, separado pela data
+   guardada em cada venda. Venda antiga, sem nome guardado,
+   aparece pelo número do pedido. */
+let historicoDia = 'hoje';        // 'hoje' ou 'ontem'
+let vendasAba = 'registros';      // 'registros' ou 'produtos'
 let produtosTodos = false;        // true = mostrar além dos 5 primeiros
 let registrosTodos = false;       // true = mostrar além das 10 recentes
 const PRODUTOS_VISIVEIS = 5;
@@ -1284,39 +1356,62 @@ const REGISTROS_VISIVEIS = 10;
 function renderDetalheVendas(){
   const box = document.getElementById('vendas-detalhe');
   if (!box) return;
-  if (!temResumo()) { box.innerHTML = ''; return; }
-  if (!vendasReady) {
-    box.innerHTML = `
-    <h3 class="resumo-titulo">Histórico de vendas <span>de hoje</span></h3>
-    <p class="resumo-vazio">Carregando as vendas de hoje…</p>`;
-    return;
-  }
-  if (vendasErro) {
-    box.innerHTML = `
-    <h3 class="resumo-titulo">Histórico de vendas <span>de hoje</span></h3>
-    <p class="resumo-vazio">Não foi possível carregar as vendas agora. Confira a internet e abra o histórico de novo.</p>`;
-    return;
-  }
-  const r = calcularResumo(vendasHoje);
-  const topo = `
-    <h3 class="resumo-titulo">Histórico de vendas <span>de hoje</span></h3>
-    <div class="resumo-stats compacto">
-      <div class="resumo-stat total-num"><small>Total vendido</small><strong>${brl(r.totalVendido)}</strong></div>
-      <div class="resumo-stat"><small>Pedidos pagos</small><strong>${r.pedidosPagos}</strong></div>
+  const btnEnviar = document.getElementById('btn-enviar-resumo');
+  if (!temResumo()) { box.innerHTML = ''; if (btnEnviar) btnEnviar.disabled = true; return; }
+  const ontem = historicoDia === 'ontem';
+  const diaTexto = ontem ? 'ontem' : 'hoje';
+  const lista = ontem ? vendasOntem : vendasHoje;
+  const diaReady = ontem ? vendasOntemReady : vendasReady;
+  const diaErro = ontem ? vendasOntemErro : vendasErro;
+  const cabecalho = `
+    <p class="vendas-marca">Peddio</p>
+    <h3 class="vendas-titulo">Vendas de ${diaTexto}</h3>
+    <div class="vendas-abas historico-dias" role="tablist" aria-label="Vendas de hoje ou de ontem">
+      <button type="button" class="vendas-aba" role="tab" data-acao="dia-hoje" aria-selected="${!ontem}">Hoje</button>
+      <button type="button" class="vendas-aba" role="tab" data-acao="dia-ontem" aria-selected="${ontem}">Ontem</button>
     </div>`;
-  if (!vendasHoje.length) {
+  if (!diaReady) {
+    if (btnEnviar) btnEnviar.disabled = true;
+    box.innerHTML = cabecalho +
+      `<p class="resumo-vazio">Carregando as vendas de ${diaTexto}…</p>`;
+    return;
+  }
+  if (diaErro) {
+    if (btnEnviar) btnEnviar.disabled = true;
+    box.innerHTML = cabecalho +
+      '<p class="resumo-vazio">Não foi possível carregar as vendas agora. Confira a internet e abra o histórico de novo.</p>';
+    return;
+  }
+  if (btnEnviar) btnEnviar.disabled = false;
+  const r = calcularResumo(lista);
+  const topo = cabecalho + `
+    <div class="vendas-total">
+      <small>Total vendido</small>
+      <strong>${brl(r.totalVendido)}</strong>
+      <span>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'pedido pago' : 'pedidos pagos'}</span>
+    </div>
+    <div class="vendas-formas">
+      <h4>Por forma de pagamento</h4>
+      <div class="vendas-forma"><span>Pix</span><strong>${brl(r.porForma.pix)}</strong></div>
+      <div class="vendas-forma"><span>Dinheiro</span><strong>${brl(r.porForma.dinheiro)}</strong></div>
+      <div class="vendas-forma"><span>Cartão</span><strong>${brl(r.porForma.cartao)}</strong></div>
+      ${r.porForma.semForma > 0 ? `<div class="vendas-forma"><span>Sem forma marcada</span><strong>${brl(r.porForma.semForma)}</strong></div>` : ''}
+    </div>`;
+  if (!lista.length) {
     box.innerHTML = topo +
-      '<p class="resumo-vazio">Nenhuma venda registrada hoje ainda. Quando apertar Pagamento no Balcão, a venda entra aqui.</p>';
+      (ontem
+        ? '<p class="resumo-vazio">Nenhuma venda registrada ontem.</p>'
+        : '<p class="resumo-vazio">Nenhuma venda registrada hoje ainda. Quando apertar Pagamento no Balcão, a venda entra aqui.</p>');
     return;
   }
   const abas = `
-    <div class="vendas-abas" role="tablist" aria-label="Produtos mais vendidos ou registros de vendas">
+    <div class="vendas-abas" role="tablist" aria-label="Vendas de ${diaTexto} ou produtos mais vendidos">
+      <button type="button" class="vendas-aba" role="tab" data-acao="aba-registros" aria-selected="${vendasAba === 'registros'}">Vendas de ${diaTexto} <span class="aba-qtd">(${r.pedidosPagos})</span></button>
       <button type="button" class="vendas-aba" role="tab" data-acao="aba-produtos" aria-selected="${vendasAba === 'produtos'}">Mais vendidos</button>
-      <button type="button" class="vendas-aba" role="tab" data-acao="aba-registros" aria-selected="${vendasAba === 'registros'}">Vendas de hoje <span class="aba-qtd">(${r.pedidosPagos})</span></button>
     </div>`;
   let corpo;
   if (vendasAba === 'registros') {
-    const ordenadas = vendasHoje.slice().sort((x, y) =>
+    const ordenadas = lista.slice().sort((x, y) =>
       String(y.registradoEm || y.hora || '').localeCompare(String(x.registradoEm || x.hora || '')));
     const visiveis = registrosTodos ? ordenadas : ordenadas.slice(0, REGISTROS_VISIVEIS);
     corpo = `<ul class="vendas-lista">${visiveis.map(v => {
@@ -1324,29 +1419,33 @@ function renderDetalheVendas(){
            || (v.num != null ? 'Pedido Nº ' + String(v.num).padStart(2, '0') : 'Cliente sem nome');
          const itens = (Array.isArray(v.itens) ? v.itens : [])
            .filter(i => i && String(i.n || '').trim())
-           .map(i => `${Number(i.q) || 0}× ${esc(i.n)}`).join(' · ');
-         const pag = PAGAMENTOS[String(v.pagamento || '').toLowerCase()];
+           .map(i => `${Number(i.q) || 0}× ${esc(i.n)}`).join(', ');
+         const forma = pagamentoDe(v);
+         const pag = forma ? PAGAMENTOS[forma] : null;
+         const pagTexto = pag
+           ? 'Pago ' + (forma === 'dinheiro' ? 'em ' : 'no ') + pag.label
+           : 'Pago';
          return `<li class="venda-item">
            <div class="venda-topo"><span class="venda-cliente">${esc(nome)}</span><span class="venda-hora">${esc(v.hora || '')}</span></div>
            ${itens ? `<p class="venda-itens">${itens}</p>` : ''}
-           <div class="venda-rodape"><span class="venda-pag">${pag ? esc(pag.label) : ''}</span><span class="venda-valor">${brl(v.valor != null ? v.valor : v.total)}</span></div>
+           <div class="venda-rodape"><span class="venda-pag${pag ? '' : ' sem-forma'}">${esc(pagTexto)}</span><span class="venda-valor">${brl(v.valor != null ? v.valor : v.total)}</span></div>
          </li>`;
        }).join('')}</ul>` +
       (ordenadas.length > REGISTROS_VISIVEIS
         ? `<button type="button" class="vendas-ver-mais" data-acao="registros-todos">${registrosTodos
             ? 'Mostrar só as ' + REGISTROS_VISIVEIS + ' mais recentes'
-            : 'Ver todas as ' + ordenadas.length + ' vendas de hoje'}</button>`
+            : 'Ver todas as ' + ordenadas.length + ' vendas de ' + diaTexto}</button>`
         : '');
   } else if (r.produtos.length) {
     const visiveis = produtosTodos ? r.produtos : r.produtos.slice(0, PRODUTOS_VISIVEIS);
-    corpo = `<ol class="resumo-lista" style="margin-top:14px">${visiveis.map((x, idx) => `<li><span class="pos">${idx + 1}</span><span class="nome">${esc(x.nome)}</span><span class="qtd">${x.qtd}×</span></li>`).join('')}</ol>` +
+    corpo = `<ol class="resumo-lista">${visiveis.map((x, idx) => `<li><span class="pos">${idx + 1}</span><span class="nome">${esc(x.nome)}</span><span class="qtd">${x.qtd}×</span></li>`).join('')}</ol>` +
       (r.produtos.length > PRODUTOS_VISIVEIS
         ? `<button type="button" class="vendas-ver-mais" data-acao="produtos-todos">${produtosTodos
             ? 'Mostrar só os ' + PRODUTOS_VISIVEIS + ' primeiros'
             : 'Ver todos os ' + r.produtos.length + ' produtos'}</button>`
         : '');
   } else {
-    corpo = '<p class="resumo-vazio">As vendas de hoje ainda não têm produtos para mostrar aqui.</p>';
+    corpo = `<p class="resumo-vazio">As vendas de ${diaTexto} ainda não têm produtos para mostrar aqui.</p>`;
   }
   box.innerHTML = topo + abas + corpo;
 }
@@ -1357,7 +1456,10 @@ function renderDetalheVendas(){
 function mostrarDetalheVendas(){
   if (!noBalcao()) return;
   if (!temResumo()) { mostrarPlanos(false); mostrarUpgradePlus(); return; }
-  vendasAba = 'produtos'; produtosTodos = false; registrosTodos = false;
+  historicoDia = 'hoje';
+  vendasAba = 'registros'; produtosTodos = false; registrosTodos = false;
+  const msgEnviar = document.getElementById('enviar-resumo-msg');
+  if (msgEnviar) msgEnviar.textContent = '';
   renderResumo();
   const ovPlanos = document.getElementById('planos-overlay');
   if (ovPlanos) ovPlanos.hidden = true;
@@ -1367,6 +1469,62 @@ function mostrarDetalheVendas(){
 function fecharHistorico(){
   const ov = document.getElementById('historico-overlay');
   if (ov) ov.hidden = true;
+}
+/* Enviar resumo (botão da foto): monta o texto com os números
+   reais do dia escolhido nos botões Hoje/Ontem e abre o
+   compartilhamento do celular; se não der, copia o texto para
+   colar onde quiser. Não finge envio: quem escolhe para onde
+   vai é a pessoa, na tela do celular. */
+async function enviarResumoVendas(){
+  const ontem = historicoDia === 'ontem';
+  const diaTexto = ontem ? 'ontem' : 'hoje';
+  if (!temResumo() || !(ontem ? vendasOntemReady : vendasReady) || (ontem ? vendasOntemErro : vendasErro)) return;
+  const r = calcularResumo(ontem ? vendasOntem : vendasHoje);
+  const linhas = [
+    'Peddio — Vendas de ' + diaTexto,
+    'Total vendido: ' + brl(r.totalVendido),
+    r.pedidosPagos + (r.pedidosPagos === 1 ? ' pedido pago' : ' pedidos pagos'),
+    '',
+    'Por forma de pagamento',
+    'Pix: ' + brl(r.porForma.pix),
+    'Dinheiro: ' + brl(r.porForma.dinheiro),
+    'Cartão: ' + brl(r.porForma.cartao)
+  ];
+  if (r.porForma.semForma > 0) linhas.push('Sem forma marcada: ' + brl(r.porForma.semForma));
+  if (r.produtos.length) {
+    linhas.push('', 'Mais vendidos');
+    r.produtos.slice(0, PRODUTOS_VISIVEIS).forEach((x, idx) => {
+      linhas.push((idx + 1) + '. ' + x.nome + ' — ' + x.qtd + '×');
+    });
+  }
+  const texto = linhas.join('\n');
+  const msg = document.getElementById('enviar-resumo-msg');
+  if (navigator.share) {
+    try {
+      await navigator.share({title: 'Peddio — Vendas de ' + diaTexto, text: texto});
+      if (msg) msg.textContent = '';
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return; /* a pessoa fechou a tela de enviar */
+    }
+  }
+  let copiou = false;
+  try {
+    await navigator.clipboard.writeText(texto);
+    copiou = true;
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { copiou = document.execCommand('copy'); } catch (e2) { copiou = false; }
+    ta.remove();
+  }
+  if (msg) msg.textContent = copiou
+    ? 'Resumo copiado. Cole onde quiser enviar.'
+    : 'Não foi possível enviar o resumo agora.';
 }
 
 function atingiuLimite(){ return pedidosHoje >= limiteDoPlano(); }
@@ -2099,7 +2257,7 @@ document.addEventListener('click', async e => {
   if (b) {
     const o = orders.find(x => x.id === b.dataset.balcao);
     if (!o) return;
-    /* Pagamento: salva a venda na gaveta de teste e só então some */
+    /* Pagamento: salva a venda na gaveta de vendas e só então some */
     if (o.st === 'balcao') pagarNoBalcao(o);
     return;
   }
@@ -2237,7 +2395,13 @@ document.getElementById('vendas-detalhe').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-acao]');
   if (!btn) return;
   const acao = btn.getAttribute('data-acao');
-  if (acao === 'aba-produtos') vendasAba = 'produtos';
+  if (acao === 'dia-hoje' || acao === 'dia-ontem') {
+    historicoDia = acao === 'dia-ontem' ? 'ontem' : 'hoje';
+    produtosTodos = false; registrosTodos = false;
+    const msgEnviar = document.getElementById('enviar-resumo-msg');
+    if (msgEnviar) msgEnviar.textContent = '';
+  }
+  else if (acao === 'aba-produtos') vendasAba = 'produtos';
   else if (acao === 'aba-registros') vendasAba = 'registros';
   else if (acao === 'produtos-todos') produtosTodos = !produtosTodos;
   else if (acao === 'registros-todos') registrosTodos = !registrosTodos;
@@ -2245,6 +2409,7 @@ document.getElementById('vendas-detalhe').addEventListener('click', (e) => {
   renderDetalheVendas();
 });
 document.getElementById('btn-voltar-vendas').addEventListener('click', fecharHistorico);
+document.getElementById('btn-enviar-resumo').addEventListener('click', enviarResumoVendas);
 var btnFecharPlanos = document.getElementById('btn-fechar-planos'); if (btnFecharPlanos) btnFecharPlanos.addEventListener('click', esconderPlanos);
 document.getElementById('card-plus').addEventListener('click', () => { if (planoAtual === 'basico') mostrarUpgradePlus(); });
 document.getElementById('card-plus').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && planoAtual === 'basico') { e.preventDefault(); mostrarUpgradePlus(); } });
