@@ -611,6 +611,92 @@ textarea{min-height:72px}
 .planos-fechar[hidden]{display:none}
 .planos-rodape{margin:18px 0 0;font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
 @media (max-width:400px){.planos-titulo{font-size:32px}.plano-preco{font-size:31px}.plano-nome{font-size:19px}.plano-lista{font-size:14.5px}.planos-pix-chave{font-size:23px}.planos-pix-valor span{font-size:19px}.upgrade-titulo{font-size:27px}}
+
+/* ===== Tela limpa, só o essencial no topo =====
+   Vale em TODOS os planos (body.tela-limpa, já no HTML e
+   reforçado pelo aplicarVisualLimpo), sem depender do plano
+   guardado: a tela normal, com o quadrado, não volta.
+   - o quadrado grande ao redor do Peddio some da tela de Pedidos;
+   - no topo ficam só Função, Trocar função, Ver planos e o
+     botão Configurações, em pílulas numa tela escura e simples;
+   - Ativar notificações e Histórico saem do topo e moram
+     dentro de Configurações (no Básico o Histórico continua
+     com cadeado, sem mostrar número nenhum; no Plus e no Pro
+     ele abre de verdade, de dentro das Configurações);
+   - no Balcão vale o mesmo topo limpo, sem o Histórico grande.
+   O que muda por plano é só o cadeado do Histórico e os
+   limites, nunca mais a cara da tela. */
+body.tela-limpa{
+  background:
+    radial-gradient(110% 30% at 50% 0%, #2a0a4d 0%, #150227 55%, transparent 100%),
+    linear-gradient(180deg,#150227 0%,#0d0218 40%,#0d0218 100%);
+  background-attachment:fixed;
+}
+body.tela-limpa #brand-app{display:none!important}
+body.tela-limpa .top{background:linear-gradient(180deg,#150227 0%,rgba(13,2,24,.94) 100%)}
+body.tela-limpa #rolebar{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-top:14px;align-items:stretch;max-width:720px;
+}
+body.tela-limpa #rolebar[hidden]{display:none!important}
+body.tela-limpa #btn-notify,
+body.tela-limpa #btn-historico{display:none!important}
+/* No Balcão o topo limpo continua aparecendo inteiro
+   (antes, no Balcão, só o Histórico grande ficava). */
+body.tela-limpa.tela-balcao #role-chip,
+body.tela-limpa.tela-balcao #btn-trocar-funcao,
+body.tela-limpa.tela-balcao #btn-planos{display:flex!important}
+body.tela-limpa.tela-balcao .planos-historico{width:auto}
+body.tela-limpa #role-chip,
+body.tela-limpa #btn-trocar-funcao,
+body.tela-limpa #btn-config,
+body.tela-limpa #btn-sair{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;margin:0;padding:11px 12px;
+  border-radius:999px;font-size:15.5px;font-weight:800;line-height:1.2;text-align:center;
+}
+body.tela-limpa #btn-trocar-funcao,
+body.tela-limpa #btn-config,
+body.tela-limpa #btn-sair{
+  background:rgba(43,11,78,.55);border:1px solid rgba(192,132,252,.4);color:#f3edff;
+}
+body.tela-limpa #btn-config svg{width:21px;height:21px;flex:0 0 auto;color:#c084fc}
+body.tela-limpa .planos-historico{display:block;width:100%}
+body.tela-limpa #btn-planos{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;margin:0;padding:11px 12px;
+  border-radius:999px;font-size:15.5px;font-weight:900;line-height:1.2;
+}
+body.tela-limpa #btn-sair{grid-column:1/-1}
+body.tela-limpa #btn-sair[hidden]{display:none!important}
+@media (max-width:359px){
+  body.tela-limpa #role-chip,
+  body.tela-limpa #btn-trocar-funcao,
+  body.tela-limpa #btn-config,
+  body.tela-limpa #btn-planos{font-size:14px;padding:10px 8px}
+}
+/* Tela de Configurações: onde ficam Ativar notificações e
+   Histórico, em qualquer plano. Mesmo fundo escuro dos planos. */
+#config-overlay{position:fixed;inset:0;z-index:9997;overflow-y:auto;padding:18px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:radial-gradient(90% 40% at 50% 0%,#3b1470 0%,#150227 60%),linear-gradient(180deg,#150227,#0d0218)}
+#config-overlay[hidden]{display:none}
+.config-wrap{max-width:560px;margin:0 auto;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.config-titulo{margin:10px 0 4px;font-size:32px;line-height:1.1;font-weight:900;text-align:center}
+.config-titulo span{color:#c084fc}
+.config-sub{margin:0 0 22px;color:#e9d5ff;font-size:15.5px;text-align:center}
+.config-lista{display:flex;flex-direction:column;gap:12px}
+.config-item{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  border:1px solid rgba(192,132,252,.45);border-radius:20px;padding:18px;
+  background:linear-gradient(180deg,rgba(59,20,112,.72),rgba(21,2,39,.92));color:#fff;cursor:pointer;
+}
+.config-item:active{transform:scale(.99)}
+.config-item .config-ico{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#a855f7,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:23px}
+.config-item .config-texto{flex:1;min-width:0}
+.config-item .config-nome{display:block;font-size:18px;font-weight:900;line-height:1.25}
+.config-item .config-desc{display:block;margin-top:2px;font-size:14.5px;color:#d8b4fe;line-height:1.4}
+.config-item .config-seta{flex:0 0 auto;color:#c084fc;font-size:26px;font-weight:800;line-height:1}
+.config-fechar{width:100%;margin-top:22px;border:1.5px solid rgba(216,180,254,.75);border-radius:16px;min-height:58px;padding:14px 18px;background:rgba(59,20,112,.55);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.config-fechar:active{transform:scale(.99)}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a0a4d">
@@ -622,7 +708,7 @@ textarea{min-height:72px}
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
 </script>
 </head>
-<body>
+<body class="tela-limpa">
 
 <div id="login">
   <div class="brand-hero" id="brand-login">
@@ -651,10 +737,13 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- v2.0: função deste aparelho + botão de notificações (visível depois do login) -->
 <div class="rolebar" id="rolebar" hidden>
   <span class="role-chip" id="role-chip">Função: —</span>
+  <!-- Configurações, em qualquer plano: onde ficam Ativar
+       notificações e Histórico, fora do topo limpo. -->
+  <button type="button" class="small-btn" id="btn-config" aria-label="Abrir configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg> Configurações</button>
   <button type="button" class="small-btn" id="btn-notify">🔔 Ativar notificações</button>
   <button type="button" class="small-btn" id="btn-trocar-funcao">Trocar função</button>
   <div class="planos-historico" id="planos-historico">
-    <button type="button" class="small-btn btn-planos" id="btn-planos">⭐ Planos</button>
+    <button type="button" class="small-btn btn-planos" id="btn-planos">✦ Ver planos</button>
     <!-- Histórico só na área do Balcão: começa escondido e o
          renderResumo só mostra na função Balcão, na tela #balcao. -->
     <button type="button" class="small-btn btn-historico trancado" id="btn-historico" aria-label="Histórico de vendas, liberado no Plus" hidden>🔒 Histórico</button>
@@ -776,6 +865,38 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         <button type="button" class="btn-voltar-historico" id="btn-voltar-vendas" aria-label="Voltar para o Balcão">Voltar</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Configurações, em qualquer plano: Ativar notificações e
+     Histórico moram aqui dentro, fora do topo limpo. No Básico
+     o Histórico tem cadeado e leva para liberar no Plus, sem
+     mostrar número nenhum; no Plus e no Pro ele abre de verdade.
+     O nome do plano e o cadeado são ajustados no
+     aplicarVisualLimpo conforme o plano guardado. -->
+<div id="config-overlay" hidden>
+  <div class="config-wrap" role="dialog" aria-modal="true" aria-labelledby="config-titulo">
+    <h2 class="config-titulo" id="config-titulo">Configura<span>ções</span></h2>
+    <p class="config-sub" id="config-plano">Plano Básico</p>
+    <div class="config-lista">
+      <button type="button" class="config-item" id="btn-config-notify">
+        <span class="config-ico" aria-hidden="true">🔔</span>
+        <span class="config-texto">
+          <span class="config-nome">Ativar notificações</span>
+          <span class="config-desc">Avisos de pedidos neste celular</span>
+        </span>
+        <span class="config-seta" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="config-item" id="btn-config-historico" aria-label="Histórico de vendas, liberado no Plus">
+        <span class="config-ico" id="config-historico-ico" aria-hidden="true">🔒</span>
+        <span class="config-texto">
+          <span class="config-nome">Histórico</span>
+          <span class="config-desc" id="config-historico-desc">Vendas do dia, liberado no Plano Plus</span>
+        </span>
+        <span class="config-seta" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <button type="button" class="config-fechar" id="btn-fechar-config">← Voltar</button>
   </div>
 </div>
 
@@ -1200,6 +1321,42 @@ function ehDono(){
 }
 function limiteDoPlano(){ return (PLANOS[planoAtual] || PLANOS.basico).limite; }
 function temResumo(){ return planoAtual === 'plus' || planoAtual === 'pro'; }
+/* Tela limpa em TODOS os planos: tira o quadrado grande do
+   Peddio e deixa no topo só Função, Trocar função, Ver planos
+   e Configurações. A classe fica sempre ligada (já vem no
+   HTML); o que muda por plano é só dentro das Configurações:
+   o nome do plano e o Histórico com cadeado no Básico, aberto
+   no Plus e no Pro. Chamado em todo renderCota. */
+function aplicarVisualLimpo(){
+  document.body.classList.add('tela-limpa');
+  const btnConfig = document.getElementById('btn-config');
+  if (btnConfig) btnConfig.hidden = false;
+  const btnPlanos = document.getElementById('btn-planos');
+  if (btnPlanos) btnPlanos.textContent = '✦ Ver planos';
+  const sub = document.getElementById('config-plano');
+  if (sub) sub.textContent = 'Plano ' + (PLANOS[planoAtual] || PLANOS.basico).nome;
+  const ico = document.getElementById('config-historico-ico');
+  const desc = document.getElementById('config-historico-desc');
+  const item = document.getElementById('btn-config-historico');
+  if (temResumo()) {
+    if (ico) ico.textContent = '🧾';
+    if (desc) desc.textContent = 'Vendas de hoje e de ontem';
+    if (item) item.setAttribute('aria-label', 'Abrir o histórico de vendas');
+  } else {
+    if (ico) ico.textContent = '🔒';
+    if (desc) desc.textContent = 'Vendas do dia, liberado no Plano Plus';
+    if (item) item.setAttribute('aria-label', 'Histórico de vendas, liberado no Plus');
+  }
+}
+function mostrarConfig(){
+  aplicarVisualLimpo();
+  const ov = document.getElementById('config-overlay');
+  if (ov) { ov.hidden = false; ov.scrollTop = 0; }
+}
+function fecharConfig(){
+  const ov = document.getElementById('config-overlay');
+  if (ov) ov.hidden = true;
+}
 /* Gaveta de vendas.
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
@@ -1310,8 +1467,9 @@ function renderResumo(){
   const mostrarHistorico = noBalcao();
   if (btn) btn.hidden = !mostrarHistorico;
   if (caixa) caixa.classList.toggle('com-historico', mostrarHistorico);
-  if (!mostrarHistorico) {
-    /* Fora do Balcão nem a tela do histórico fica aberta. */
+  if (!mostrarHistorico && !historicoViaConfig) {
+    /* Fora do Balcão a tela do histórico só fica aberta se foi
+       aberta pelas Configurações (Plus e Pro). */
     const ovHist = document.getElementById('historico-overlay');
     if (ovHist && !ovHist.hidden) ovHist.hidden = true;
   }
@@ -1453,8 +1611,10 @@ function renderDetalheVendas(){
    abrem a tela separada do histórico; no Básico, o botão com
    cadeado abre os planos direto no pagamento do Plus, sem
    mostrar número nenhum. Voltar retorna para o Balcão. */
-function mostrarDetalheVendas(){
-  if (!noBalcao()) return;
+let historicoViaConfig = false;
+function mostrarDetalheVendas(viaConfig){
+  if (!viaConfig && !noBalcao()) return;
+  historicoViaConfig = !!viaConfig;
   if (!temResumo()) { mostrarPlanos(false); mostrarUpgradePlus(); return; }
   historicoDia = 'hoje';
   vendasAba = 'registros'; produtosTodos = false; registrosTodos = false;
@@ -1467,6 +1627,7 @@ function mostrarDetalheVendas(){
   if (ov) { ov.hidden = false; ov.scrollTop = 0; }
 }
 function fecharHistorico(){
+  historicoViaConfig = false;
   const ov = document.getElementById('historico-overlay');
   if (ov) ov.hidden = true;
 }
@@ -1538,6 +1699,7 @@ function planoRef(){
    marca o plano ativo lá e tranca o "+ Novo pedido" quando
    acaba. Os pedidos que já existem não são apagados. */
 function renderCota(){
+  aplicarVisualLimpo();
   const plano = PLANOS[planoAtual] || PLANOS.basico;
   const limite = plano.limite;
   const faltam = Math.max(0, limite - pedidosHoje);
@@ -2388,9 +2550,24 @@ $('#form').addEventListener('submit', async e => {
 
 /* v2.0: botões da barra de função e do aviso na tela */
 document.getElementById('btn-notify').addEventListener('click', pedirPermissaoNotificacao);
+/* Configurações do Básico: notificações e histórico moram aqui.
+   Fechar antes de agir, para o aviso/planos aparecerem na tela. */
+document.getElementById('btn-config').addEventListener('click', mostrarConfig);
+document.getElementById('btn-fechar-config').addEventListener('click', fecharConfig);
+document.getElementById('btn-config-notify').addEventListener('click', () => { fecharConfig(); pedirPermissaoNotificacao(); });
+document.getElementById('btn-config-historico').addEventListener('click', () => {
+  fecharConfig();
+  /* No Básico o histórico tem cadeado: abre os planos direto no
+     pagamento do Plus, sem mostrar número nenhum. No Plus e no
+     Pro ele abre de verdade, de qualquer função, pelas
+     Configurações. */
+  if (!temResumo()) { mostrarPlanos(false); mostrarUpgradePlus(); }
+  else mostrarDetalheVendas(true);
+});
+aplicarVisualLimpo();
 document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
 document.getElementById('btn-planos').addEventListener('click', () => mostrarPlanos(atingiuLimite()));
-document.getElementById('btn-historico').addEventListener('click', mostrarDetalheVendas);
+document.getElementById('btn-historico').addEventListener('click', () => mostrarDetalheVendas(false));
 document.getElementById('vendas-detalhe').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-acao]');
   if (!btn) return;
@@ -2522,8 +2699,7 @@ applyView();
      do dono neste celular e mostra o botão "Sair". Aí toca em "Sair",
      e na tela de login a caixinha já aparece marcada. */
   var toquesApp = 0, ultimoToqueApp = 0;
-  var brandApp = document.getElementById('brand-app');
-  if (brandApp) brandApp.addEventListener('click', function(){
+  function toqueDonoApp(){
     var agora = Date.now();
     if (agora - ultimoToqueApp > 3000) toquesApp = 0;
     ultimoToqueApp = agora;
@@ -2534,7 +2710,15 @@ applyView();
       mostrarSairSeDono();
       try { renderCota(); } catch (e) {}
     }
-  });
+  }
+  var brandApp = document.getElementById('brand-app');
+  if (brandApp) brandApp.addEventListener('click', toqueDonoApp);
+  /* Na tela limpa o quadrado do Peddio não existe mais, então
+     os 5 toques do dono também valem no botão "Função: ..." do
+     topo limpo — senão o dono ficava sem como ligar o modo dele
+     (e sem destravar plano). */
+  var roleChip = document.getElementById('role-chip');
+  if (roleChip) roleChip.addEventListener('click', toqueDonoApp);
   if (pedirSempre) {
     try { auth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
   }
