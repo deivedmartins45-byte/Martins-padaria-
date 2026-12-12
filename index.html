@@ -323,7 +323,7 @@ body.tela-balcao #role-chip,body.tela-balcao #btn-notify,body.tela-balcao #btn-t
    função na correria. Atendente não vê esse botão. Ele fica no
    lugar da caixa "Nenhum pedido aqui", embaixo das abas, e não
    mais no topo da tela; mesmo tamanho e mesmo roxo claro. */
-.voltar-funcao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:66px;margin:0;padding:14px 18px;border-radius:18px;background:var(--brand-light);color:#2a0a4d;font-size:21px;font-weight:900;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 6px 20px rgba(192,132,252,.55)}
+.voltar-funcao{display:flex;grid-column:1/-1;align-items:center;justify-content:center;gap:8px;width:100%;min-height:66px;margin:0;padding:14px 18px;border-radius:18px;background:var(--brand-light);color:#2a0a4d;font-size:21px;font-weight:900;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 6px 20px rgba(192,132,252,.55)}
 .voltar-funcao:active{transform:scale(.99)}
 .voltar-funcao[hidden]{display:none!important}
 .alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -2165,6 +2165,11 @@ function renderBalcao(){
 
 /* ---------- Atendimento ---------- */
 function renderTabs(){
+  /* Abas Novo/Em preparo/Pronto/No balcão só na função Atendente.
+     Chapa e Balcão, ao cair em Pedidos, veem só o botão grande
+     para voltar à própria tela. */
+  const tabsEl = $('#tabs');
+  if (tabsEl) tabsEl.style.display = minhaFuncao === 'atendente' ? '' : 'none';
   const counts = {};
   ORDER_KEYS.forEach(k => counts[k] = orders.filter(o => isNaLista(o, k)).length);
   const open = counts.novo + counts.preparo + counts.pronto + counts.balcao; /* v2.0: balcão também está em aberto */
@@ -2213,13 +2218,16 @@ function renderBoard(){
     : minhaFuncao === 'balcao'
       ? '<a class="voltar-funcao" href="#balcao">← Voltar para o Balcão</a>'
       : '';
-  if (!ready) { board.innerHTML = voltar + '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'; return; }
+  /* Chapa/Balcão em Pedidos: sem abas, sem títulos e sem cartões
+     das colunas — só o botão grande para voltar à própria tela.
+     As colunas com pedidos são só da função Atendente. */
+  if (voltar) { board.innerHTML = voltar; return; }
+  if (!ready) { board.innerHTML = '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'; return; }
   board.innerHTML = ORDER_KEYS.map(k => {
     const list = orders.filter(o => isNaLista(o, k)).sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.id).localeCompare(String(b.id)));
     const pedidos = list.length ? list.map(orderCard).join('')
-      : (k === activeTab && voltar) ? ''
       : `<div class="empty">Nenhum pedido aqui.</div>`;
-    const body = (k === activeTab ? voltar : '') + pedidos;
+    const body = pedidos;
     const mobileShow = k === activeTab ? 'show-mobile' : 'hide-mobile';
     return `
       <section class="col ${mobileShow}" data-col="${k}">
