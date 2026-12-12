@@ -52,6 +52,8 @@ button{cursor:pointer}
 h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.01em}
 .count{font-size:14px;color:var(--muted);white-space:nowrap}
 .switch{color:var(--brand-light);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+/* Só o botão Produtos, ali em cima na tela de Pedidos: caixa no roxo vivo da foto e letra branca. Dentro dos produtos continua o roxo normal. */
+#link-produtos{background:linear-gradient(180deg,#9a0ac4,#7b049c);border-color:#6b0897;color:#fff;font-weight:800}
 .switch-voltar{background:var(--brand-light);color:#2a0a4d;border-color:var(--brand-light);font-weight:800;box-shadow:0 4px 16px rgba(192,132,252,.45)}
 
 /* Cabeçalho da marca Peddio, como na foto: P grande roxo, "Ped" branco + "dio" roxo claro, slogan */
@@ -161,11 +163,11 @@ textarea{min-height:72px;resize:vertical}
 .menu{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:480px){.menu{grid-template-columns:1fr 1fr}}
 .mi{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(192,132,252,.28);border-radius:20px;padding:16px 14px;background:linear-gradient(180deg,var(--surface-2),var(--surface));min-width:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.mi .nm{font-weight:700;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.mi .nm{font-weight:700;font-size:19px;line-height:1.3;overflow-wrap:anywhere;color:#fff}
 .stepper{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .stepper button{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--brand);background:transparent;color:#fff;font-size:24px;font-weight:700}
 .stepper button.plus{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent}
-.stepper span{min-width:32px;text-align:center;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.stepper span{min-width:32px;text-align:center;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:#1c0533;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
 .summary{background:#1c0533;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px}
@@ -314,6 +316,16 @@ body.tela-balcao #role-chip,body.tela-balcao #btn-notify,body.tela-balcao #btn-t
    longe sem esforço. A borda é igual à do botão Planos:
    1px sólida transparente, sem contorno claro. */
 .role-chip{background:linear-gradient(135deg,#9333ea,#6d28d9);color:#fff;font-weight:900;border:1px solid transparent;border-radius:999px;padding:9px 16px;font-size:15px;line-height:1.2;letter-spacing:.01em;box-shadow:0 4px 18px rgba(147,51,234,.65);text-shadow:0 1px 2px rgba(46,16,101,.55)}
+/* Botão grande de volta para a própria tela: quando a função do
+   celular é Chapa ou Balcão e a pessoa cai na tela de Pedidos
+   (pelo ← Voltar), ela vê de cara, em um toque, como voltar
+   para a Chapa ou para o Balcão — sem precisar caçar o Trocar
+   função na correria. Atendente não vê esse botão. Ele fica no
+   lugar da caixa "Nenhum pedido aqui", embaixo das abas, e não
+   mais no topo da tela; mesmo tamanho e mesmo roxo claro. */
+.voltar-funcao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:66px;margin:0;padding:14px 18px;border-radius:18px;background:var(--brand-light);color:#2a0a4d;font-size:21px;font-weight:900;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 6px 20px rgba(192,132,252,.55)}
+.voltar-funcao:active{transform:scale(.99)}
+.voltar-funcao[hidden]{display:none!important}
 .alert-banner{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .alert-banner button{border:0;background:#1d0b3d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
 /* Tela de escolher função — visual da segunda imagem: fundo escuro com
@@ -377,7 +389,7 @@ textarea{min-height:72px}
 .stepper button{width:52px;height:52px;font-size:24px}
 .stepper span{min-width:32px;font-size:22px}
 .summary{font-size:16px;padding:14px 16px}
-.novo-pedido .summary li{font-size:16px;padding:2px 0}
+.novo-pedido .summary li{font-size:16px;padding:10px 12px}
 .msg{font-size:15px}
 .sheet-actions button{font-size:17px;min-height:54px}
 .x{width:42px;height:42px;font-size:20px}
@@ -463,10 +475,10 @@ textarea{min-height:72px}
 .resumo-stat.total strong{font-size:36px;color:#4ade80}
 .resumo-mais{margin:18px 0 8px;font-size:16px;font-weight:900}
 .resumo-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.resumo-lista li{display:flex;align-items:center;gap:10px;font-size:16px;color:#f3edff}
-.resumo-lista .pos{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:14px;font-weight:900}
+.resumo-lista li{display:flex;align-items:center;gap:10px;font-size:16px;color:#fff;background:rgba(59,20,112,.65);border:1px solid rgba(192,132,252,.45);border-radius:14px;padding:10px 12px;font-weight:700}
+.resumo-lista .pos{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:14px;font-weight:900}
 .resumo-lista .nome{flex:1;min-width:0;overflow-wrap:anywhere}
-.resumo-lista .qtd{flex:0 0 auto;font-weight:900;color:#d8b4fe;font-variant-numeric:tabular-nums}
+.resumo-lista .qtd{flex:0 0 auto;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 .resumo-vazio{margin:12px 0 0;color:var(--muted);font-size:15px;text-align:center}
 /* Detalhe das vendas de hoje: tela separada do histórico, aberta pelo botão Histórico */
 #vendas-detalhe-view{max-width:560px;margin:0 auto;text-align:left}
@@ -1871,10 +1883,23 @@ function orderCard(o){
 
 function renderBoard(){
   const board = $('#board');
-  if (!ready) { board.innerHTML = '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'; return; }
+  /* Só para Chapa/Balcão: botão grande para voltar direto à
+     própria tela em um toque, no lugar da caixa "Nenhum pedido
+     aqui" da aba aberta (se tiver pedido, ele fica no mesmo
+     lugar, em cima dos cartões). Atendente não vê esse botão.
+     O Trocar função continua igual. */
+  const voltar = minhaFuncao === 'chapa'
+    ? '<a class="voltar-funcao" href="#chapa">← Voltar para a Chapa</a>'
+    : minhaFuncao === 'balcao'
+      ? '<a class="voltar-funcao" href="#balcao">← Voltar para o Balcão</a>'
+      : '';
+  if (!ready) { board.innerHTML = voltar + '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'; return; }
   board.innerHTML = ORDER_KEYS.map(k => {
     const list = orders.filter(o => isNaLista(o, k)).sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.id).localeCompare(String(b.id)));
-    const body = list.length ? list.map(orderCard).join('') : `<div class="empty">Nenhum pedido aqui.</div>`;
+    const pedidos = list.length ? list.map(orderCard).join('')
+      : (k === activeTab && voltar) ? ''
+      : `<div class="empty">Nenhum pedido aqui.</div>`;
+    const body = (k === activeTab ? voltar : '') + pedidos;
     const mobileShow = k === activeTab ? 'show-mobile' : 'hide-mobile';
     return `
       <section class="col ${mobileShow}" data-col="${k}">
