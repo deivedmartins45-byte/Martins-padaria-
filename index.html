@@ -392,15 +392,16 @@ textarea{min-height:72px}
 }
 
 
-/* ===== Planos Peddio: botão na barra e página de planos =====
-   Página profissional inspirada na foto de referência (fundo escuro,
-   brilho, dois cartões lado a lado, selo "Mais popular", lista com ✓
-   e botão grande), mas com a identidade do Peddio: roxo, mascote universal fofinho no topo dos planos e o P nos cartões. */
+/* ===== Planos Peddio: visual antigo que ele gostou =====
+   Urso roxo grande no topo, "Planos Peddio", pílula da cota,
+   cartão Básico em cima e SÓ o plano Plus embaixo, em destaque.
+   Apertando no Plus, abre o detalhe/pagamento dele. Fundo roxo
+   nessa cor da foto. O resto do app continua igual. */
 .btn-planos{margin-left:12px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(168,85,247,.5)}
 .fab button:disabled{opacity:.45;box-shadow:none}
 #planos-overlay{position:fixed;inset:0;z-index:9997;overflow-y:auto;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));background:radial-gradient(90% 40% at 50% 0%,#5b21b6 0%,#1c0533 60%),linear-gradient(180deg,#150227,#0d0218)}
 #planos-overlay[hidden]{display:none}
-.planos-wrap{max-width:640px;margin:0 auto;text-align:center}
+.planos-wrap{max-width:560px;margin:0 auto;text-align:center}
 .planos-mascote{position:relative;width:192px;height:217px;margin:0 auto -14px;display:block;animation:urso-flutua 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35)) drop-shadow(0 0 30px rgba(168,85,247,.35))}
 .urso-foto{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
 .urso-aberto{opacity:0;animation:urso-olho 7s ease-in-out infinite}
@@ -408,32 +409,69 @@ textarea{min-height:72px}
 @keyframes urso-olho{0%,38%{opacity:0}48%,78%{opacity:1}88%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.planos-mascote,.urso-aberto{animation:none}}
 .planos-alerta{width:54px;height:54px;margin:2px auto 0;color:#c084fc;filter:drop-shadow(0 0 12px rgba(168,85,247,.8))}
-.planos-titulo{margin:8px 0 4px;font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.planos-titulo{margin:8px 0 4px;font-size:38px;line-height:1.1;font-weight:900;letter-spacing:-.01em}
 .planos-titulo span{color:#c084fc}
-.planos-sub{margin:6px 0 0;color:#e9d5ff;font-size:16px;line-height:1.45}
+.planos-sub{margin:6px auto 0;max-width:480px;color:#e9d5ff;font-size:16.5px;line-height:1.45}
 .planos-cota{margin:14px auto 0;display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid rgba(192,132,252,.55);background:rgba(59,20,112,.65);font-weight:800;font-size:15px}
 .planos-cota.limite{background:linear-gradient(135deg,#dc2626,#7f1d1d);border-color:#fca5a5}
-.planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;text-align:left}
-.plano-card{position:relative;border:2px solid rgba(168,85,247,.55);border-radius:24px;padding:20px 14px 16px;background:linear-gradient(180deg,rgba(59,20,112,.75),rgba(21,2,39,.92));box-shadow:0 0 24px rgba(147,51,234,.28);display:flex;flex-direction:column;gap:8px}
-.plano-card.plus{border-color:#c084fc;box-shadow:0 0 34px rgba(168,85,247,.55)}
+/* Básico em cima, só o Plus embaixo, em destaque */
+.planos-grid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:24px;text-align:left}
+.plano-card{position:relative;border:2px solid rgba(168,85,247,.55);border-radius:24px;padding:22px 20px 18px;background:linear-gradient(180deg,rgba(59,20,112,.75),rgba(21,2,39,.92));box-shadow:0 0 24px rgba(147,51,234,.28);display:flex;flex-direction:column;gap:9px}
+.plano-card.plus{border-color:#c084fc;background:linear-gradient(180deg,rgba(88,28,135,.85),rgba(21,2,39,.95));box-shadow:0 0 40px rgba(168,85,247,.65);cursor:pointer}
+.plano-card.plus:active{transform:scale(.995)}
 .plano-card.ativo{outline:2px solid #4ade80;outline-offset:2px}
 .plano-selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1c0533;border:2px solid #c084fc;color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800}
-.plano-nome{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900}
-.plano-nome .mini-p{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900}
+.plano-nome{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900}
+.plano-nome .mini-p{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
 .plano-nome span{color:#c084fc}
-.plano-preco{font-size:27px;font-weight:900;line-height:1.1}
-.plano-preco small{font-size:14px;font-weight:700;color:var(--muted)}
-.plano-lista{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;color:#f3edff}
-.plano-lista li{display:flex;gap:8px}
+.plano-preco{font-size:36px;font-weight:900;line-height:1.1}
+.plano-preco small{font-size:15px;font-weight:700;color:var(--muted)}
+.plano-lista{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.4;color:#f3edff}
+.plano-lista li{display:flex;gap:9px}
 .plano-lista li::before{content:"✓";color:#c084fc;font-weight:900;flex:0 0 auto}
-.plano-btn{margin-top:auto;border:0;border-radius:999px;min-height:50px;padding:12px 10px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 6px 18px rgba(147,51,234,.5)}
+.plano-btn{margin-top:auto;border:0;border-radius:999px;min-height:54px;padding:13px 12px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 6px 18px rgba(147,51,234,.5);cursor:pointer}
 .plano-btn.atual{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:none}
 .plano-btn:disabled{opacity:.55;box-shadow:none;cursor:default}
+.plano-card.plus .plano-btn:disabled{opacity:1}
 .planos-fala-dono{margin:16px 0 0;font-weight:800;font-size:15px;color:#fca5a5}
 .planos-aviso{margin:10px 0 0;font-size:13px;color:var(--muted)}
-.planos-fechar{margin:18px auto 0;display:block;border:1px solid rgba(192,132,252,.6);background:transparent;color:#fff;border-radius:999px;min-height:50px;padding:12px 28px;font-weight:800;font-size:16px}
+.planos-pix{margin:22px auto 0;max-width:520px;text-align:center;border:2px solid rgba(192,132,252,.65);border-radius:24px;padding:20px 18px 18px;background:linear-gradient(180deg,rgba(59,20,112,.78),rgba(21,2,39,.94));box-shadow:0 0 28px rgba(147,51,234,.35)}
+.planos-pix-titulo{margin:0;font-size:23px;font-weight:900}
+.planos-pix-titulo span{color:#c084fc}
+.planos-pix-sub{margin:7px 0 0;color:#e9d5ff;font-size:15px;line-height:1.45}
+.planos-pix-valores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.planos-pix-valor{border:1px solid rgba(192,132,252,.5);border-radius:16px;padding:12px 8px;background:rgba(21,2,39,.55)}
+.planos-pix-valor strong{display:block;font-size:15px}
+.planos-pix-valor span{display:block;margin-top:3px;font-size:21px;font-weight:900;color:#d8b4fe}
+.planos-pix-valor small{color:var(--muted);font-weight:700}
+.planos-pix-rotulo{margin:18px 0 7px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe}
+.planos-pix-chave{margin:0 auto;padding:14px 10px;border:1px dashed rgba(216,180,254,.75);border-radius:16px;background:rgba(13,2,24,.72);font-size:27px;font-weight:900;letter-spacing:.06em;user-select:all;-webkit-user-select:all;word-break:break-all}
+.planos-pix-copiar{margin-top:13px;width:100%;border:0;border-radius:999px;min-height:54px;padding:13px 18px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 7px 20px rgba(34,197,94,.35);cursor:pointer}
+.planos-pix-copiar:active{transform:scale(.99)}
+.planos-pix-copiado{margin:10px 0 0;min-height:21px;font-size:15px;font-weight:800;color:#4ade80}
+.planos-pix-passos{margin:8px 0 0;padding:0;list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px;color:#f3edff;font-size:15px;line-height:1.45}
+.planos-pix-passos li{display:flex;gap:10px;align-items:flex-start}
+.planos-pix-passos b{flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:14px}
+/* Detalhe/pagamento do Plus: abre apertando no cartão Plus */
+#upgrade-plus-view{max-width:520px;margin:24px auto 0;text-align:center}
+#upgrade-plus-view[hidden],#planos-view[hidden]{display:none}
+.upgrade-titulo{margin:0;font-size:32px;line-height:1.12;font-weight:900}
+.upgrade-titulo span{color:#c084fc}
+.upgrade-fala{margin:12px auto 0;max-width:480px;color:#e9d5ff;font-size:16px;line-height:1.55}
+.upgrade-conta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.upgrade-numero{border:2px solid rgba(192,132,252,.65);border-radius:20px;padding:16px 10px;background:linear-gradient(180deg,rgba(88,28,135,.8),rgba(21,2,39,.92));box-shadow:0 0 24px rgba(147,51,234,.35)}
+.upgrade-numero strong{display:block;font-size:27px;font-weight:900}
+.upgrade-numero span{display:block;margin-top:5px;color:#e9d5ff;font-size:13.5px;font-weight:700;line-height:1.4}
+.upgrade-conta .upgrade-numero-serio strong{font-size:21px;line-height:1.3}
+.upgrade-beneficios{margin:18px 0 0;padding:18px;list-style:none;text-align:left;display:flex;flex-direction:column;gap:13px;border:2px solid rgba(168,85,247,.55);border-radius:24px;background:linear-gradient(180deg,rgba(59,20,112,.75),rgba(21,2,39,.92));box-shadow:0 0 24px rgba(147,51,234,.28)}
+.upgrade-beneficios li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:#f3edff}
+.upgrade-beneficios li::before{content:"✓";color:#c084fc;font-weight:900;flex:0 0 auto}
+.upgrade-liberar{margin-top:16px;width:100%;border:0;border-radius:999px;min-height:56px;padding:14px 18px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 6px 18px rgba(147,51,234,.5);cursor:pointer}
+.upgrade-liberar[hidden]{display:none}
+.upgrade-voltar{margin:18px auto 0;display:block;border:1px solid rgba(192,132,252,.6);background:transparent;color:#fff;border-radius:999px;min-height:52px;padding:12px 30px;font-weight:800;font-size:16px;cursor:pointer}
+.planos-fechar{margin:18px auto 0;display:block;border:1px solid rgba(192,132,252,.6);background:transparent;color:#fff;border-radius:999px;min-height:50px;padding:12px 28px;font-weight:800;font-size:16px;cursor:pointer}
 .planos-rodape{margin:18px 0 0;font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-@media (max-width:380px){.planos-titulo{font-size:29px}.plano-preco{font-size:23px}.plano-nome{font-size:17px}.plano-lista{font-size:13px}.plano-btn{font-size:14px}}
+@media (max-width:400px){.planos-titulo{font-size:32px}.plano-preco{font-size:31px}.plano-nome{font-size:19px}.plano-lista{font-size:14.5px}.planos-pix-chave{font-size:23px}.planos-pix-valor span{font-size:19px}.upgrade-titulo{font-size:27px}.upgrade-numero strong{font-size:23px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a0a4d">
@@ -495,6 +533,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
     <h2 class="planos-titulo" id="planos-titulo">Planos <span>Peddio</span></h2>
     <p class="planos-sub" id="planos-sub">Escolha o plano do seu comércio e continue pedindo sem papel.</p>
     <div><span class="planos-cota" id="planos-cota">Carregando cota de hoje…</span></div>
+    <div id="planos-view">
     <div class="planos-grid">
       <div class="plano-card" id="card-basico">
         <div class="plano-nome"><span class="mini-p">P</span> Peddio <span>Básico</span></div>
@@ -507,7 +546,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         </ul>
         <button type="button" class="plano-btn" id="btn-ir-basico">Plano Básico</button>
       </div>
-      <div class="plano-card plus" id="card-plus">
+      <div class="plano-card plus" id="card-plus" role="button" tabindex="0" aria-label="Ver detalhes do Plano Plus">
         <div class="plano-selo">★ Mais popular</div>
         <div class="plano-nome"><span class="mini-p">P</span> Peddio <span>Plus</span></div>
         <div class="plano-preco">R$ 119,90 <small>/mês</small></div>
@@ -517,11 +556,41 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
           <li>Atendente, Chapa e Balcão sincronizados</li>
           <li>Ideal para comércio movimentado</li>
         </ul>
-        <button type="button" class="plano-btn" id="btn-ir-plus">Mudar para o Plus →</button>
+        <button type="button" class="plano-btn" id="btn-ir-plus">Ver detalhes do Plus →</button>
       </div>
     </div>
     <p class="planos-fala-dono" id="planos-fala-dono" hidden>Limite atingido — fala com o dono para liberar o Plano Plus de R$ 119,90 e ter até 80 pedidos no dia. Só o dono pode destravar.</p>
-    <p class="planos-aviso" id="planos-aviso-dono" hidden>Aqui no app a troca é só uma marca, sem pagamento de verdade. Depois o dono acerta o pagamento.</p>
+    <p class="planos-aviso" id="planos-aviso-dono" hidden>O pagamento é pelo Pix no detalhe do Plus. Depois que o comprovante chegar, o dono libera o plano — não é automático.</p>
+    </div>
+    <div id="upgrade-plus-view" hidden aria-label="Pagamento do Plano Plus">
+      <h3 class="upgrade-titulo">Upgrade para o <span>Plus</span> 💜</h3>
+      <p class="upgrade-fala">Oi! Se o seu comércio já está chegando perto dos 39 pedidos do Básico, o Plus foi feito pra você não travar bem na hora do movimento. Faz a conta com a gente, sem pressa:</p>
+      <div class="upgrade-conta">
+        <div class="upgrade-numero"><strong>39 → 80</strong><span>pedidos por dia<br>mais que o dobro, são 41 pedidos a mais todo dia</span></div>
+        <div class="upgrade-numero upgrade-numero-serio"><strong>Para o seu comércio não parar</strong><span>Plano Plus: R$ 119,90 por mês<br>investimento que se paga no movimento</span></div>
+      </div>
+      <ul class="upgrade-beneficios">
+        <li><span><strong>Não perde pedido na hora do movimento:</strong> em vez de travar no pedido 40, você continua até o 80.</span></li>
+        <li><span><strong>Sem papel, tudo sincronizado na hora:</strong> Atendente, Chapa e Balcão veem o mesmo pedido ao mesmo tempo.</span></li>
+        <li><span><strong>Pagamento marcado no pedido:</strong> no Balcão já aparece se é Pix, débito, crédito ou dinheiro, sem precisar ficar perguntando.</span></li>
+        <li><span><strong>Vale a conta:</strong> se o Plus salvar só um pedido por dia que seria perdido no limite, ele já se paga com folga no mês.</span></li>
+      </ul>
+      <div class="planos-pix" aria-label="Pagamento do Plano Plus pelo Pix">
+          <h3 class="planos-pix-titulo">Pagar o Plus pelo <span>Pix</span></h3>
+        <p class="planos-pix-sub">Pague <strong>R$ 119,90</strong> nesta chave Pix e mande o comprovante para o dono. Assim que ele conferir, ele libera o Plus pra você. 😊</p>
+        <p class="planos-pix-rotulo">Chave Pix</p>
+        <p class="planos-pix-chave" id="chave-pix-plus">92993482547</p>
+        <button type="button" class="planos-pix-copiar" id="btn-copiar-pix-plus">Copiar chave Pix</button>
+        <p class="planos-pix-copiado" id="pix-copiado-plus" role="status" aria-live="polite"></p>
+        <ol class="planos-pix-passos">
+          <li><b>1</b><span>Copie a chave Pix e pague <strong>R$ 119,90</strong> do Plano Plus.</span></li>
+          <li><b>2</b><span>Mande o comprovante do pagamento para o dono.</span></li>
+          <li><b>3</b><span>O dono confere e libera o Plus: até 80 pedidos por dia. Só o dono pode destravar — a liberação não é automática.</span></li>
+        </ol>
+        <button type="button" class="upgrade-liberar" id="btn-liberar-plus" hidden>Já recebi o Pix — liberar o Plus (só o dono)</button>
+      </div>
+      <button type="button" class="upgrade-voltar" id="btn-voltar-planos">← Voltar para os planos</button>
+    </div>
     <button type="button" class="planos-fechar" id="btn-fechar-planos">Voltar</button>
     <p class="planos-rodape">Peddio · Sabor e praticidade todo dia!</p>
   </div>
@@ -967,11 +1036,12 @@ function renderCota(){
   }
   if (btnPlus) {
     if (planoAtual === 'plus') { btnPlus.textContent = '✓ Plano atual'; btnPlus.classList.add('atual'); btnPlus.disabled = true; }
-    else if (dono) { btnPlus.textContent = 'Mudar para o Plus →'; btnPlus.classList.remove('atual'); btnPlus.disabled = false; }
-    else { btnPlus.textContent = 'Fala com o dono'; btnPlus.classList.remove('atual'); btnPlus.disabled = true; }
+    else { btnPlus.textContent = 'Ver detalhes do Plus →'; btnPlus.classList.remove('atual'); btnPlus.disabled = false; }
   }
   const avisoDono = document.getElementById('planos-aviso-dono');
   if (avisoDono) avisoDono.hidden = !dono;
+  const btnLiberar = document.getElementById('btn-liberar-plus');
+  if (btnLiberar) btnLiberar.hidden = !dono || planoAtual === 'plus';
   const btnNew = document.getElementById('btn-new');
   if (btnNew) btnNew.disabled = atingiuLimite();
 }
@@ -1002,10 +1072,70 @@ function mostrarPlanos(limiteAtingido){
     if (alerta) alerta.hidden = true;
     if (falaDono) falaDono.hidden = true;
   }
+  voltarParaPlanos();
   const ov = document.getElementById('planos-overlay');
-  if (ov) ov.hidden = false;
+  if (ov) { ov.hidden = false; ov.scrollTop = 0; }
 }
-function mostrarUpgrade(){ mostrarPlanos(true); }
+/* Upgrade para o Plus: apertar no cartão Plus (embaixo) abre a tela de pagamento
+   do Plus, com os benefícios e a conta simpática para o dono do
+   comércio ler. Voltar mostra os planos de novo. Quem destrava
+   de verdade continua sendo só o dono, em mudarPlano(). */
+function mostrarUpgradePlus(){
+  renderCota();
+  const viewPlanos = document.getElementById('planos-view');
+  const viewUpgrade = document.getElementById('upgrade-plus-view');
+  const btnFechar = document.getElementById('btn-fechar-planos');
+  if (viewPlanos) viewPlanos.hidden = true;
+  if (viewUpgrade) viewUpgrade.hidden = false;
+  if (btnFechar) btnFechar.hidden = true;
+  const ov = document.getElementById('planos-overlay');
+  if (ov) ov.scrollTop = 0;
+}
+function voltarParaPlanos(){
+  const viewPlanos = document.getElementById('planos-view');
+  const viewUpgrade = document.getElementById('upgrade-plus-view');
+  const btnFechar = document.getElementById('btn-fechar-planos');
+  if (viewPlanos) viewPlanos.hidden = false;
+  if (viewUpgrade) viewUpgrade.hidden = true;
+  if (btnFechar) btnFechar.hidden = false;
+  renderCota();
+}
+/* Copia a chave Pix de verdade e avisa na tela que copiou.
+   Se o navegador não deixar copiar sozinho, seleciona a chave
+   para a pessoa copiar na mão. */
+async function copiarChavePix(btnId, avisoId){
+  const chave = '92993482547';
+  const btn = document.getElementById(btnId || 'btn-copiar-pix-plus');
+  const aviso = document.getElementById(avisoId || 'pix-copiado-plus');
+  let copiou = false;
+  try {
+    await navigator.clipboard.writeText(chave);
+    copiou = true;
+  } catch (e) {
+    try {
+      const campo = document.createElement('textarea');
+      campo.value = chave;
+      campo.setAttribute('readonly', '');
+      campo.style.position = 'fixed';
+      campo.style.opacity = '0';
+      document.body.appendChild(campo);
+      campo.select();
+      copiou = document.execCommand('copy');
+      campo.remove();
+    } catch (e2) { copiou = false; }
+  }
+  if (aviso) aviso.textContent = copiou ? '✓ Chave Pix copiada!' : 'Não consegui copiar sozinho. Aperte e segure na chave para copiar.';
+  if (btn && copiou) {
+    btn.textContent = '✓ Chave copiada';
+    setTimeout(() => { btn.textContent = 'Copiar chave Pix'; }, 3000);
+  }
+}
+function mostrarUpgrade(){
+  mostrarPlanos(true);
+  /* Limite do Básico acabou: já abre na tela de upgrade do Plus.
+     Quem já está no Plus fica na tela de planos com o aviso. */
+  if (planoAtual !== 'plus') mostrarUpgradePlus();
+}
 function esconderPlanos(){
   const ov = document.getElementById('planos-overlay');
   if (ov) ov.hidden = true;
@@ -1637,7 +1767,12 @@ document.getElementById('btn-notify').addEventListener('click', pedirPermissaoNo
 document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
 document.getElementById('btn-planos').addEventListener('click', () => mostrarPlanos(atingiuLimite()));
 document.getElementById('btn-fechar-planos').addEventListener('click', esconderPlanos);
-document.getElementById('btn-ir-plus').addEventListener('click', () => mudarPlano('plus'));
+document.getElementById('card-plus').addEventListener('click', () => { if (planoAtual !== 'plus') mostrarUpgradePlus(); });
+document.getElementById('card-plus').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && planoAtual !== 'plus') { e.preventDefault(); mostrarUpgradePlus(); } });
+document.getElementById('btn-voltar-planos').addEventListener('click', voltarParaPlanos);
+document.getElementById('btn-copiar-pix-plus').addEventListener('click', () => copiarChavePix('btn-copiar-pix-plus', 'pix-copiado-plus'));
+document.getElementById('btn-liberar-plus').addEventListener('click', () => mudarPlano('plus'));
+document.getElementById('btn-ir-plus').addEventListener('click', (e) => { e.stopPropagation(); if (planoAtual !== 'plus') mostrarUpgradePlus(); });
 document.getElementById('btn-ir-basico').addEventListener('click', () => mudarPlano('basico'));
 document.getElementById('alert-close').addEventListener('click', () => { document.getElementById('alert-banner').hidden = true; });
 
