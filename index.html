@@ -12,11 +12,12 @@
 <style>
 /* Peddio v3.0 — visual novo, igual à imagem de referência.
    Só cores, cantos, espaçamento e tipografia. Nenhuma função mudou. */
-/* Versão simples + pagamento: no Novo pedido a Atendente marca Pix, Débito,
-   Crédito ou Dinheiro e fica verde com ✓. O pagamento marcado fica salvo no
-   pedido e aparece só ele, verde, no cartão — no Balcão, no selo verde lá em
-   cima e no botão Pagamento verde. O pagamento é opcional: se a Atendente
-   não marcar nada, o cartão aparece normal, sem nenhuma linha de pagamento. */
+/* Versão simples + pagamento: os 4 meios (Pix, Débito, Crédito e Dinheiro)
+   ficam na tela da frente, no cartão do pedido — não mais no Novo pedido.
+   A Atendente toca num deles, ele fica verde com ✓ e fica salvo no pedido.
+   No Balcão, o marcado aparece no selo verde lá em cima e no botão
+   Pagamento verde. O pagamento é opcional: tocar de novo no escolhido
+   desmarca, e sem marcação nenhum fica verde. */
 :root{
   --bg:#1c0533; --surface:#2b0b4e; --surface-2:#33125e; --ink:#ffffff; --muted:#c9a5f2; --line:#5b2d8f;
   --brand:#a855f7; --brand-2:#7c3aed; --brand-light:#c084fc; --brand-ink:#ffffff; --brand-soft:#3b1470;
@@ -217,45 +218,41 @@ textarea{min-height:72px;resize:vertical}
 .small-btn.on{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
 .small-btn.danger{background:var(--danger);color:#2a0b4e;border-color:var(--danger)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-/* Tela de entrada — visual da segunda imagem: fundo roxo escuro com ondas,
-   chapéu grande fora do cartão, cartão com borda roxa brilhante, ícones nos
-   rótulos e olho para ver a senha. Só a tela de login mudou. */
-#login{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(180deg,#1e0538 0%,#150227 60%,#1a0530 100%);font-family:inherit;overflow-y:auto;overflow-x:hidden}
-#login::before{content:"";position:absolute;top:-22%;left:-35%;width:95%;height:55%;background:linear-gradient(135deg,#7c3aed,#4c1d95);border-radius:50%;transform:rotate(-14deg);opacity:.75;pointer-events:none}
-#login::after{content:"";position:absolute;bottom:-28%;right:-40%;width:95%;height:55%;background:linear-gradient(135deg,#6d28d9,#2a0a4d);border-radius:50%;transform:rotate(-14deg);opacity:.7;pointer-events:none}
-#login>*{position:relative;z-index:1}
+/* Tela de entrada — visual da foto: fundo preto, P branco em círculo
+   roxo brilhando, Peddio, slogan, E-mail e Senha escuros, checkbox
+   Pedir login sempre neste celular (modo dono) e botão Entrar no
+   sistema em degradê vermelho/rosa/roxo. Olho da senha e modo dono
+   (5 toques no desenho) continuam os mesmos. Só o visual mudou. */
+#login{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;background:#000;font-family:inherit;overflow-y:auto;overflow-x:hidden}
 #login[hidden]{display:none}
-#login .brand-hero{background:transparent;box-shadow:none;margin:0;padding:0 0 22px;border-radius:0;text-align:center}
-#login .brand-chef{width:110px;height:92px}
-#login .brand-title{font-size:44px}
-#login .brand-slogan{font-size:17px;color:#e9d5ff}
-#login .brand-slogan::before,#login .brand-slogan::after{content:"";display:inline-block;width:52px;height:1px;background:#a855f7;vertical-align:middle;margin:0 12px;opacity:.8}
-#login .lcard{width:100%;max-width:420px;background:linear-gradient(180deg,#2b0b4e,#1e0a38);border:2px solid rgba(168,85,247,.55);border-radius:28px;padding:28px 24px;box-shadow:0 0 0 1px rgba(168,85,247,.15),0 20px 50px rgba(0,0,0,.5),0 0 32px rgba(147,51,234,.35)}
-#login .lcard>p{text-align:center}
-#login .lmark{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
-#login h1{margin:18px 0 6px;font-size:28px;color:#f3edff}
-#login p{margin:0 0 20px;color:#c3b3e0;font-size:15px}
-#login label{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#c084fc;margin:14px 0 6px}
-#login label svg{width:22px;height:22px;color:#a855f7;flex:0 0 auto}
-#login input{width:100%;box-sizing:border-box;padding:14px;border-radius:16px;border:1.5px solid rgba(168,85,247,.5);background:#170a2b;color:#f3edff;font-size:16px}
-#login input:focus{outline:2px solid var(--brand-light);border-color:transparent}
+#login .brand-hero{background:transparent;box-shadow:none;margin:0;padding:0 0 34px;border-radius:0;text-align:center}
+#login .login-p-circulo{width:112px;height:112px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%);box-shadow:0 0 34px rgba(192,38,211,.85),0 0 72px rgba(124,58,237,.55)}
+#login .login-p-circulo .brand-p{width:74px;height:60px;margin:0;filter:none}
+#login .brand-title{font-size:40px;color:#fff}
+#login .brand-title span{color:#c084fc}
+#login .brand-slogan{font-size:15px;font-style:normal;color:#f5f5f5;margin-top:8px}
+#login .brand-slogan::before,#login .brand-slogan::after{content:none}
+#login .lcard{width:100%;max-width:400px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+#login label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;margin:18px 0 8px}
+#login label:first-child{margin-top:0}
+#login input{width:100%;box-sizing:border-box;padding:15px 16px;border-radius:14px;border:1px solid #26262e;background:#17171c;color:#fff;font-size:16px}
+#login input::placeholder{color:#8a8a93}
+#login input:focus{outline:2px solid #a855f7;border-color:transparent}
 #login .pass-wrap{position:relative}
 #login .pass-wrap input{padding-right:52px}
-#login .olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:#c9a5f2;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#login .olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:#a1a1aa;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #login .olho svg{width:24px;height:24px}
-#login button[type="submit"]{width:100%;margin-top:24px;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 8px 22px rgba(147,51,234,.45)}
+#login button[type="submit"]{width:100%;margin-top:26px;padding:16px;border:0;border-radius:999px;background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(233,30,140,.35),0 10px 28px rgba(124,58,237,.35)}
 #login .lerr{min-height:20px;margin-top:12px;color:#fca5a5;font-size:14px}
-#login .lcheck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:#c3b3e0;font-size:14px;line-height:1.4;cursor:pointer}
-#login .lcheck input{width:auto;margin-top:3px;accent-color:#a855f7}
-#login .lcheck small{display:block;color:#9d8bc0;font-size:12px}
-#login .ldemo{margin-top:18px;padding:14px;border-radius:14px;background:#2d1a4a;color:#c3b3e0;font-size:13px;line-height:1.6}
+#login .lcheck{display:flex;gap:10px;align-items:center;margin-top:18px;color:#e5e5e5;font-size:14px;font-weight:500;line-height:1.4;cursor:pointer}
+#login .lcheck input{width:20px;height:20px;flex:0 0 auto;margin:0;padding:0;accent-color:#9333ea}
 /* Preços, totais e exclusão de pedidos entregues */
 .pr{color:var(--brand-light);font-weight:600;font-size:15px;white-space:nowrap}
 .order-total{margin-top:12px;font-size:17px;font-weight:600;color:var(--muted)}
 .order-total strong{color:#fff;font-size:21px}
 
-/* Versão simples: pagamento no cartão do pedido — uma linha só, sem empilhar.
-   Só o pagamento marcado aparece, verde com ✓. */
+/* Versão simples: pagamento no cartão do pedido, na tela da frente.
+   Os 4 meios em pílulas numa linha só; o escolhido fica verde com ✓. */
 .pagamento-linha{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:14px}
 .pag-rotulo{color:var(--muted);font-weight:700;white-space:nowrap}
 .pag-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;border:1px solid var(--line);background:var(--brand-soft);color:var(--ink)}
@@ -266,9 +263,12 @@ textarea{min-height:72px;resize:vertical}
 .pag-opcao svg{width:17px;height:17px;flex:0 0 auto}
 .pag-opcao[aria-pressed="true"]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-color:transparent;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(22,163,74,.55)}
 .pag-opcao[aria-pressed="true"]::before{content:"\2713";font-weight:800}
-/* Versão simples: pedido sem pagamento marcado — nunca mostrar os 4 meios juntos */
-.pag-titulo{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 8px}
 @media (max-width:380px){.pag-opcao{font-size:13px;padding:9px 4px}}
+/* Os 4 meios no cartão da tela da frente: pílulas do tamanho do nome
+   (Dinheiro mais larga que Pix, como na foto), altura boa pro dedo. */
+#board .pag-opcoes{margin-top:14px}
+#board .pag-opcao{flex:1 1 auto;min-height:48px;padding:11px 8px;font-size:15px;color:#fff;cursor:pointer}
+@media (max-width:380px){#board .pag-opcao{font-size:13.5px;padding:10px 4px}}
 /* Versão simples: o bloco verde grande do meio foi tirado, como o usuário pediu.
    No Balcão, o pagamento marcado agora aparece só no selo verde lá em cima
    e no botão Pagamento verde embaixo. */
@@ -1027,7 +1027,7 @@ body.tela-limpa #btn-sair[hidden]{display:none!important}
    status, linha da função, cartão do pedido no modelo da foto
    e barra inferior fixa. Só visual e navegação: pedidos, status,
    funções, produtos, planos e Configurações continuam os mesmos.
-   A aba No balcão continua acessível na pílula abaixo dos círculos. */
+   Círculos do topo: Novo, Em preparo, Pronto e No balcão. */
 body{padding-bottom:118px}
 body:not(.tela-produtos):not(.tela-chapa):not(.tela-balcao) #rolebar{display:none!important}
 #atend .fab{display:none!important}
@@ -1059,7 +1059,7 @@ body.tela-limpa #brand-app{
   max-width:560px;margin:2px auto 0;overflow:visible;
 }
 #atend .tabs[hidden]{display:none!important}
-#atend .circulo-acao,#atend .circulo-tab{
+#atend .circulo-tab{
   display:flex;flex-direction:column;align-items:center;gap:8px;
   border:0;background:transparent;color:#fff;padding:2px 0;min-width:0;cursor:pointer;
   font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;
@@ -1070,20 +1070,13 @@ body.tela-limpa #brand-app{
   background:#1e0538;border:3.5px solid #7c3aed;color:#fff;
   font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
 }
-#atend .circulo-acao .circulo{font-size:34px;font-weight:400;border-color:#6d28d9}
 #atend .circulo-tab.st-novo .circulo{border-color:#e879f9}
 #atend .circulo-tab.st-preparo .circulo{border-color:#a855f7}
 #atend .circulo-tab.st-pronto .circulo{border-color:#22c55e}
+#atend .circulo-tab.st-balcao .circulo{border-color:#e879f9}
 #atend .circulo-tab[aria-selected="true"]{font-weight:800}
 #atend .circulo-tab[aria-selected="true"] .circulo{background:#2b0b4e;box-shadow:0 0 0 3px rgba(192,132,252,.28),0 8px 22px rgba(0,0,0,.35)}
-#atend .circulo-acao:active .circulo,#atend .circulo-tab:active .circulo{transform:scale(.97)}
-#atend .balcao-pill{
-  grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:9px;
-  border:1px solid rgba(192,132,252,.4);background:#1e0538;color:#e9d5ff;
-  border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
-}
-#atend .balcao-pill .n{background:#3b1470;border-radius:999px;padding:1px 9px;font-size:13px;font-variant-numeric:tabular-nums}
-#atend .balcao-pill[aria-selected="true"]{background:linear-gradient(135deg,#a21caf,#7c3aed);color:#fff;border-color:transparent}
+#atend .circulo-tab:active .circulo{transform:scale(.97)}
 .funcao-linha{
   display:flex;align-items:center;gap:13px;max-width:720px;margin:4px auto 0;
   padding:15px 2px;border-top:1px solid rgba(168,85,247,.2);border-bottom:1px solid rgba(168,85,247,.2);
@@ -1127,31 +1120,36 @@ body.tela-limpa #brand-app{
 #board .who{margin:0;font-size:20px;font-weight:800;line-height:1.25}
 #board .order-sub{margin-top:2px;font-size:14.5px;color:#c9a5f2;font-variant-numeric:tabular-nums}
 #board .badge{flex:0 0 auto;padding:8px 16px;font-size:14.5px;font-weight:800;color:#fff}
-#board .badge.novo{background:#9333ea}
+#board .badge.novo{background:linear-gradient(135deg,#e000a8,#c026d3)}
 #board .badge.preparo{background:#7c3aed}
 #board .badge.pronto{background:#16a34a}
 #board .badge.balcao{background:#a21caf}
-#board .items{background:#2a0a4e;border-radius:18px;padding:17px 18px;margin-top:16px;gap:13px}
-#board .items li{font-size:18px;line-height:1.35;gap:16px}
-#board .items .q{min-width:36px;font-weight:800}
+/* Visual 2.0 da foto: cada item do pedido é uma pílula colorida
+   em degradê rosa, roxo e azul, com a quantidade na frente. */
+#board .items{background:transparent;border-radius:0;padding:0;margin-top:16px;gap:9px}
+#board .items li{
+  align-self:flex-start;width:fit-content;max-width:100%;
+  font-size:17.5px;line-height:1.3;gap:14px;color:#fff;font-weight:600;
+  padding:11px 20px;border-radius:999px;overflow-wrap:anywhere;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+#board .items li:nth-child(3n+1){background:linear-gradient(90deg,#d900a6,#c026d3)}
+#board .items li:nth-child(3n+2){background:linear-gradient(90deg,#9333ea,#7c3aed)}
+#board .items li:nth-child(3n){background:linear-gradient(90deg,#4f46e5,#2563eb)}
+#board .items .q{min-width:0;font-weight:800;font-variant-numeric:tabular-nums}
 #board .order-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
 #board .order-total{margin:0;font-size:16px;font-weight:600;color:#c9a5f2}
 #board .order-total strong{font-size:27px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 #board .order-rodape .pag-pill{padding:9px 16px;font-size:15.5px;font-weight:800}
-/* Controles de pagamento de volta no cartão: Pix, Débito, Crédito e
-   Dinheiro em uma linha, logo abaixo do total. O escolhido fica verde
-   com ✓ e a pílula verde ao lado do total continua como resumo.
-   Tocar de novo no escolhido tira a marcação (pagamento opcional). */
-#board .pag-controles{margin-top:14px}
-#board .pag-opcao{min-height:48px;padding:10px 4px;font-size:14.5px;color:#fff}
-@media (max-width:430px){
-  #board .pag-opcao{font-size:13.5px}
-  #board .pag-opcao svg{display:none}
-}
 #board .actions{margin-top:16px}
 #board .actions .btn{min-height:60px;border-radius:16px;font-size:18px;font-weight:800}
 #board .btn.primary,#board .btn.preparo-btn,#board .btn.pronto-btn{
   background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;
+}
+/* Visual 2.0 da foto: Iniciar preparo em degradê rosa pra azul. */
+#board .st-novo .actions .btn.primary{
+  background:linear-gradient(90deg,#e000a8 0%,#9333ea 52%,#2563eb 100%);
+  border-radius:18px;box-shadow:0 8px 24px rgba(192,38,211,.4),0 8px 24px rgba(37,99,235,.28);
 }
 #barra-inferior{
   position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:6;
@@ -1168,10 +1166,31 @@ body.tela-limpa #brand-app{
 }
 #barra-inferior button svg{width:24px;height:24px;flex:0 0 auto}
 #barra-inferior button.ativo{background:linear-gradient(135deg,#7c3aed,#581c87);color:#fff}
+/* Visual 2.0 da foto: o Novo do meio é um círculo grande
+   saindo da barra, com aro degradê rosa/roxo/azul brilhando. */
+#barra-inferior button[data-nav="novo"]{position:relative}
+#barra-inferior button[data-nav="novo"].ativo{background:transparent}
+#barra-inferior button[data-nav="novo"] svg{
+  position:absolute;top:-32px;left:50%;transform:translateX(-50%);
+  width:66px;height:66px;padding:18px;box-sizing:border-box;border-radius:50%;
+  color:#fff;border:3px solid transparent;
+  background:radial-gradient(circle at 50% 38%,#3b1470,#1e0538 78%) padding-box,
+             linear-gradient(135deg,#f0abfc,#d900a6 32%,#7c3aed 62%,#2563eb) border-box;
+  box-shadow:0 0 22px rgba(217,0,166,.75),0 0 36px rgba(59,130,246,.45),0 10px 24px rgba(0,0,0,.5);
+  animation:novo-brilho 2.6s ease-in-out infinite;
+}
+#barra-inferior button[data-nav="novo"] span{margin-top:34px}
+@keyframes novo-brilho{
+  0%,100%{box-shadow:0 0 18px rgba(217,0,166,.65),0 0 30px rgba(59,130,246,.38),0 10px 24px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 30px rgba(217,0,166,.95),0 0 46px rgba(59,130,246,.6),0 10px 24px rgba(0,0,0,.5)}
+}
+@media (prefers-reduced-motion:reduce){
+  #barra-inferior button[data-nav="novo"] svg{animation:none}
+}
 #barra-inferior button.nav-bloqueado{opacity:.42}
 #barra-inferior button:active{transform:scale(.97)}
 @media (max-width:380px){
-  #atend .circulo-acao,#atend .circulo-tab{font-size:12.5px}
+  #atend .circulo-tab{font-size:12.5px}
   #board .order{padding:15px}
   #board .order-num-circulo{width:54px;height:54px;font-size:19px}
   #board .who{font-size:18px}
@@ -1180,6 +1199,263 @@ body.tela-limpa #brand-app{
   .funcao-texto strong{font-size:16px}
   #btn-trocar-topo{padding:11px 10px;font-size:14px}
   #barra-inferior button{font-size:11.5px}
+}
+
+/* ===== Visual conversa da foto nova: só a tela Pedidos =====
+   Topo "Pedidos" grande com função e em aberto, Ajustes e Sair
+   em pílulas, abas de texto com sublinhado roxo na ativa, cada
+   pedido como balão de conversa roxo à esquerda (nome colorido,
+   itens, total e hora; os 4 pagamentos continuam dentro do
+   balão, marcando verde e salvando), botão de ação em degradê
+   rosa/azul à direita embaixo do balão e, embaixo, as pílulas
+   Produtos, Planos e Trocar função com a barra Novo pedido.
+   Nas outras telas a barra inferior continua a de antes. */
+body.tela-pedidos{
+  background:
+    radial-gradient(110% 30% at 50% 0%, #2e0a57 0%, rgba(46,10,87,0) 60%),
+    linear-gradient(180deg,#190438 0%,#12002a 55%,#0f0124 100%);
+  background-attachment:fixed;
+  padding-bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+body.tela-limpa.tela-pedidos #brand-app{
+  display:flex!important;align-items:flex-start;justify-content:space-between;gap:12px;
+  max-width:1100px;margin:0 auto;text-align:left;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 2px 2px;
+  background:transparent;box-shadow:none;border-radius:0;
+}
+.pedidos-titulo{min-width:0}
+.pedidos-titulo h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#fff}
+.pedidos-sub{margin:3px 0 0;font-size:15px;color:#c9a5f2;font-variant-numeric:tabular-nums}
+.topo-acoes{display:flex;gap:8px;flex:0 0 auto;padding-top:2px}
+body.tela-pedidos #brand-app #btn-config-topo,
+body.tela-pedidos #brand-app #btn-sair{
+  width:auto;min-height:44px;margin:0;padding:10px 18px;border:0;border-radius:999px;
+  background:#2b0b4e;color:#fff;font-size:15px;font-weight:700;line-height:1.2;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;cursor:pointer;
+}
+body.tela-pedidos #brand-app #btn-sair[hidden]{display:none!important}
+body.tela-pedidos #brand-app #btn-config-topo:active,
+body.tela-pedidos #brand-app #btn-sair:active{transform:scale(.97)}
+#atend .top{background:linear-gradient(180deg,rgba(25,4,56,.98),rgba(18,0,42,.95))}
+#atend .tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  max-width:1100px;margin:4px auto 0;overflow:visible;
+  border-bottom:1px solid rgba(168,85,247,.28);
+}
+#atend .tabs[hidden]{display:none!important}
+#atend .tab-texto-tab{
+  border:0;background:transparent;color:#9d7bc4;padding:12px 2px 0;min-width:0;cursor:pointer;
+  justify-content:center;
+  font-size:16.5px;font-weight:600;line-height:1.2;white-space:nowrap;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#atend .tab-texto{display:inline-block;padding-bottom:11px;margin-bottom:-1px;border-bottom:3px solid transparent}
+#atend .tab-texto-tab[aria-selected="true"]{color:#fff;font-weight:800}
+#atend .tab-texto-tab[aria-selected="true"] .tab-texto{border-bottom-color:#d946ef}
+#board{max-width:720px;margin:18px auto 0}
+@media (min-width:900px){#board{max-width:1100px}}
+#board .col{gap:20px}
+#board .order{
+  background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;
+  display:flex;flex-direction:column;min-width:0;
+}
+#board .balao{
+  align-self:flex-start;width:min(82%,430px);
+  background:#2b0b4e;border-radius:20px;padding:16px 18px;
+}
+#board .balao-nome{font-size:16px;font-weight:800;line-height:1.3;margin-bottom:8px;overflow-wrap:anywhere}
+#board .balao-nome.cor-0{color:#4ade80}
+#board .balao-nome.cor-1{color:#f0abfc}
+#board .balao-nome.cor-2{color:#7dd3fc}
+#board .balao-nome.cor-3{color:#fcd34d}
+#board .balao .items{margin:0;padding:0;gap:5px;background:transparent}
+#board .balao .items li{
+  align-self:auto;width:auto;max-width:100%;padding:0;border-radius:0;box-shadow:none;
+  background:transparent;font-size:16.5px;font-weight:500;line-height:1.4;gap:8px;color:#fff;
+}
+#board .balao .items .q{min-width:36px;font-weight:600}
+#board .balao .obs{background:rgba(18,0,36,.55)}
+#board .balao-rodape{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px}
+#board .balao-total{font-size:21px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+#board .balao-hora{font-size:13.5px;color:#c9a5f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#board .balao .pag-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#board .balao .pag-opcao{
+  flex:none;min-height:44px;padding:9px 6px;font-size:14.5px;color:#fff;cursor:pointer;
+  background:rgba(18,0,36,.55);border:1px solid rgba(192,132,252,.35);border-radius:999px;
+}
+#board .balao .pag-opcao[aria-pressed="true"]{
+  background:linear-gradient(135deg,#16a34a,#22c55e);border-color:transparent;
+  box-shadow:0 4px 14px rgba(22,163,74,.5);
+}
+#board .balao .pag-pill{margin-top:12px}
+#board .order .actions{display:flex;justify-content:flex-end;margin-top:10px}
+#board .order .actions .btn{
+  flex:0 1 auto;width:auto;max-width:82%;min-height:54px;padding:13px 26px;
+  border-radius:18px;font-size:16.5px;font-weight:800;color:#fff;
+  background:linear-gradient(90deg,#e000a8 0%,#9333ea 52%,#2563eb 100%);
+  box-shadow:0 8px 24px rgba(192,38,211,.35),0 8px 24px rgba(37,99,235,.25);
+}
+#board .order .actions .btn:active{transform:scale(.98)}
+#board .delivered-foot{align-self:flex-end;width:min(82%,430px)}
+#board .empty{
+  align-self:flex-start;width:min(82%,430px);text-align:left;
+  background:#2b0b4e;border:0;border-radius:20px;padding:18px;color:#c9a5f2;
+}
+/* Embaixo, só na tela Pedidos: pílulas Produtos, Planos e
+   Trocar função, e a barra Novo pedido com o + roxo. */
+#barra-inferior .nav-pedidos{display:none}
+body.tela-pedidos #barra-inferior{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(15,1,36,.97);border-top:0;border-radius:0;backdrop-filter:blur(10px);
+}
+body.tela-pedidos #barra-inferior .nav-geral{display:none}
+body.tela-pedidos #barra-inferior .nav-pedidos{display:flex}
+body.tela-pedidos #barra-inferior .pilula{
+  flex-direction:row;align-items:center;justify-content:center;
+  min-height:52px;padding:12px 8px;border:0;border-radius:999px;
+  background:#2b0b4e;color:#fff;font-size:15.5px;font-weight:700;line-height:1.2;white-space:nowrap;
+}
+body.tela-pedidos #barra-inferior .novo-barra{
+  grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;
+  min-height:62px;padding:8px 8px 8px 22px;border:0;border-radius:999px;
+  background:#2b0b4e;color:#c9a5f2;font-size:16.5px;font-weight:600;line-height:1.2;text-align:left;
+}
+body.tela-pedidos #barra-inferior button[data-nav="novo"] span{margin-top:0}
+body.tela-pedidos #barra-inferior .novo-mais{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#c026d3,#7c3aed);color:#fff;
+  font-size:28px;font-weight:600;line-height:1;
+}
+@media (max-width:380px){
+  .pedidos-titulo h1{font-size:30px}
+  body.tela-pedidos #brand-app #btn-config-topo,
+  body.tela-pedidos #brand-app #btn-sair{padding:10px 14px;font-size:14px}
+  #atend .tab-texto-tab{font-size:15px}
+  #board .balao{width:min(88%,430px);padding:15px 16px}
+  body.tela-pedidos #barra-inferior{gap:8px;padding-inline:10px}
+  body.tela-pedidos #barra-inferior .pilula{font-size:13.5px;padding:12px 4px}
+}
+
+/* ===== Visual rosa escuro da segunda foto: só a tela Pedidos =====
+   Fundo roxo rosado escuro, pra ficar bonito sem cansar a vista
+   e sério pro dono. Os balões ficam claros, só o suficiente pra
+   ler bem, com os itens em pílulas degradê rosa/azul, total e
+   hora. As cores dos botões são as da foto: Ajustes verde, Sair
+   rosa, abas Novo azul, Preparo amarelo, Pronto verde e Balcão
+   vermelho, Iniciar preparo roxo à direita, Produtos verde,
+   Planos rosa, Trocar função azul e a barra Novo pedido clara
+   com o + amarelo. Os 4 pagamentos continuam dentro do balão,
+   marcando verde e salvando; o resto do app não muda. */
+body.tela-pedidos{
+  background:
+    radial-gradient(110% 30% at 50% 0%, rgba(219,39,119,.32) 0%, rgba(219,39,119,0) 60%),
+    linear-gradient(180deg,#3a0f33 0%,#2a0a26 55%,#1e0718 100%);
+  background-attachment:fixed;
+}
+.pedidos-titulo h1{color:#fff5fa}
+.pedidos-sub{color:#f0b8d0}
+body.tela-pedidos #brand-app #btn-config-topo{
+  background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;
+  box-shadow:0 6px 16px rgba(22,163,74,.35);
+}
+body.tela-pedidos #brand-app #btn-sair{
+  background:linear-gradient(135deg,#db2777,#ec4899);color:#fff;
+  box-shadow:0 6px 16px rgba(219,39,119,.4);
+}
+#atend .top{background:linear-gradient(180deg,rgba(58,15,51,.97),rgba(42,10,38,.95))}
+#atend .tabs{gap:8px;border-bottom:1px solid rgba(240,184,208,.18);padding-bottom:12px}
+#atend .tab-texto-tab{
+  padding:11px 4px;border-radius:999px;color:#fff;
+  font-size:15.5px;font-weight:800;
+  box-shadow:0 5px 14px rgba(0,0,0,.3);
+}
+#atend .tab-texto{padding-bottom:0;margin-bottom:0;border-bottom:0}
+#atend .tab-texto-tab.st-novo{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+#atend .tab-texto-tab.st-preparo{background:linear-gradient(135deg,#facc15,#fde047);color:#713f12}
+#atend .tab-texto-tab.st-pronto{background:linear-gradient(135deg,#16a34a,#22c55e)}
+#atend .tab-texto-tab.st-balcao{background:linear-gradient(135deg,#dc2626,#ef4444)}
+#atend .tab-texto-tab[aria-selected="true"]{
+  color:#fff;box-shadow:0 0 0 2px #2a0a26,0 0 0 4.5px #fff5fa,0 6px 16px rgba(0,0,0,.35);
+}
+#atend .tab-texto-tab.st-preparo[aria-selected="true"]{color:#713f12}
+#atend .tab-texto-tab[aria-selected="true"] .tab-texto{border-bottom-color:transparent}
+#atend .tab-texto-tab:active{transform:scale(.97)}
+#board .col-title{color:#f0b8d0}
+#board .balao{
+  background:linear-gradient(180deg,#fbe9f3,#f6d7e8);
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+}
+#board .balao-nome,
+#board .balao-nome.cor-0,#board .balao-nome.cor-1,
+#board .balao-nome.cor-2,#board .balao-nome.cor-3{color:#6d1a3f}
+#board .balao .items{gap:8px}
+#board .balao .items li:nth-child(n){
+  align-self:flex-start;width:fit-content;max-width:100%;
+  padding:9px 18px;border-radius:999px;gap:8px;
+  background:linear-gradient(90deg,#e000a8 0%,#9333ea 55%,#2563eb 100%);
+  color:#fff;font-size:16px;font-weight:700;line-height:1.3;
+  box-shadow:0 5px 14px rgba(147,51,234,.3);overflow-wrap:anywhere;
+}
+#board .balao .items .q{min-width:0;font-weight:800}
+#board .balao .obs{background:#f3c6dd;color:#6d1a3f}
+#board .balao-total{color:#4a1030}
+#board .balao-hora{color:#9d5a7c}
+#board .balao .pag-opcao{
+  background:rgba(255,255,255,.65);border:1px solid #e8a9c8;color:#6d1a3f;
+}
+#board .balao .pag-opcao[aria-pressed="true"]{
+  background:linear-gradient(135deg,#16a34a,#22c55e);border-color:transparent;color:#fff;
+  box-shadow:0 4px 14px rgba(22,163,74,.45);
+}
+#board .order .actions .btn{
+  border-radius:999px;
+  background:linear-gradient(135deg,#9333ea,#7c3aed);color:#fff;
+  box-shadow:0 8px 20px rgba(124,58,237,.4);
+}
+#board .order .actions .btn.pagamento-btn,
+#board .order .actions .btn.pago-ok{
+  background:linear-gradient(135deg,#16a34a,#22c55e);
+  box-shadow:0 8px 20px rgba(22,163,74,.35);
+}
+#board .empty{
+  background:linear-gradient(180deg,#fbe9f3,#f6d7e8);color:#6d1a3f;
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+}
+#board .delivered-note{color:#f0b8d0}
+#board .trash:not(.armado){
+  background:rgba(255,255,255,.12);border-color:rgba(240,184,208,.4);color:#fbcfe8;
+}
+#board .voltar-funcao{
+  background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;
+  box-shadow:0 8px 22px rgba(219,39,119,.4);
+}
+body.tela-pedidos #barra-inferior{background:rgba(30,7,24,.94)}
+body.tela-pedidos #barra-inferior .pilula[data-nav="produtos"]{
+  background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;
+  box-shadow:0 6px 16px rgba(22,163,74,.35);
+}
+body.tela-pedidos #barra-inferior .pilula[data-nav="planos"]{
+  background:linear-gradient(135deg,#ec4899,#db2777);color:#fff;
+  box-shadow:0 6px 16px rgba(219,39,119,.4);
+}
+body.tela-pedidos #barra-inferior #btn-trocar-topo{
+  background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;
+  box-shadow:0 6px 16px rgba(37,99,235,.4);
+}
+body.tela-pedidos #barra-inferior .novo-barra{
+  background:linear-gradient(180deg,#fbe9f3,#f6d7e8);color:#6d1a3f;font-weight:700;
+  box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+body.tela-pedidos #barra-inferior .novo-mais{
+  background:linear-gradient(135deg,#facc15,#fde047);color:#713f12;
+  box-shadow:0 5px 14px rgba(250,204,21,.4);
+}
+@media (max-width:380px){
+  #atend .tabs{gap:6px}
+  #atend .tab-texto-tab{font-size:14px;padding:10px 2px}
+  #board .balao .items li:nth-child(n){font-size:15px;padding:8px 15px}
 }
 </style>
 <link rel="manifest" href="manifest.json">
@@ -1192,24 +1468,23 @@ body.tela-limpa #brand-app{
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
 </script>
 </head>
-<body class="tela-limpa">
+<body class="tela-limpa tela-pedidos">
 
 <div id="login">
   <div class="brand-hero" id="brand-login">
-    <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad)">P</text></svg>
+    <span class="login-p-circulo"><svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad)">P</text></svg></span>
     <h1 class="brand-title">Ped<span>dio</span></h1>
     <p class="brand-slogan">Sabor e praticidade todo dia!</p>
   </div>
   <form class="lcard" id="loginForm" autocomplete="on">
-    <p>Entre para acessar o painel de pedidos.</p>
-    <label for="lEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg> E-mail</label>
+    <label for="lEmail">E-mail</label>
     <input id="lEmail" type="email" placeholder="seu@email.com" autocomplete="username" required>
-    <label for="lPass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Senha</label>
+    <label for="lPass">Senha</label>
     <div class="pass-wrap">
       <input id="lPass" type="password" placeholder="Sua senha" autocomplete="current-password" required>
       <button type="button" class="olho" id="btn-olho" aria-label="Mostrar senha" title="Mostrar senha"><svg id="olho-fechado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.9 3.9"/><path d="M6.6 6.6A16 16 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg id="olho-aberto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
-    <label class="lcheck" id="lcheck-dono" for="lSempreLogin" hidden><input type="checkbox" id="lSempreLogin"> <span>Pedir login sempre neste celular<small>Só neste celular. Os outros continuam entrando direto.</small></span></label>
+    <label class="lcheck" id="lcheck-dono" for="lSempreLogin" hidden><input type="checkbox" id="lSempreLogin"> <span>Pedir login sempre neste celular</span></label>
     <button type="submit">Entrar no sistema →</button>
     <div class="lerr" id="lErr"></div>
     
@@ -1600,10 +1875,19 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
+  <!-- Topo da tela Pedidos, como na foto: título grande com a
+       função e quantos estão em aberto, Ajustes (abre as
+       Configurações) e Sair em pílulas. O Sair continua só no
+       celular do dono, como antes. -->
   <div class="brand-hero" id="brand-app">
-    <button type="button" id="btn-sair" hidden aria-label="Sair" title="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Sair</span></button>
-    <h1 class="brand-title">Ped<span>dio</span></h1>
-    <button type="button" id="btn-config-topo" aria-label="Abrir configurações" title="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></button>
+    <div class="pedidos-titulo">
+      <h1>Pedidos</h1>
+      <p class="pedidos-sub"><span id="funcao-nome">Atendente</span>, <span id="funcao-abertos">0 em aberto</span></p>
+    </div>
+    <div class="topo-acoes">
+      <button type="button" id="btn-config-topo" aria-label="Abrir configurações" title="Configurações">Ajustes</button>
+      <button type="button" id="btn-sair" hidden aria-label="Sair" title="Sair">Sair</button>
+    </div>
   </div>
   <div class="top">
     <div class="top-row">
@@ -1614,15 +1898,6 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Status dos pedidos" id="tabs"></div>
-  </div>
-
-  <div class="funcao-linha" id="funcao-linha">
-    <span class="funcao-avatar" id="funcao-avatar" aria-hidden="true">A</span>
-    <div class="funcao-texto">
-      <strong id="funcao-nome">Atendente</strong>
-      <span id="funcao-abertos">0 em aberto</span>
-    </div>
-    <button type="button" id="btn-trocar-topo">Trocar função</button>
   </div>
 
   <main class="board" id="board"></main>
@@ -1650,16 +1925,6 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       <div class="summary empty-sum" id="summary">Nenhum item escolhido.</div>
 
       <textarea id="obs" maxlength="160" placeholder="Observações ou produto que não está na lista" aria-label="Observações"></textarea>
-
-      <div>
-        <p class="pag-titulo">Pagamento</p>
-        <div class="pag-opcoes" id="pag-opcoes" role="group" aria-label="Pagamento do pedido">
-          <button type="button" class="pag-opcao" data-pag="pix" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7 7-7 7-7-7 7-7zm0 4.2L8.2 10 12 13.8 15.8 10 12 7.2z"/></svg>Pix</button>
-          <button type="button" class="pag-opcao" data-pag="debito" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Débito</button>
-          <button type="button" class="pag-opcao" data-pag="credito" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M6 15h4"/></svg>Crédito</button>
-          <button type="button" class="pag-opcao" data-pag="dinheiro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Dinheiro</button>
-        </div>
-      </div>
 
       <div class="msg" id="msg" role="status"></div>
 
@@ -1725,14 +1990,21 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
   <div class="plist" id="prod-list"></div>
 </div>
 
-<!-- Barra inferior fixa do teste visual: Pedidos, Produtos, Novo, Planos e Função.
-     Cada botão chama a mesma função que já existia no app. -->
+<!-- Barra inferior fixa. Na tela Pedidos, como na foto: pílulas
+     Produtos, Planos e Trocar função, e a barra Novo pedido com
+     o + roxo. Nas outras telas continua a barra de antes:
+     Pedidos, Produtos, Novo, Planos e Função. Cada botão chama
+     a mesma função que já existia no app. -->
 <nav id="barra-inferior" aria-label="Navegação principal" hidden>
-  <button type="button" data-nav="pedidos" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span>Pedidos</span></button>
-  <button type="button" data-nav="produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Produtos</span></button>
-  <button type="button" data-nav="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Novo</span></button>
-  <button type="button" data-nav="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg><span>Planos</span></button>
-  <button type="button" data-nav="funcao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Função</span></button>
+  <button type="button" data-nav="pedidos" class="nav-geral ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span>Pedidos</span></button>
+  <button type="button" data-nav="produtos" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Produtos</span></button>
+  <button type="button" data-nav="novo" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Novo</span></button>
+  <button type="button" data-nav="planos" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg><span>Planos</span></button>
+  <button type="button" data-nav="funcao" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Função</span></button>
+  <button type="button" data-nav="produtos" class="nav-pedidos pilula">Produtos</button>
+  <button type="button" data-nav="planos" class="nav-pedidos pilula">Planos</button>
+  <button type="button" id="btn-trocar-topo" class="nav-pedidos pilula">Trocar função</button>
+  <button type="button" data-nav="novo" class="nav-pedidos novo-barra"><span>Novo pedido</span><span class="novo-mais" aria-hidden="true">+</span></button>
 </nav>
 
 <script>
@@ -1791,10 +2063,10 @@ const parsePreco = s => {
 /* Pedido entregue e já pago sai das listas, mas continua salvo no Firestore */
 const isNaLista = (o, k) => o.st === k && !(k === 'entregue' && o.pago === true);
 const TRASH_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
-/* Versão simples: pagamento do pedido (copiado da v13.6/v3.8). No Novo pedido a
-   Atendente marca Pix, Débito, Crédito ou Dinheiro e fica verde com ✓. No cartão
-   mostra só o pagamento marcado; sem marcação, não mostra nada — o pagamento
-   é opcional e nunca os 4 meios juntos. */
+/* Versão simples: pagamento do pedido. Os 4 meios (Pix, Débito, Crédito e
+   Dinheiro) ficam no cartão do pedido, na tela da frente — saíram do Novo
+   pedido. Tocar num deles marca e salva no pedido, verde com ✓; tocar de
+   novo no escolhido desmarca. O pagamento continua opcional. */
 const PAGAMENTOS = {
   pix: {label:'Pix', icone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7 7-7 7-7-7 7-7zm0 4.2L8.2 10 12 13.8 15.8 10 12 7.2z"/></svg>'},
   debito: {label:'Débito', icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>'},
@@ -1877,7 +2149,7 @@ const nowHora = () => new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', mi
 /* ---------- Estado compartilhado (db) ---------- */
 let db = null;            // armazenamento compartilhado entre atendimento, chapa e produtos
 let orders = [];          // pedidos vindos ao vivo do armazenamento
-let vendasHoje = [];      // vendas de hoje da gaveta de vendas
+let vendasHoje = [];      // vendas de hoje da gaveta de vendas (vendas)
 let vendasOntem = [];     // vendas de ontem da mesma gaveta, só para olhar
 let vendasReady = false;  // gaveta de vendas de hoje já respondeu
 let vendasErro = false;   // gaveta de vendas de hoje não carregou
@@ -2168,11 +2440,9 @@ function fecharConfig(){
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
-   nome do cliente, itens, valor, data e hora. Pedidos e
-   produtos existentes não são
+   nome do cliente, itens, valor, data e hora. Pedidos e produtos existentes não são
    apagados nem alterados, e essas vendas nunca aparecem no
-   Balcão (o Balcão só lê a gaveta pedidos). Na versão de
-   verdade, a gaveta se chamaria só "vendas".
+   Balcão (o Balcão só lê a gaveta pedidos).
    A regra atual lojas/{uid}/{document=**} já cobre essa gaveta,
    então nenhuma regra do Firebase muda.
    Venda só entra aqui pelo botão Pagamento do Balcão: marcar
@@ -3890,78 +4160,62 @@ function renderTabs(){
   ORDER_KEYS.forEach(k => counts[k] = orders.filter(o => isNaLista(o, k)).length);
   const open = counts.novo + counts.preparo + counts.pronto + counts.balcao; /* v2.0: balcão também está em aberto */
   $('#count-open').textContent = open + ' em aberto';
-  /* Linha da função, como na foto: inicial, nome da função,
-     quantos em aberto e o botão Trocar função. */
+  /* Subtítulo do topo, como na foto: função e quantos em aberto,
+     embaixo do "Pedidos" grande. */
   const nomeFuncao = FUNCOES[minhaFuncao] || 'Atendente';
   const elNome = document.getElementById('funcao-nome');
-  const elAvatar = document.getElementById('funcao-avatar');
   const elAbertos = document.getElementById('funcao-abertos');
   if (elNome) elNome.textContent = nomeFuncao;
-  if (elAvatar) elAvatar.textContent = nomeFuncao.charAt(0);
   if (elAbertos) elAbertos.textContent = open + ' em aberto';
-  /* Os círculos Novo, Em preparo e Pronto só aparecem na função
-     Atendente. Na Chapa e no Balcão eles somem da tela de
-     Pedidos, onde fica só o botão grande de voltar.
-     O No balcão continua acessível na pílula abaixo dos círculos. */
+  /* As abas Novo, Preparo, Pronto e Balcão, com o número de cada
+     uma e o sublinhado roxo na ativa, só aparecem na função
+     Atendente. Na Chapa e no Balcão elas somem da tela de
+     Pedidos, onde fica só o botão grande de voltar. */
   $('#tabs').hidden = minhaFuncao !== 'atendente';
-  const circulo = k => `
-    <button class="tab circulo-tab st-${k}" role="tab" data-tab="${k}" aria-selected="${k === activeTab}" aria-label="${STATUS[k].label}: ${counts[k]}">
-      <span class="circulo"><span class="circulo-num">${counts[k]}</span></span>
-      <span class="circulo-rotulo">${STATUS[k].label}</span>
-    </button>`;
-  $('#tabs').innerHTML = `
-    <button type="button" class="circulo-acao" data-novo-circulo aria-label="Novo pedido">
-      <span class="circulo"><span class="circulo-num">+</span></span>
-      <span class="circulo-rotulo">Novo pedido</span>
-    </button>`
-    + ['novo', 'preparo', 'pronto'].map(circulo).join('')
-    + `
-    <button class="tab balcao-pill" role="tab" data-tab="balcao" aria-selected="${activeTab === 'balcao'}" aria-label="No balcão: ${counts.balcao}">
-      <span>No balcão</span><span class="n">${counts.balcao}</span>
-    </button>`;
+  const ROTULOS_ABA = {novo:'Novo', preparo:'Preparo', pronto:'Pronto', balcao:'Balcão'};
+  const aba = k => `
+    <button class="tab tab-texto-tab st-${k}" role="tab" data-tab="${k}" aria-selected="${k === activeTab}" aria-label="${STATUS[k].label}: ${counts[k]}"><span class="tab-texto">${ROTULOS_ABA[k]} ${counts[k]}</span></button>`;
+  $('#tabs').innerHTML = ['novo', 'preparo', 'pronto', 'balcao'].map(aba).join('');
 }
 
 function orderCard(o){
+  /* Balão de conversa, como na foto: nome colorido com o número
+     do pedido, itens, total e hora. A cor do nome gira pelo
+     número do pedido, igual nome colorido em conversa. */
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
-  const sub = o.cliente
-    ? `Pedido ${numDisp(o.num)}${o.hora ? ', às ' + esc(o.hora) : ''}`
-    : (o.hora ? 'às ' + esc(o.hora) : '');
+  const nomeBalao = o.cliente
+    ? `${esc(o.cliente)}, pedido ${numDisp(o.num)}`
+    : `Pedido ${numDisp(o.num)}`;
+  const corNome = 'cor-' + (Math.abs(Number(o.num) || 0) % 4);
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
   const st = STATUS[o.st];
   const action = st.next
     ? `<button class="btn ${st.btn}" data-advance="${o.id}">${st.next}</button>`
     : `<div class="delivered-note">Entregue às ${esc(o.hora || '')}</div>`;
-  /* Pagamento marcado: pílula verde ao lado do total, como na foto,
-     servindo de resumo do pagamento escolhido. Os controles voltaram
-     para o cartão: Pix, Débito, Crédito e Dinheiro logo abaixo do
-     total, para marcar ou trocar sem abrir o pedido. Tocar de novo
-     no escolhido tira a marcação — o pagamento continua opcional.
-     No balcão a pílula não repete (o selo verde lá em cima já mostra),
-     mas os controles ficam, para corrigir antes do Pagamento.
-     Pedido entregue não mostra controles. */
+  /* Pagamento na tela da frente: os 4 meios em pílulas dentro
+     do balão, embaixo do total. Tocar marca e salva no pedido;
+     o escolhido fica verde com ✓, e tocar de novo nele desmarca.
+     Pedido já entregue não marca mais: mostra só a pílula verde
+     do que foi marcado. */
   const pag = pagamentoDe(o);
-  const pagPill = (pag && o.st !== 'balcao')
+  const pagPill = (pag && o.st === 'entregue')
     ? `<span class="pag-pill escolhido">\u2713 ${PAGAMENTOS[pag].label}</span>` : '';
-  const pagControles = o.st === 'entregue' ? '' : `
-      <div class="pag-controles" role="group" aria-label="Forma de pagamento do pedido ${numDisp(o.num)}">
-        <div class="pag-opcoes">${Object.keys(PAGAMENTOS).map(k => `<button type="button" class="pag-opcao" data-pag-pedido="${o.id}" data-pag-valor="${k}" aria-pressed="${pag === k}">${PAGAMENTOS[k].icone}${PAGAMENTOS[k].label}</button>`).join('')}</div>
+  const pagOpcoes = o.st === 'entregue' ? '' : `
+      <div class="pag-opcoes" role="group" aria-label="Pagamento do pedido ${numDisp(o.num)}">
+        ${Object.keys(PAGAMENTOS).map(k => `<button type="button" class="pag-opcao" data-pag-card="${o.id}" data-pag="${k}" aria-pressed="${k === pag}">${PAGAMENTOS[k].label}</button>`).join('')}
       </div>`;
   return `
     <article class="order st-${o.st}" aria-label="${who}">
-      <div class="order-head">
-        <span class="order-num-circulo" aria-hidden="true">${numDisp(o.num)}</span>
-        <div class="order-quem">
-          <div class="who">${who}</div>
-          ${sub ? `<div class="order-sub">${sub}</div>` : ''}
+      <div class="balao">
+        <div class="balao-nome ${corNome}">${nomeBalao}</div>
+        <ul class="items">${itens}</ul>
+        ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
+        <div class="balao-rodape">
+          <span class="balao-total">${brl(totalOf(o))}</span>
+          ${o.hora ? `<span class="balao-hora">${esc(o.hora)}</span>` : ''}
         </div>
-        <span class="badge ${o.st === 'balcao' ? (pagamentoDe(o) ? 'pag-verde' : 'balcao') : o.st}">${o.st === 'balcao' ? pagamentoSelo(o) : st.label}</span>
+        ${pagPill}${pagOpcoes}
       </div>
-      <ul class="items">${itens}</ul>
-      ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
-      <div class="order-rodape">
-        <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
-        ${pagPill}
-      </div>${pagControles}
       ${o.st === 'entregue' ? '' : `<div class="actions">${action}</div>`}
       ${o.st === 'entregue' ? `<div class="actions">${o.pago ? '<button type="button" class="btn pago-ok" disabled>\u2713 Pago</button>' : `<button type="button" class="btn primary" data-pagar="${o.id}">Pagamento confirmado</button>`}</div>
       <div class="delivered-foot">${action}<button type="button" class="trash${armedDelId === o.id ? ' armado' : ''}" data-del="${o.id}" aria-label="Excluir pedido lançado por engano" title="Excluir pedido lançado por engano">${armedDelId === o.id ? 'Excluir?' : TRASH_SVG}</button></div>` : ''}
@@ -4134,27 +4388,6 @@ document.addEventListener('click', async e => {
     return;
   }
 
-  /* Controles de pagamento no cartão: marca, troca ou tira a forma
-     de pagamento do pedido já lançado e salva no Firestore, para os
-     outros celulares verem igual. A pílula verde ao lado do total
-     atualiza na hora, como resumo do escolhido. */
-  const pp = e.target.closest('[data-pag-pedido]');
-  if (pp) {
-    const id = pp.dataset.pagPedido;
-    const o = orders.find(x => x.id === id);
-    if (!o || o.st === 'entregue' || busy.has(id)) return;
-    const novo = pagamentoDe(o) === pp.dataset.pagValor ? null : pp.dataset.pagValor;
-    const anterior = o.pagamento;
-    busy.add(id);
-    o.pagamento = novo;
-    renderBoard();
-    try {
-      const ok = await write(() => colOf('pedidos').doc(id).update({pagamento: novo, atualizadoEm: new Date().toISOString()}));
-      if (!ok) { o.pagamento = anterior; renderBoard(); }
-    } finally { busy.delete(id); }
-    return;
-  }
-
   const pg = e.target.closest('[data-pagar]');
   if (pg) {
     const id = pg.dataset.pagar;
@@ -4184,6 +4417,22 @@ document.addEventListener('click', async e => {
     return;
   }
 
+  const pc = e.target.closest('[data-pag-card]');
+  if (pc) {
+    /* Pagamento no cartão da tela da frente: tocar marca e salva
+       no pedido; tocar de novo no escolhido desmarca (volta a
+       ficar sem pagamento). O cartão só muda quando o servidor
+       confirma, igual aos outros botões do pedido. */
+    const o = orders.find(x => x.id === pc.dataset.pagCard);
+    const escolhido = pc.dataset.pag;
+    if (!o || !db || !PAGAMENTOS[escolhido] || busy.has(o.id)) return;
+    const novoPag = pagamentoDe(o) === escolhido ? null : escolhido;
+    busy.add(o.id);
+    try { await write(() => colOf('pedidos').doc(o.id).update({pagamento: novoPag})); }
+    finally { busy.delete(o.id); }
+    return;
+  }
+
   const a = e.target.closest('[data-advance]');
   if (a) {
     const o = orders.find(x => x.id === a.dataset.advance);
@@ -4208,7 +4457,7 @@ document.addEventListener('click', async e => {
   if (b) {
     const o = orders.find(x => x.id === b.dataset.balcao);
     if (!o) return;
-    /* Pagamento: salva a venda na gaveta de teste e só então some */
+    /* Pagamento: salva a venda na gaveta de vendas e só então some */
     if (o.st === 'balcao') pagarNoBalcao(o);
     return;
   }
@@ -4220,7 +4469,6 @@ document.addEventListener('click', async e => {
 
 /* ---------- Novo pedido (tela simples, uma mão) ---------- */
 let draft = {};     // quantidade de cada produto neste pedido
-let pagamentoEscolhido = null; // versão simples: pagamento escolhido neste pedido (pix, debito, credito ou dinheiro)
 let sending = false;// impede envio duplo
 
 function resetDraft(){ draft = {}; }
@@ -4228,8 +4476,6 @@ function resetDraft(){ draft = {}; }
 function openSheet(){
   if (atingiuLimite()) { mostrarUpgrade(); return; }
   resetDraft();
-  pagamentoEscolhido = null;
-  document.querySelectorAll('#pag-opcoes .pag-opcao').forEach(b => b.setAttribute('aria-pressed', 'false'));
   $('#cliente').value = '';
   $('#obs').value = '';
   $('#new-num').textContent = '…';
@@ -4281,14 +4527,6 @@ $('#menu').addEventListener('click', e => {
   if (p || m) { renderMenu(); renderSummary(); }
 });
 
-/* Versão simples: escolher o pagamento do pedido — tocar de novo tira a escolha */
-const pagBox = document.getElementById('pag-opcoes');
-if (pagBox) pagBox.addEventListener('click', e => {
-  const b = e.target.closest('[data-pag]');
-  if (!b) return;
-  pagamentoEscolhido = pagamentoEscolhido === b.dataset.pag ? null : b.dataset.pag;
-  pagBox.querySelectorAll('.pag-opcao').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pag === pagamentoEscolhido)));
-});
 $('#btn-new').addEventListener('click', openSheet);
 $('#btn-close').addEventListener('click', closeSheet);
 $('#btn-cancel').addEventListener('click', closeSheet);
@@ -4314,7 +4552,7 @@ $('#form').addEventListener('submit', async e => {
     itens,
     total,
     obs: $('#obs').value.trim(),
-    pagamento: pagamentoEscolhido,
+    pagamento: null, /* nasce sem pagamento: marca depois, no cartão da tela da frente */
     st: 'novo',
     hora: nowHora(),
     atualizadoEm: new Date().toISOString(),
@@ -4365,16 +4603,11 @@ document.getElementById('btn-config-historico').addEventListener('click', () => 
 });
 aplicarVisualLimpo();
 document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
-/* Teste visual da foto: engrenagem abre as Configurações, o
-   Trocar função da linha da função e o círculo Novo pedido
-   chamam as mesmas funções de antes. */
+/* Visual conversa da foto: Ajustes abre as Configurações e o
+   Trocar função da pílula de baixo chama a mesma função de
+   antes. */
 document.getElementById('btn-config-topo').addEventListener('click', mostrarConfig);
 document.getElementById('btn-trocar-topo').addEventListener('click', showRolePicker);
-document.getElementById('tabs').addEventListener('click', e => {
-  if (!e.target.closest('[data-novo-circulo]')) return;
-  if (minhaFuncao !== 'atendente') { notice('Novo pedido é só na função Atendente.'); return; }
-  openSheet();
-});
 /* Barra inferior fixa: cada botão chama o que já existia —
    Pedidos volta para a tela de pedidos, Produtos abre a tela
    de produtos, Novo abre o novo pedido, Planos abre os planos
@@ -4454,6 +4687,9 @@ function applyView(){
   document.body.classList.toggle('tela-produtos', prod);
   document.body.classList.toggle('tela-chapa', chapa);
   document.body.classList.toggle('tela-balcao', balcao);
+  /* Visual conversa só na tela Pedidos: fora dela, a barra
+     inferior volta a ser a de antes. */
+  document.body.classList.toggle('tela-pedidos', !(prod || chapa || balcao));
   $('#atend').hidden = chapa || prod || balcao;
   $('#chapaView').hidden = !chapa;
   const bv = document.getElementById('balcaoView');
