@@ -3174,7 +3174,7 @@ function renderResumo(){
    caixa grande roxa com o total vendido e os pedidos pagos, caixa
    "Por forma de pagamento" (Pix, Dinheiro e Cartão, calculados das
    vendas reais do dia escolhido) e o cartão de cada venda com nome,
-   hora, itens, "Pago no Pix" verde e valor. Embaixo ficam Enviar
+   data e hora, itens, "Pago no Pix" verde e valor. Embaixo ficam Enviar
    resumo e Voltar. Hoje mostra o dia atual, como sempre; Ontem
    mostra os mesmos números e a lista só de ontem, só para olhar,
    sem apagar nem alterar nada. "Mais vendidos" continua acessível
@@ -3190,6 +3190,26 @@ let produtosTodos = false;        // true = mostrar além dos 5 primeiros
 let registrosTodos = false;       // true = mostrar além das 10 recentes
 const PRODUTOS_VISIVEIS = 5;
 const REGISTROS_VISIVEIS = 10;
+/* Data certinha da venda, só do registro salvo, sem inventar:
+   usa o campo data (AAAA-MM-DD) gravado no Pagamento do Balcão,
+   mostrado como DD/MM/AAAA ao lado da hora guardada. Registro
+   antigo sem data válida usa o registradoEm do próprio registro;
+   sem nenhum dos dois, mostra só a hora que já estava guardada. */
+function dataHoraDaVenda(v){
+  let data = '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String((v && v.data) || '').trim());
+  if (m) {
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]))
+      data = m[3] + '/' + m[2] + '/' + m[1];
+  }
+  if (!data && v && v.registradoEm) {
+    const d = new Date(v.registradoEm);
+    if (!isNaN(d)) data = d.toLocaleDateString('pt-BR');
+  }
+  const hora = String((v && v.hora) || '').trim();
+  return [data, hora].filter(Boolean).join(' · ');
+}
 function renderDetalheVendas(){
   const box = document.getElementById('vendas-detalhe');
   if (!box) return;
@@ -3232,7 +3252,6 @@ function renderDetalheVendas(){
       <div class="vendas-forma"><span>Pix</span><strong>${brl(r.porForma.pix)}</strong></div>
       <div class="vendas-forma"><span>Dinheiro</span><strong>${brl(r.porForma.dinheiro)}</strong></div>
       <div class="vendas-forma"><span>Cartão</span><strong>${brl(r.porForma.cartao)}</strong></div>
-      ${r.porForma.semForma > 0 ? `<div class="vendas-forma"><span>Sem forma marcada</span><strong>${brl(r.porForma.semForma)}</strong></div>` : ''}
     </div>`;
   if (!lista.length) {
     box.innerHTML = topo +
@@ -3263,7 +3282,7 @@ function renderDetalheVendas(){
            ? 'Pago ' + (forma === 'dinheiro' ? 'em ' : 'no ') + pag.label
            : 'Pago';
          return `<li class="venda-item">
-           <div class="venda-topo"><span class="venda-cliente">${esc(nome)}</span><span class="venda-hora">${esc(v.hora || '')}</span></div>
+           <div class="venda-topo"><span class="venda-cliente">${esc(nome)}</span><span class="venda-hora">${esc(dataHoraDaVenda(v))}</span></div>
            ${itens ? `<p class="venda-itens">${itens}</p>` : ''}
            <div class="venda-rodape"><span class="venda-pag${pag ? '' : ' sem-forma'}">${esc(pagTexto)}</span><span class="venda-valor">${brl(v.valor != null ? v.valor : v.total)}</span></div>
          </li>`;
@@ -4232,7 +4251,6 @@ async function enviarResumoVendas(){
     'Dinheiro: ' + brl(r.porForma.dinheiro),
     'Cartão: ' + brl(r.porForma.cartao)
   ];
-  if (r.porForma.semForma > 0) linhas.push('Sem forma marcada: ' + brl(r.porForma.semForma));
   if (r.produtos.length) {
     linhas.push('', 'Mais vendidos');
     r.produtos.slice(0, PRODUTOS_VISIVEIS).forEach((x, idx) => {
