@@ -1021,6 +1021,166 @@ body.tela-limpa #btn-sair[hidden]{display:none!important}
   .calc-resultado-valor{font-size:38px}
   .calc-tecla{min-height:52px;font-size:21px}
 }
+
+/* ===== Teste visual da foto: tela de Pedidos =====
+   Topo escuro com Peddio roxo no centro, círculos grandes de
+   status, linha da função, cartão do pedido no modelo da foto
+   e barra inferior fixa. Só visual e navegação: pedidos, status,
+   funções, produtos, planos e Configurações continuam os mesmos.
+   A aba No balcão continua acessível na pílula abaixo dos círculos. */
+body{padding-bottom:118px}
+body:not(.tela-produtos):not(.tela-chapa):not(.tela-balcao) #rolebar{display:none!important}
+#atend .fab{display:none!important}
+#atend .top-row{display:none}
+body.tela-limpa #brand-app{
+  display:grid!important;grid-template-columns:52px 1fr 52px;
+  grid-template-areas:"sair titulo config";align-items:center;
+  margin:0;padding:calc(12px + env(safe-area-inset-top,0px)) 2px 8px;
+  background:transparent;box-shadow:none;border-radius:0;text-align:center;
+}
+#brand-app .brand-title{grid-area:titulo;font-size:31px;line-height:1.1;font-weight:800;color:#c084fc;letter-spacing:-.01em}
+#brand-app .brand-title span{color:#c084fc}
+#brand-app #btn-sair{grid-area:sair;justify-self:start}
+#brand-app #btn-config-topo{grid-area:config;justify-self:end}
+#brand-app #btn-sair,#brand-app #btn-config-topo{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:48px;min-height:48px;margin:0;padding:6px 2px;border:0;border-radius:14px;
+  background:transparent;color:#f3edff;font-size:10px;font-weight:800;line-height:1.1;cursor:pointer;
+}
+#brand-app #btn-sair[hidden]{display:none!important}
+#brand-app #btn-sair svg,#brand-app #btn-config-topo svg{width:25px;height:25px;flex:0 0 auto}
+#atend .top{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:4;
+  margin-inline:0;padding:10px 0 12px;
+  background:linear-gradient(180deg,rgba(18,0,36,.98),rgba(18,0,36,.94));
+}
+#atend .tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  max-width:560px;margin:2px auto 0;overflow:visible;
+}
+#atend .tabs[hidden]{display:none!important}
+#atend .circulo-acao,#atend .circulo-tab{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  border:0;background:transparent;color:#fff;padding:2px 0;min-width:0;cursor:pointer;
+  font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;
+}
+#atend .circulo{
+  width:min(19vw,76px);height:min(19vw,76px);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#1e0538;border:3.5px solid #7c3aed;color:#fff;
+  font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
+}
+#atend .circulo-acao .circulo{font-size:34px;font-weight:400;border-color:#6d28d9}
+#atend .circulo-tab.st-novo .circulo{border-color:#e879f9}
+#atend .circulo-tab.st-preparo .circulo{border-color:#a855f7}
+#atend .circulo-tab.st-pronto .circulo{border-color:#22c55e}
+#atend .circulo-tab[aria-selected="true"]{font-weight:800}
+#atend .circulo-tab[aria-selected="true"] .circulo{background:#2b0b4e;box-shadow:0 0 0 3px rgba(192,132,252,.28),0 8px 22px rgba(0,0,0,.35)}
+#atend .circulo-acao:active .circulo,#atend .circulo-tab:active .circulo{transform:scale(.97)}
+#atend .balcao-pill{
+  grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:9px;
+  border:1px solid rgba(192,132,252,.4);background:#1e0538;color:#e9d5ff;
+  border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+#atend .balcao-pill .n{background:#3b1470;border-radius:999px;padding:1px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+#atend .balcao-pill[aria-selected="true"]{background:linear-gradient(135deg,#a21caf,#7c3aed);color:#fff;border-color:transparent}
+.funcao-linha{
+  display:flex;align-items:center;gap:13px;max-width:720px;margin:4px auto 0;
+  padding:15px 2px;border-top:1px solid rgba(168,85,247,.2);border-bottom:1px solid rgba(168,85,247,.2);
+}
+.funcao-avatar{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:20px;font-weight:800;
+}
+.funcao-texto{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.funcao-texto strong{font-size:17.5px;font-weight:800;color:#fff;white-space:nowrap}
+.funcao-texto span{font-size:14px;color:#c9a5f2;font-variant-numeric:tabular-nums}
+#btn-trocar-topo{
+  flex:0 0 auto;border:0;border-radius:14px;background:#2b0b4e;color:#fff;
+  padding:13px 18px;font-size:15.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+#btn-trocar-topo:active{transform:scale(.98)}
+#board{max-width:720px;margin-inline:auto}
+@media (min-width:900px){
+  #board{max-width:none}
+  #atend .tabs{display:grid}
+  #board .col.hide-mobile{display:flex}
+}
+@media (max-width:899px){#board .col-title{display:none}}
+#board .order{
+  background:rgba(26,4,52,.72);border:1px solid rgba(192,132,252,.16);
+  border-radius:24px;padding:18px;box-shadow:none;
+}
+#board .order-head{display:flex;align-items:center;gap:14px}
+#board .order-num-circulo{
+  flex:0 0 auto;width:62px;height:62px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#1e0538;border:3px solid #a855f7;color:#fff;
+  font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
+}
+#board .st-novo .order-num-circulo{border-color:#e879f9}
+#board .st-preparo .order-num-circulo{border-color:#a855f7}
+#board .st-pronto .order-num-circulo{border-color:#22c55e}
+#board .st-balcao .order-num-circulo{border-color:#e879f9}
+#board .order-quem{flex:1;min-width:0}
+#board .who{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+#board .order-sub{margin-top:2px;font-size:14.5px;color:#c9a5f2;font-variant-numeric:tabular-nums}
+#board .badge{flex:0 0 auto;padding:8px 16px;font-size:14.5px;font-weight:800;color:#fff}
+#board .badge.novo{background:#9333ea}
+#board .badge.preparo{background:#7c3aed}
+#board .badge.pronto{background:#16a34a}
+#board .badge.balcao{background:#a21caf}
+#board .items{background:#2a0a4e;border-radius:18px;padding:17px 18px;margin-top:16px;gap:13px}
+#board .items li{font-size:18px;line-height:1.35;gap:16px}
+#board .items .q{min-width:36px;font-weight:800}
+#board .order-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+#board .order-total{margin:0;font-size:16px;font-weight:600;color:#c9a5f2}
+#board .order-total strong{font-size:27px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+#board .order-rodape .pag-pill{padding:9px 16px;font-size:15.5px;font-weight:800}
+/* Controles de pagamento de volta no cartão: Pix, Débito, Crédito e
+   Dinheiro em uma linha, logo abaixo do total. O escolhido fica verde
+   com ✓ e a pílula verde ao lado do total continua como resumo.
+   Tocar de novo no escolhido tira a marcação (pagamento opcional). */
+#board .pag-controles{margin-top:14px}
+#board .pag-opcao{min-height:48px;padding:10px 4px;font-size:14.5px;color:#fff}
+@media (max-width:430px){
+  #board .pag-opcao{font-size:13.5px}
+  #board .pag-opcao svg{display:none}
+}
+#board .actions{margin-top:16px}
+#board .actions .btn{min-height:60px;border-radius:16px;font-size:18px;font-weight:800}
+#board .btn.primary,#board .btn.preparo-btn,#board .btn.pronto-btn{
+  background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;
+}
+#barra-inferior{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:6;
+  width:min(100%,680px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(18,0,36,.97);border-top:1px solid rgba(168,85,247,.22);
+  border-radius:22px 22px 0 0;backdrop-filter:blur(10px);
+}
+#barra-inferior[hidden]{display:none!important}
+#barra-inferior button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:58px;padding:7px 2px;border:0;border-radius:16px;background:transparent;
+  color:#e9d5ff;font-size:12.5px;font-weight:700;line-height:1.15;cursor:pointer;min-width:0;
+}
+#barra-inferior button svg{width:24px;height:24px;flex:0 0 auto}
+#barra-inferior button.ativo{background:linear-gradient(135deg,#7c3aed,#581c87);color:#fff}
+#barra-inferior button.nav-bloqueado{opacity:.42}
+#barra-inferior button:active{transform:scale(.97)}
+@media (max-width:380px){
+  #atend .circulo-acao,#atend .circulo-tab{font-size:12.5px}
+  #board .order{padding:15px}
+  #board .order-num-circulo{width:54px;height:54px;font-size:19px}
+  #board .who{font-size:18px}
+  .funcao-linha{gap:10px}
+  .funcao-avatar{width:40px;height:40px;font-size:17px}
+  .funcao-texto strong{font-size:16px}
+  #btn-trocar-topo{padding:11px 10px;font-size:14px}
+  #barra-inferior button{font-size:11.5px}
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a0a4d">
@@ -1072,7 +1232,6 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
          renderResumo só mostra na função Balcão, na tela #balcao. -->
     <button type="button" class="small-btn btn-historico trancado" id="btn-historico" aria-label="Histórico de vendas, liberado no Plus" hidden>🔒 Histórico</button>
   </div>
-  <button type="button" class="small-btn" id="btn-sair" hidden>Sair</button>
 </div>
 <div class="alert-banner" id="alert-banner" role="alert" hidden>
   <span id="alert-text"></span>
@@ -1442,9 +1601,9 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <!-- TELA DO ATENDIMENTO -->
 <div id="atend">
   <div class="brand-hero" id="brand-app">
-    <svg class="brand-p" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="peddioGrad2" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="34" width="20" height="7" rx="3.5" fill="url(#peddioGrad2)"/><rect x="8" y="48" width="20" height="7" rx="3.5" fill="url(#peddioGrad2)"/><rect x="2" y="62" width="14" height="7" rx="3.5" fill="url(#peddioGrad2)"/><text x="74" y="80" text-anchor="middle" font-size="86" font-weight="900" font-family="system-ui,Arial,sans-serif" fill="url(#peddioGrad2)">P</text></svg>
+    <button type="button" id="btn-sair" hidden aria-label="Sair" title="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Sair</span></button>
     <h1 class="brand-title">Ped<span>dio</span></h1>
-    <p class="brand-slogan">Sabor e praticidade todo dia!</p>
+    <button type="button" id="btn-config-topo" aria-label="Abrir configurações" title="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></button>
   </div>
   <div class="top">
     <div class="top-row">
@@ -1455,6 +1614,15 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Status dos pedidos" id="tabs"></div>
+  </div>
+
+  <div class="funcao-linha" id="funcao-linha">
+    <span class="funcao-avatar" id="funcao-avatar" aria-hidden="true">A</span>
+    <div class="funcao-texto">
+      <strong id="funcao-nome">Atendente</strong>
+      <span id="funcao-abertos">0 em aberto</span>
+    </div>
+    <button type="button" id="btn-trocar-topo">Trocar função</button>
   </div>
 
   <main class="board" id="board"></main>
@@ -1556,6 +1724,16 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
   </div>
   <div class="plist" id="prod-list"></div>
 </div>
+
+<!-- Barra inferior fixa do teste visual: Pedidos, Produtos, Novo, Planos e Função.
+     Cada botão chama a mesma função que já existia no app. -->
+<nav id="barra-inferior" aria-label="Navegação principal" hidden>
+  <button type="button" data-nav="pedidos" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span>Pedidos</span></button>
+  <button type="button" data-nav="produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Produtos</span></button>
+  <button type="button" data-nav="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Novo</span></button>
+  <button type="button" data-nav="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg><span>Planos</span></button>
+  <button type="button" data-nav="funcao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Função</span></button>
+</nav>
 
 <script>
 /* Configuração do Firebase (projeto martins-padaria) */
@@ -1699,7 +1877,7 @@ const nowHora = () => new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', mi
 /* ---------- Estado compartilhado (db) ---------- */
 let db = null;            // armazenamento compartilhado entre atendimento, chapa e produtos
 let orders = [];          // pedidos vindos ao vivo do armazenamento
-let vendasHoje = [];      // vendas de hoje da gaveta de vendas (vendas)
+let vendasHoje = [];      // vendas de hoje da gaveta de vendas
 let vendasOntem = [];     // vendas de ontem da mesma gaveta, só para olhar
 let vendasReady = false;  // gaveta de vendas de hoje já respondeu
 let vendasErro = false;   // gaveta de vendas de hoje não carregou
@@ -1986,16 +2164,15 @@ function fecharConfig(){
   const ov = document.getElementById('config-overlay');
   if (ov) ov.hidden = true;
 }
-/* Gaveta de vendas — versão de produção.
+/* Gaveta de vendas.
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
-   nome do cliente, itens, valor, data e hora. É a gaveta
-   real de vendas, a mesma do Histórico: pedidos e produtos
-   existentes não são apagados nem alterados, e essas vendas
-   nunca aparecem no Balcão (o Balcão só lê a gaveta pedidos).
-   Central e Lista Inteligente leem esta mesma gaveta, sem
-   outro registro e sem o dono alimentar nada.
+   nome do cliente, itens, valor, data e hora. Pedidos e
+   produtos existentes não são
+   apagados nem alterados, e essas vendas nunca aparecem no
+   Balcão (o Balcão só lê a gaveta pedidos). Na versão de
+   verdade, a gaveta se chamaria só "vendas".
    A regra atual lojas/{uid}/{document=**} já cobre essa gaveta,
    então nenhuma regra do Firebase muda.
    Venda só entra aqui pelo botão Pagamento do Balcão: marcar
@@ -3549,6 +3726,8 @@ function setFuncao(f){
 }
 function showRolePicker(){
   document.getElementById('rolebar').hidden = true;
+  const nav = document.getElementById('barra-inferior');
+  if (nav) nav.hidden = true;
   document.getElementById('rolePicker').hidden = false;
 }
 function applyFuncao(){
@@ -3560,6 +3739,13 @@ function applyFuncao(){
   /* Atendente: vê tudo. Chapa: sem botão Novo pedido e sem Produtos.
      Balcão: sem botão Novo pedido e sem Produtos. */
   const isAtendente = minhaFuncao === 'atendente';
+  const nav = document.getElementById('barra-inferior');
+  if (nav) {
+    nav.hidden = false;
+    /* Produtos e Novo continuam só do Atendente, como antes:
+       na Chapa e no Balcão eles ficam apagados na barra. */
+    nav.querySelectorAll('[data-nav="produtos"],[data-nav="novo"]').forEach(b => b.classList.toggle('nav-bloqueado', !isAtendente));
+  }
   if (fab) fab.hidden = !isAtendente;
   if (linkProd) linkProd.style.display = isAtendente ? '' : 'none';
   if (linkChapa) linkChapa.style.display = minhaFuncao === 'balcao' ? 'none' : '';
@@ -3704,36 +3890,78 @@ function renderTabs(){
   ORDER_KEYS.forEach(k => counts[k] = orders.filter(o => isNaLista(o, k)).length);
   const open = counts.novo + counts.preparo + counts.pronto + counts.balcao; /* v2.0: balcão também está em aberto */
   $('#count-open').textContent = open + ' em aberto';
-  /* As abas Novo, Em preparo, Pronto e No balcão só aparecem na
-     função Atendente. Na Chapa e no Balcão elas somem da tela de
-     Pedidos, onde fica só o botão grande de voltar. */
+  /* Linha da função, como na foto: inicial, nome da função,
+     quantos em aberto e o botão Trocar função. */
+  const nomeFuncao = FUNCOES[minhaFuncao] || 'Atendente';
+  const elNome = document.getElementById('funcao-nome');
+  const elAvatar = document.getElementById('funcao-avatar');
+  const elAbertos = document.getElementById('funcao-abertos');
+  if (elNome) elNome.textContent = nomeFuncao;
+  if (elAvatar) elAvatar.textContent = nomeFuncao.charAt(0);
+  if (elAbertos) elAbertos.textContent = open + ' em aberto';
+  /* Os círculos Novo, Em preparo e Pronto só aparecem na função
+     Atendente. Na Chapa e no Balcão eles somem da tela de
+     Pedidos, onde fica só o botão grande de voltar.
+     O No balcão continua acessível na pílula abaixo dos círculos. */
   $('#tabs').hidden = minhaFuncao !== 'atendente';
-  $('#tabs').innerHTML = ORDER_KEYS.map(k => `
-    <button class="tab" role="tab" data-tab="${k}" aria-selected="${k === activeTab}">
-      ${STATUS[k].label}<span class="n">${counts[k]}</span>
-    </button>`).join('');
+  const circulo = k => `
+    <button class="tab circulo-tab st-${k}" role="tab" data-tab="${k}" aria-selected="${k === activeTab}" aria-label="${STATUS[k].label}: ${counts[k]}">
+      <span class="circulo"><span class="circulo-num">${counts[k]}</span></span>
+      <span class="circulo-rotulo">${STATUS[k].label}</span>
+    </button>`;
+  $('#tabs').innerHTML = `
+    <button type="button" class="circulo-acao" data-novo-circulo aria-label="Novo pedido">
+      <span class="circulo"><span class="circulo-num">+</span></span>
+      <span class="circulo-rotulo">Novo pedido</span>
+    </button>`
+    + ['novo', 'preparo', 'pronto'].map(circulo).join('')
+    + `
+    <button class="tab balcao-pill" role="tab" data-tab="balcao" aria-selected="${activeTab === 'balcao'}" aria-label="No balcão: ${counts.balcao}">
+      <span>No balcão</span><span class="n">${counts.balcao}</span>
+    </button>`;
 }
 
 function orderCard(o){
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
+  const sub = o.cliente
+    ? `Pedido ${numDisp(o.num)}${o.hora ? ', às ' + esc(o.hora) : ''}`
+    : (o.hora ? 'às ' + esc(o.hora) : '');
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
   const st = STATUS[o.st];
   const action = st.next
     ? `<button class="btn ${st.btn}" data-advance="${o.id}">${st.next}</button>`
     : `<div class="delivered-note">Entregue às ${esc(o.hora || '')}</div>`;
+  /* Pagamento marcado: pílula verde ao lado do total, como na foto,
+     servindo de resumo do pagamento escolhido. Os controles voltaram
+     para o cartão: Pix, Débito, Crédito e Dinheiro logo abaixo do
+     total, para marcar ou trocar sem abrir o pedido. Tocar de novo
+     no escolhido tira a marcação — o pagamento continua opcional.
+     No balcão a pílula não repete (o selo verde lá em cima já mostra),
+     mas os controles ficam, para corrigir antes do Pagamento.
+     Pedido entregue não mostra controles. */
+  const pag = pagamentoDe(o);
+  const pagPill = (pag && o.st !== 'balcao')
+    ? `<span class="pag-pill escolhido">\u2713 ${PAGAMENTOS[pag].label}</span>` : '';
+  const pagControles = o.st === 'entregue' ? '' : `
+      <div class="pag-controles" role="group" aria-label="Forma de pagamento do pedido ${numDisp(o.num)}">
+        <div class="pag-opcoes">${Object.keys(PAGAMENTOS).map(k => `<button type="button" class="pag-opcao" data-pag-pedido="${o.id}" data-pag-valor="${k}" aria-pressed="${pag === k}">${PAGAMENTOS[k].icone}${PAGAMENTOS[k].label}</button>`).join('')}</div>
+      </div>`;
   return `
-    <article class="order" aria-label="${who}">
+    <article class="order st-${o.st}" aria-label="${who}">
       <div class="order-head">
-        <div style="min-width:0">
-          <div class="numrow"><span class="pnum">${numDisp(o.num)}</span><span class="plbl">PEDIDO</span></div>
-          ${o.cliente ? `<div class="who">${esc(o.cliente)}</div>` : ''}
+        <span class="order-num-circulo" aria-hidden="true">${numDisp(o.num)}</span>
+        <div class="order-quem">
+          <div class="who">${who}</div>
+          ${sub ? `<div class="order-sub">${sub}</div>` : ''}
         </div>
-        <div class="head-right"><span class="badge ${o.st === 'balcao' ? (pagamentoDe(o) ? 'pag-verde' : 'balcao') : o.st}">${o.st === 'balcao' ? pagamentoSelo(o) : st.label}</span><span class="hora">${esc(o.hora || '')}</span></div>
+        <span class="badge ${o.st === 'balcao' ? (pagamentoDe(o) ? 'pag-verde' : 'balcao') : o.st}">${o.st === 'balcao' ? pagamentoSelo(o) : st.label}</span>
       </div>
       <ul class="items">${itens}</ul>
-      <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
-      ${o.st === 'balcao' ? '' : pagamentoHtml(o)}
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
+      <div class="order-rodape">
+        <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
+        ${pagPill}
+      </div>${pagControles}
       ${o.st === 'entregue' ? '' : `<div class="actions">${action}</div>`}
       ${o.st === 'entregue' ? `<div class="actions">${o.pago ? '<button type="button" class="btn pago-ok" disabled>\u2713 Pago</button>' : `<button type="button" class="btn primary" data-pagar="${o.id}">Pagamento confirmado</button>`}</div>
       <div class="delivered-foot">${action}<button type="button" class="trash${armedDelId === o.id ? ' armado' : ''}" data-del="${o.id}" aria-label="Excluir pedido lançado por engano" title="Excluir pedido lançado por engano">${armedDelId === o.id ? 'Excluir?' : TRASH_SVG}</button></div>` : ''}
@@ -3903,6 +4131,27 @@ document.addEventListener('click', async e => {
       if (ok) prodMsg('Produto removido.', true);
     } finally { busy.delete(id); armedId = null; }
     renderProducts();
+    return;
+  }
+
+  /* Controles de pagamento no cartão: marca, troca ou tira a forma
+     de pagamento do pedido já lançado e salva no Firestore, para os
+     outros celulares verem igual. A pílula verde ao lado do total
+     atualiza na hora, como resumo do escolhido. */
+  const pp = e.target.closest('[data-pag-pedido]');
+  if (pp) {
+    const id = pp.dataset.pagPedido;
+    const o = orders.find(x => x.id === id);
+    if (!o || o.st === 'entregue' || busy.has(id)) return;
+    const novo = pagamentoDe(o) === pp.dataset.pagValor ? null : pp.dataset.pagValor;
+    const anterior = o.pagamento;
+    busy.add(id);
+    o.pagamento = novo;
+    renderBoard();
+    try {
+      const ok = await write(() => colOf('pedidos').doc(id).update({pagamento: novo, atualizadoEm: new Date().toISOString()}));
+      if (!ok) { o.pagamento = anterior; renderBoard(); }
+    } finally { busy.delete(id); }
     return;
   }
 
@@ -4116,6 +4365,39 @@ document.getElementById('btn-config-historico').addEventListener('click', () => 
 });
 aplicarVisualLimpo();
 document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
+/* Teste visual da foto: engrenagem abre as Configurações, o
+   Trocar função da linha da função e o círculo Novo pedido
+   chamam as mesmas funções de antes. */
+document.getElementById('btn-config-topo').addEventListener('click', mostrarConfig);
+document.getElementById('btn-trocar-topo').addEventListener('click', showRolePicker);
+document.getElementById('tabs').addEventListener('click', e => {
+  if (!e.target.closest('[data-novo-circulo]')) return;
+  if (minhaFuncao !== 'atendente') { notice('Novo pedido é só na função Atendente.'); return; }
+  openSheet();
+});
+/* Barra inferior fixa: cada botão chama o que já existia —
+   Pedidos volta para a tela de pedidos, Produtos abre a tela
+   de produtos, Novo abre o novo pedido, Planos abre os planos
+   e Função abre o seletor de função. */
+document.getElementById('barra-inferior').addEventListener('click', e => {
+  const b = e.target.closest('[data-nav]');
+  if (!b) return;
+  const destino = b.dataset.nav;
+  if (destino === 'pedidos') {
+    if (location.hash) location.hash = '';
+    else window.scrollTo(0, 0);
+  } else if (destino === 'produtos') {
+    if (minhaFuncao !== 'atendente') { notice('Produtos é só na função Atendente.'); return; }
+    location.hash = '#produtos';
+  } else if (destino === 'novo') {
+    if (minhaFuncao !== 'atendente') { notice('Novo pedido é só na função Atendente.'); return; }
+    openSheet();
+  } else if (destino === 'planos') {
+    mostrarPlanos(atingiuLimite());
+  } else if (destino === 'funcao') {
+    showRolePicker();
+  }
+});
 document.getElementById('btn-planos').addEventListener('click', () => mostrarPlanos(atingiuLimite()));
 document.getElementById('btn-historico').addEventListener('click', () => mostrarDetalheVendas(false));
 document.getElementById('vendas-detalhe').addEventListener('click', (e) => {
@@ -4178,6 +4460,12 @@ function applyView(){
   if (bv) bv.hidden = !balcao;
   $('#prodView').hidden = !prod;
   if (prod) editingId = null;
+  const nav = document.getElementById('barra-inferior');
+  if (nav) nav.querySelectorAll('[data-nav]').forEach(b => {
+    const ativo = (prod && b.dataset.nav === 'produtos') || (!prod && b.dataset.nav === 'pedidos');
+    b.classList.toggle('ativo', ativo);
+    if (ativo) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   renderAll();
 }
 
@@ -4292,6 +4580,8 @@ applyView();
       }
       document.getElementById('rolePicker').hidden = true;
       document.getElementById('rolebar').hidden = true;
+      var navInferior = document.getElementById('barra-inferior');
+      if (navInferior) navInferior.hidden = true;
     }
   });
   function msgErro(code){
