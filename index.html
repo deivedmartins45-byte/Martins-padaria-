@@ -12,12 +12,12 @@
 <style>
 /* Peddio v3.0 — visual novo, igual à imagem de referência.
    Só cores, cantos, espaçamento e tipografia. Nenhuma função mudou. */
-/* Versão simples + pagamento: os 4 meios (Pix, Débito, Crédito e Dinheiro)
-   ficam na tela da frente, no cartão do pedido — não mais no Novo pedido.
-   A Atendente toca num deles, ele fica verde com ✓ e fica salvo no pedido.
-   No Balcão, o marcado aparece no selo verde lá em cima e no botão
-   Pagamento verde. O pagamento é opcional: tocar de novo no escolhido
-   desmarca, e sem marcação nenhum fica verde. */
+/* Pagamento: os 4 meios (Pix, Débito, Crédito e Dinheiro) ficam no
+   Novo pedido, quando a Atendente adiciona o pedido do cliente — não
+   mais dentro do balão. Ela toca num deles, ele fica verde com ✓ e
+   fica salvo no pedido. No Balcão, o marcado aparece no selo verde lá
+   em cima e no botão Pagamento verde. O pagamento é opcional: tocar
+   de novo no escolhido desmarca, e sem marcação nenhum fica verde. */
 :root{
   --bg:#1c0533; --surface:#2b0b4e; --surface-2:#33125e; --ink:#ffffff; --muted:#c9a5f2; --line:#5b2d8f;
   --brand:#a855f7; --brand-2:#7c3aed; --brand-light:#c084fc; --brand-ink:#ffffff; --brand-soft:#3b1470;
@@ -336,9 +336,7 @@ body.tela-balcao #role-chip,body.tela-balcao #btn-notify,body.tela-balcao #btn-t
    faixas diagonais roxas, P grande neon roxo, botões com borda neon e
    seta à direita. Só essa tela mudou; tocar num botão continua abrindo
    a mesma função de antes. */
-#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px 18px;background:#0d0218;overflow-y:auto;overflow-x:hidden}
-#rolePicker::before{content:"";position:absolute;top:-70px;left:-25%;width:130%;height:170px;background:linear-gradient(90deg,#7c3aed,#4c1d95);transform:rotate(-14deg);opacity:.55;pointer-events:none}
-#rolePicker::after{content:"";position:absolute;bottom:-90px;right:-30%;width:130%;height:190px;background:linear-gradient(90deg,#4c1d95,#7c3aed);transform:rotate(-14deg);opacity:.5;pointer-events:none}
+#rolePicker{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px 18px;background:#000;overflow-y:auto;overflow-x:hidden}
 #rolePicker[hidden]{display:none}
 #rolePicker .lcard{position:relative;z-index:1;width:100%;max-width:420px;margin:auto;background:transparent;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center}
 #rolePicker .role-chef{width:118px;height:96px;color:#a855f7;filter:drop-shadow(0 0 14px rgba(168,85,247,.9)) drop-shadow(0 0 34px rgba(168,85,247,.45))}
@@ -346,7 +344,7 @@ body.tela-balcao #role-chip,body.tela-balcao #btn-notify,body.tela-balcao #btn-t
 #rolePicker .role-title{margin:0;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.01em;color:#fff;text-align:center}
 #rolePicker .role-title span{color:#a855f7}
 #rolePicker .role-list{width:100%;display:flex;flex-direction:column;gap:16px;margin-top:34px}
-.role-btn{width:100%;display:flex;align-items:center;padding:18px 20px;border:1px solid rgba(168,85,247,.65);border-left:6px solid #a855f7;border-radius:20px;background:rgba(43,11,78,.72);color:#fff;font-weight:700;font-size:21px;text-align:left;box-shadow:inset 0 0 18px rgba(168,85,247,.18)}
+.role-btn{width:100%;display:flex;align-items:center;padding:18px 20px;border:1px solid rgba(168,85,247,.65);border-left:6px solid #a855f7;border-radius:20px;background:#0a0a0a;color:#fff;font-weight:700;font-size:21px;text-align:left;box-shadow:inset 0 0 18px rgba(168,85,247,.12)}
 .role-btn .role-ico{flex:0 0 auto;width:52px;height:44px;color:#a855f7;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 8px rgba(168,85,247,.7))}
 .role-btn .role-ico svg{width:48px;height:40px}
 .role-btn .role-sep{flex:0 0 auto;width:1px;height:44px;background:rgba(168,85,247,.55);margin:0 18px}
@@ -1204,9 +1202,9 @@ body.tela-limpa #brand-app{
 /* ===== Visual conversa da foto nova: só a tela Pedidos =====
    Topo "Pedidos" grande com função e em aberto, Ajustes e Sair
    em pílulas, abas de texto com sublinhado roxo na ativa, cada
-   pedido como balão de conversa roxo à esquerda (nome colorido,
-   itens, total e hora; os 4 pagamentos continuam dentro do
-   balão, marcando verde e salvando), botão de ação em degradê
+   pedido como balão de conversa à esquerda (número bem grande,
+   nome, itens, total e hora; os 4 pagamentos ficam no Novo
+   pedido, marcando e salvando no pedido), botão de ação em degradê
    rosa/azul à direita embaixo do balão e, embaixo, as pílulas
    Produtos, Planos e Trocar função com a barra Novo pedido.
    Nas outras telas a barra inferior continua a de antes. */
@@ -1346,7 +1344,7 @@ body.tela-pedidos #barra-inferior .novo-mais{
    rosa, abas Novo azul, Preparo amarelo, Pronto verde e Balcão
    vermelho, Iniciar preparo roxo à direita, Produtos verde,
    Planos rosa, Trocar função azul e a barra Novo pedido clara
-   com o + amarelo. Os 4 pagamentos continuam dentro do balão,
+   com o + amarelo. Os 4 pagamentos ficam no Novo pedido,
    marcando verde e salvando; o resto do app não muda. */
 body.tela-pedidos{
   background:
@@ -1457,9 +1455,565 @@ body.tela-pedidos #barra-inferior .novo-mais{
   #atend .tab-texto-tab{font-size:14px;padding:10px 2px}
   #board .balao .items li:nth-child(n){font-size:15px;padding:8px 15px}
 }
+
+/* ===== ⚙️, Produtos + Trocar função e Cor da conversa =====
+   No topo da tela Pedidos fica só o emoji ⚙️ no lugar do
+   Ajustes. Embaixo ficam só Produtos e Trocar função, quase
+   colados (8px entre eles); o Planos saiu de baixo e mora
+   dentro das Configurações. Lá dentro: caixa Planos, caixa
+   Cor da conversa e a aba Mais avançados (Plano atual,
+   Central, Lista, notificações, Histórico e Calculadora,
+   com as mesmas travas de plano). A cor da conversa tem só
+   duas opções, preta e a rosa/roxa atual, e muda só o fundo
+   da tela Pedidos; a escolha fica salva neste celular. */
+body.tela-pedidos #brand-app #btn-config-topo{
+  width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;
+  background:transparent;box-shadow:none;
+  font-size:24px;line-height:1;
+}
+body.tela-pedidos #barra-inferior{
+  grid-template-columns:1fr 1fr;gap:8px;
+}
+body.tela-pedidos #barra-inferior .novo-barra{grid-column:1/-1}
+#config-inicio,#config-avancados{display:flex;flex-direction:column;gap:12px}
+#config-inicio[hidden],#config-avancados[hidden]{display:none!important}
+.config-avancados-titulo{margin:2px 0 0;font-size:22px;font-weight:900;text-align:center}
+.config-avancados-titulo span{color:#c084fc}
+.config-cor-box{
+  border:1px solid rgba(192,132,252,.45);border-radius:20px;padding:18px;
+  background:linear-gradient(180deg,rgba(59,20,112,.72),rgba(21,2,39,.92));color:#fff;
+}
+.config-cor-topo{display:flex;align-items:center;gap:14px}
+.config-cor-box .config-texto{flex:1;min-width:0}
+.config-cor-box .config-nome{display:block;font-size:18px;font-weight:900;line-height:1.25}
+.config-cor-box .config-desc{display:block;margin-top:2px;font-size:14.5px;color:#d8b4fe;line-height:1.4}
+.config-cor-topo .config-ico{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#a855f7,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:23px}
+.config-cor-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.config-cor-opcao{
+  display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 12px;
+  border:1.5px solid rgba(192,132,252,.45);border-radius:16px;
+  background:rgba(13,2,24,.55);color:#fff;font-size:15.5px;font-weight:800;
+  text-align:left;cursor:pointer;
+}
+.config-cor-opcao:active{transform:scale(.98)}
+.config-cor-amostra{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.65)}
+.config-cor-amostra.rosa{background:linear-gradient(135deg,#db2777,#3a0f33)}
+.config-cor-amostra.preta{background:#000}
+.config-cor-opcao .config-cor-check{margin-left:auto;color:#4ade80;font-size:19px;font-weight:900;visibility:hidden}
+.config-cor-opcao.selecionada{border-color:#fff;box-shadow:0 0 0 2px rgba(192,132,252,.65)}
+.config-cor-opcao.selecionada .config-cor-check{visibility:visible}
+/* Fundo preto só na aba de mensagem/pedidos: o resto do app
+   continua igual, e os balões e botões não mudam. */
+body.tela-pedidos.conversa-preta{
+  background:#000;background-attachment:fixed;
+}
+body.tela-pedidos.conversa-preta #atend .top{
+  background:linear-gradient(180deg,rgba(0,0,0,.98),rgba(0,0,0,.94));
+}
+body.tela-pedidos.conversa-preta #barra-inferior{background:rgba(0,0,0,.96)}
+@media (max-width:380px){
+  .config-cor-opcao{font-size:14px;padding:10px}
+  .config-cor-amostra{width:30px;height:30px}
+}
+
+/* ===== Balão do pedido nítido, igual à tela da Chapa =====
+   Só dentro do balão muda: rosa, número bem grande, nome bem
+   nítido, itens claros e Total R$ branco, como na segunda
+   imagem. Fora do balão nada muda. Os 4 pagamentos saíram do
+   balão e voltaram pro Novo pedido. */
+#board .balao{
+  background:linear-gradient(160deg,#c2185b,#8e0e4a);
+  padding:18px 20px;
+  box-shadow:0 10px 24px rgba(194,24,91,.35);
+}
+#board .balao .numrow{align-items:baseline;gap:9px}
+#board .balao .pnum{font-size:48px;font-weight:900;line-height:1;color:#fff}
+#board .balao .plbl{color:#ffd7e8}
+#board .balao-nome{font-size:24px;font-weight:800;line-height:1.25;color:#fff;margin:4px 0 0}
+#board .balao .items{gap:7px;margin-top:10px}
+#board .balao .items li:nth-child(n){
+  align-self:stretch;width:auto;padding:0;border-radius:0;
+  background:transparent;box-shadow:none;
+  color:#fff;font-size:17.5px;font-weight:600;line-height:1.4;
+}
+#board .balao .items .q{min-width:42px;font-weight:800}
+#board .balao .obs{background:rgba(0,0,0,.24);color:#fff}
+#board .balao-rodape{margin-top:14px}
+#board .balao-total{font-size:26px;font-weight:900;color:#fff}
+#board .balao-total-lbl{font-size:17px;font-weight:700;color:#ffd7e8}
+#board .balao-hora{font-size:14px;color:#ffd7e8}
+@media (max-width:380px){
+  #board .balao .pnum{font-size:42px}
+  #board .balao-nome{font-size:22px}
+  #board .balao .items li:nth-child(n){font-size:16.5px}
+  #board .balao-total{font-size:23px}
+}
+/* Os 4 pagamentos no Novo pedido, quando a Atendente adiciona
+   o pedido do cliente: tocar marca verde com ✓ e salva no
+   pedido; tocar de novo no escolhido desmarca. */
+.novo-pagamento{display:flex;flex-direction:column;gap:8px}
+.novo-pagamento-rotulo{font-size:15px;font-weight:700;color:var(--muted)}
+.novo-pedido .pag-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.novo-pedido .pag-opcao{min-height:52px;font-size:16px;color:#fff;cursor:pointer}
+
+/* ===== Chapa e Balcão na cor rosa/roxa da tela Pedidos =====
+   Mesmo fundo roxo rosado escuro e mesmo cartão rosa do balão
+   dos Pedidos. Na Chapa some a barra de funções de baixo. No
+   Balcão somem os 4 botões de cima (Função, Configurações,
+   Trocar função e Ver planos) e também a barra de baixo: fica
+   só Peddio · Balcão, o Voltar e os pedidos com Pagamento.
+   Só visual: o funcionamento continua o mesmo. */
+body.tela-chapa,body.tela-balcao{
+  background:
+    radial-gradient(110% 30% at 50% 0%, rgba(219,39,119,.32) 0%, rgba(219,39,119,0) 60%),
+    linear-gradient(180deg,#3a0f33 0%,#2a0a26 55%,#1e0718 100%);
+  background-attachment:fixed;
+  padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+body.tela-chapa .top,body.tela-balcao .top{
+  background:linear-gradient(180deg,rgba(58,15,51,.97),rgba(42,10,38,.95));
+}
+body.tela-chapa .count,body.tela-balcao .count{color:#f0b8d0}
+#chapa-list .order,#balcao-list .order{
+  background:linear-gradient(160deg,#c2185b,#8e0e4a);
+  border-color:rgba(255,183,213,.35);
+  box-shadow:0 10px 24px rgba(194,24,91,.35);
+}
+#chapa-list .plbl,#balcao-list .plbl,
+#chapa-list .hora,#balcao-list .hora{color:#ffd7e8}
+#chapa-list .order-total,#balcao-list .order-total{color:#ffd7e8}
+#chapa-list .order-total strong,#balcao-list .order-total strong{color:#fff}
+#chapa-list .obs,#balcao-list .obs{background:rgba(0,0,0,.24);color:#fff}
+#chapa-list .empty,#balcao-list .empty{
+  background:linear-gradient(180deg,#fbe9f3,#f6d7e8);
+  border:0;color:#6d1a3f;
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+}
+/* Sem as funções da barra de baixo na Chapa e no Balcão. */
+body.tela-chapa #barra-inferior,
+body.tela-balcao #barra-inferior{display:none!important}
+/* No Balcão, sem os 4 botões de cima também. */
+body.tela-limpa.tela-balcao #rolebar{display:none!important}
+
+/* ===== Atendente igual app de mensagem: sem as 4 abas =====
+   Saíram Novo, Preparo, Pronto e Balcão de cima. No lugar
+   deles subiram Produtos (verde) e Trocar função (azul),
+   quase colados, com as mesmas cores e o mesmo tamanho de
+   quando ficavam embaixo. Na conversa só ficam os pedidos
+   que estão com a Atendente: o novo (Iniciar preparo) e o
+   pronto que voltou da Chapa (Encaminhar ao balcão). Ao
+   enviar, o balão some da tela dela e aparece na próxima
+   função, igual mensagem encaminhada. Embaixo fica só a
+   barra Novo pedido. */
+#atend .topo-funcoes{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  max-width:1100px;margin:4px auto 0;
+}
+#atend .topo-funcoes .pilula{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;
+  min-height:52px;padding:12px 8px;border:0;border-radius:999px;
+  color:#fff;font-size:15.5px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;
+}
+#atend .topo-funcoes .pilula[data-nav="produtos"]{
+  background:linear-gradient(135deg,#16a34a,#22c55e);
+  box-shadow:0 6px 16px rgba(22,163,74,.35);
+}
+#atend .topo-funcoes #btn-trocar-topo{
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  box-shadow:0 6px 16px rgba(37,99,235,.4);
+}
+#atend .topo-funcoes .pilula:active{transform:scale(.97)}
+/* Conversa única: uma coluna só, sem título de status,
+   também nas telas largas. */
+#board{grid-template-columns:1fr;max-width:720px}
+#board .col-title{display:none}
+/* Embaixo só a barra Novo pedido: a barra inferior encolhe
+   e o espaço reservado embaixo da página acompanha. */
+body.tela-pedidos #barra-inferior{grid-template-columns:1fr}
+body.tela-pedidos{
+  padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media (max-width:380px){
+  #atend .topo-funcoes .pilula{font-size:14.5px;padding:12px 4px}
+}
+
+/* ===== Novo pedido preto, igual ao login =====
+   A aba onde aparecem os produtos fica preta como a tela de
+   entrada: fundo #000, cartões e campos escuros (#17171c com
+   borda #26262e), texto branco, preço roxo claro e o Enviar
+   pedido no mesmo degradê vermelho/rosa/roxo do botão Entrar.
+   Pix, Débito, Crédito e Dinheiro ficam um do lado do outro,
+   os 4 numa fileira só. Só visual: o funcionamento e o resto
+   do app não mudam. */
+#overlay{background:rgba(0,0,0,.82)}
+.sheet.novo-pedido{background:#000;border-color:#26262e;color:#fff}
+.novo-pedido .np-card,
+.novo-pedido .mi,
+.novo-pedido .total-bar{background:#17171c;border-color:#26262e;box-shadow:none}
+.novo-pedido .np-bag{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%);box-shadow:0 0 18px rgba(192,38,211,.55)}
+.novo-pedido .np-title h2{color:#fff}
+.novo-pedido .np-pill{background:#000;border-color:#26262e;color:#e5e5e5}
+.novo-pedido .x{background:#17171c;border:1px solid #26262e;color:#fff}
+.novo-pedido .field-icon svg{color:#c084fc}
+.novo-pedido input.txt,
+.novo-pedido textarea{background:#17171c;border-color:#26262e;color:#fff}
+.novo-pedido input.txt::placeholder,
+.novo-pedido textarea::placeholder{color:#8a8a93}
+.novo-pedido input.txt:focus,
+.novo-pedido textarea:focus{outline:2px solid #a855f7;border-color:transparent}
+.novo-pedido .mi-info .pr{color:#c084fc}
+.novo-pedido .stepper button{border-color:#a855f7;color:#fff}
+.novo-pedido .stepper button.plus{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%);border-color:transparent}
+.novo-pedido .summary{background:#17171c;border-color:#26262e;color:#e5e5e5}
+.novo-pedido .summary.empty-sum{color:#a1a1aa}
+.novo-pedido .summary.empty-sum::before{color:#c084fc}
+.novo-pagamento-rotulo{color:#fff}
+/* Os 4 pagamentos um do lado do outro, numa fileira só. */
+.novo-pedido .pag-opcoes{grid-template-columns:repeat(4,1fr);gap:6px}
+.novo-pedido .pag-opcao{min-height:50px;padding:10px 2px;font-size:13.5px;gap:3px;background:#17171c;border-color:#26262e;color:#fff}
+.novo-pedido .pag-opcao[aria-pressed="true"]{background:linear-gradient(135deg,#16a34a,#22c55e);border-color:transparent}
+@media (max-width:380px){
+  .novo-pedido .pag-opcoes{gap:5px}
+  .novo-pedido .pag-opcao{font-size:12.5px;padding:10px 1px}
+}
+.novo-pedido .total-left .total-lbl{color:#a1a1aa}
+.novo-pedido .total-bar .save{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+.novo-pedido .sheet-actions{background:#000}
+.novo-pedido .sheet-actions .cancel{background:#17171c;border-color:#26262e;color:#fff}
+
+/* ===== Produtos preto, igual ao login/Novo pedido =====
+   A mesma coisa que foi feita no Novo pedido: fundo #000,
+   cartões e campos escuros (#17171c com borda #26262e), texto
+   branco, preço roxo claro e o Adicionar no mesmo degradê
+   vermelho/rosa/roxo do botão Entrar. E os botões da barra
+   de baixo somem nessa tela: fica só o ← Voltar lá em cima.
+   Só visual: o funcionamento e o resto do app não mudam. */
+body.tela-produtos{
+  background:#000;background-attachment:fixed;
+  padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+body.tela-produtos .top{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.94) 100%)}
+body.tela-produtos .count{color:#a1a1aa}
+body.tela-produtos #barra-inferior{display:none!important}
+#prodView input.txt{background:#17171c;border-color:#26262e;color:#fff}
+#prodView input.txt::placeholder{color:#8a8a93}
+#prodView input.txt:focus{outline:2px solid #a855f7;border-color:transparent}
+#prodView .addbox .btn.primary{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#prodView .prow{background:#17171c;border-color:#26262e;box-shadow:none}
+#prodView .prow .pname{color:#fff}
+#prodView .pr{color:#c084fc}
+#prodView .small-btn{background:#000;border-color:#2e2e38;color:#fff}
+#prodView .small-btn.on{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);border-color:transparent;color:#fff}
+#prodView .small-btn.danger{background:#dc2626;border-color:#dc2626;color:#fff}
+#prodView .empty{background:#17171c;border-color:#26262e;color:#a1a1aa}
+#prodView .msg.okm{color:#fff}
+
+/* ===== Configurações preta, igual ao login =====
+   A mesma coisa que foi feita no Novo pedido e nos Produtos,
+   agora nas Configurações e em tudo que abre dentro dela:
+   Planos (com o pagamento do Plus e do Pro), Cor da conversa,
+   Mais avançados e o que abre lá dentro — Central do Negócio,
+   Lista Inteligente, Histórico e Calculadora. Fundo #000,
+   cartões e campos escuros (#17171c com borda #26262e), texto
+   branco, destaque roxo claro e o botão principal no mesmo
+   degradê vermelho/rosa/roxo do botão Entrar. Os sinais que
+   já eram coloridos continuam: o ✓ verde da cor escolhida, a
+   amostra rosa/roxa, o verde do Pix e do total, o dinheiro da
+   Central e o holograma ciano da Lista — só que sobre preto.
+   Só visual: o funcionamento e o resto do app não mudam. */
+#config-overlay,#planos-overlay,#historico-overlay,
+#central-overlay,#lista-overlay,#calc-overlay{background:#000;color:#fff}
+#planos-overlay::after,#historico-overlay::after{background:#000}
+
+/* Configurações: Planos, Cor da conversa e Mais avançados */
+#config-overlay .config-titulo{color:#fff}
+#config-overlay .config-titulo span,
+#config-overlay .config-avancados-titulo span{color:#c084fc}
+#config-overlay .config-item,
+#config-overlay .config-cor-box,
+#config-overlay .config-plano-box{background:#17171c;border-color:#26262e;box-shadow:none}
+#config-overlay .config-item.bloqueado{background:#17171c;border-color:#26262e}
+#config-overlay .config-item .config-ico,
+#config-overlay .config-cor-topo .config-ico{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%);box-shadow:0 0 16px rgba(192,38,211,.45)}
+#config-overlay .config-item.bloqueado .config-ico{background:#000;border:1px solid #2e2e38;box-shadow:none}
+#config-overlay .config-nome{color:#fff}
+#config-overlay .config-item.bloqueado .config-nome{color:#e5e5e5}
+#config-overlay .config-desc,
+#config-overlay .config-plano-rotulo,
+#config-overlay .config-plano-desc{color:#a1a1aa}
+#config-overlay .config-plano-nome{color:#fff}
+#config-overlay .config-divisor{background:linear-gradient(90deg,transparent,#26262e,transparent)}
+#config-overlay .config-seta{color:#c084fc}
+#config-overlay .config-cadeado{background:#000;border-color:#2e2e38}
+#config-overlay .config-cor-opcao{background:#000;border-color:#26262e;color:#fff}
+#config-overlay .config-cor-opcao.selecionada{border-color:#fff;box-shadow:0 0 0 2px rgba(192,132,252,.65)}
+#config-overlay .config-fechar{background:#17171c;border-color:#2e2e38;color:#fff}
+
+/* Planos e o pagamento do Plus/Pro dentro deles */
+#planos-overlay .planos-titulo{color:#fff}
+#planos-overlay .planos-titulo span,
+#planos-overlay .upgrade-titulo span,
+#planos-overlay .planos-pix-titulo span{color:#c084fc}
+#planos-overlay .planos-sub{color:#e5e5e5}
+#planos-overlay .planos-cota{background:#17171c;border-color:#26262e;color:#fff}
+#planos-overlay .planos-cota.limite{background:linear-gradient(135deg,#dc2626,#7f1d1d);border-color:#fca5a5}
+#planos-overlay .plano-card,
+#planos-overlay .plano-card.plus,
+#planos-overlay .plano-card.pro{background:#17171c;border-color:#26262e;box-shadow:none}
+#planos-overlay .plano-card.ativo{outline-color:#4ade80}
+#planos-overlay .plano-selo,
+#planos-overlay .plano-card.pro .plano-selo{background:#000;border-color:#a855f7;color:#fff;box-shadow:none}
+#planos-overlay .plano-nome{color:#fff}
+#planos-overlay .plano-nome span{color:#c084fc}
+#planos-overlay .plano-nome .mini-p{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%)}
+#planos-overlay .plano-preco{color:#fff}
+#planos-overlay .plano-preco small{color:#a1a1aa}
+#planos-overlay .plano-preco-nota{color:#c084fc}
+#planos-overlay .plano-lista{color:#e5e5e5}
+#planos-overlay .plano-lista li::before{color:#c084fc}
+#planos-overlay .plano-lista li.trancado{color:#a1a1aa}
+#planos-overlay .plano-chamada,
+#planos-overlay .plano-chamada.plus-chamada{background:#000;border-color:#26262e;color:#e5e5e5}
+#planos-overlay .plano-nota{color:#a1a1aa}
+#planos-overlay .plano-btn,
+#planos-overlay .plano-card.pro .plano-btn{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#planos-overlay .plano-btn.atual{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:none}
+#planos-overlay .planos-garantia{color:#e5e5e5}
+#planos-overlay .planos-aviso,
+#planos-overlay .planos-rodape{color:#a1a1aa}
+#planos-overlay .planos-pix{background:#17171c;border-color:#26262e;box-shadow:none}
+#planos-overlay .planos-pix-titulo{color:#fff}
+#planos-overlay .planos-pix-sub{color:#e5e5e5}
+#planos-overlay .planos-pix-valor{background:#000;border-color:#26262e}
+#planos-overlay .planos-pix-valor span{color:#c084fc}
+#planos-overlay .planos-pix-valor small{color:#a1a1aa}
+#planos-overlay .planos-pix-rotulo{color:#c084fc}
+#planos-overlay .planos-pix-chave{background:#000;border-color:#3a3a46;color:#fff}
+#planos-overlay .planos-pix-passos{color:#e5e5e5}
+#planos-overlay .planos-pix-passos b{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%)}
+#planos-overlay .upgrade-titulo{color:#fff}
+#planos-overlay .upgrade-liberar{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#planos-overlay .upgrade-voltar,
+#planos-overlay .planos-fechar{background:#17171c;border-color:#2e2e38;color:#fff;box-shadow:none}
+
+/* Histórico, dentro de Mais avançados */
+#historico-overlay .vendas-marca{color:#c084fc}
+#historico-overlay .vendas-titulo{color:#fff}
+#historico-overlay .vendas-total{background:#17171c;border-color:#26262e;box-shadow:none}
+#historico-overlay .vendas-total small,
+#historico-overlay .vendas-total span{color:#a1a1aa}
+#historico-overlay .vendas-total strong{color:#fff}
+#historico-overlay .vendas-formas{background:#17171c;border-color:#26262e}
+#historico-overlay .vendas-formas h4{color:#fff}
+#historico-overlay .vendas-forma{color:#e5e5e5;border-top-color:#26262e}
+#historico-overlay .vendas-forma strong{color:#fff}
+#historico-overlay .vendas-abas{background:#000;border-color:#26262e}
+#historico-overlay .vendas-aba{color:#a1a1aa}
+#historico-overlay .vendas-aba[aria-selected="true"]{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);color:#fff;box-shadow:none}
+#historico-overlay .vendas-modelo .venda-item,
+#historico-overlay .venda-item{background:#17171c;border-color:#26262e}
+#historico-overlay .venda-cliente{color:#fff}
+#historico-overlay .vendas-modelo .venda-hora,
+#historico-overlay .venda-hora{color:#a1a1aa}
+#historico-overlay .venda-itens{color:#e5e5e5}
+#historico-overlay .vendas-modelo .venda-pag.sem-forma{color:#a1a1aa}
+#historico-overlay .vendas-modelo .venda-valor{color:#fff}
+#historico-overlay .resumo-dia{background:#17171c;border-color:#26262e;box-shadow:none}
+#historico-overlay .resumo-titulo{color:#fff}
+#historico-overlay .resumo-titulo span{color:#c084fc}
+#historico-overlay .resumo-sub{color:#a1a1aa}
+#historico-overlay .resumo-stat{background:#000;border-color:#26262e}
+#historico-overlay .resumo-stat small{color:#a1a1aa}
+#historico-overlay .resumo-lista li{background:#000;border-color:#26262e;color:#fff}
+#historico-overlay .resumo-lista .pos{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%)}
+#historico-overlay .resumo-vazio{color:#a1a1aa}
+#historico-overlay .resumo-liberar{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#historico-overlay .vendas-ver-mais{background:#17171c;border-color:#2e2e38;color:#fff}
+#historico-overlay .btn-enviar-resumo{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#historico-overlay .btn-voltar-historico{background:#17171c;border-color:#2e2e38;color:#fff}
+
+/* Central do Negócio, dentro de Mais avançados */
+#central-overlay .central-titulo{color:#fff}
+#central-overlay .central-titulo span{color:#c084fc}
+#central-overlay .central-auto{color:#e5e5e5}
+#central-overlay .central-frase,
+#central-overlay .central-curta{color:#fff}
+#central-overlay .central-vazia-texto,
+#central-overlay .central-aparece{color:#a1a1aa}
+#central-overlay .central-hex>svg polygon:first-child{fill:#17171c}
+#central-overlay .central-hex-num{color:#fff}
+#central-overlay .central-hex.ontem .central-hex-num{color:#c084fc}
+#central-overlay .central-hex-rotulo{color:#e5e5e5}
+#central-overlay .central-selo{background:#17171c;border-color:#26262e;color:#e5e5e5}
+#central-overlay .central-tipo,
+#central-overlay .central-passo-rotulo,
+#central-overlay .central-outra-tipo{color:#c084fc}
+#central-overlay .central-ico{background:#17171c;border-color:#2e2e38;color:#c084fc;box-shadow:none}
+#central-overlay .central-grande,
+#central-overlay .central-outra-grande{color:#fff}
+#central-overlay .central-grande-sub,
+#central-overlay .central-outra-selo,
+#central-overlay .central-explorar-nota{color:#a1a1aa}
+#central-overlay .central-selo-dado{background:#17171c;border-color:#26262e;color:#fff}
+#central-overlay .central-explorar-btn{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);border-color:transparent;box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#central-overlay .central-explorar{background:#17171c;border-color:#26262e;box-shadow:none}
+#central-overlay .central-num{background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%);box-shadow:none}
+#central-overlay .central-passo-texto{color:#e5e5e5}
+#central-overlay .central-passos li.central-passo-prova{background:#000;border-color:#26262e}
+#central-overlay .central-explorar-titulo{color:#fff}
+#central-overlay .central-explorar-linha{border-top-color:#26262e}
+#central-overlay .central-explorar-linha dt{color:#a1a1aa}
+#central-overlay .central-explorar-linha dd{color:#fff}
+#central-overlay .central-explorar-itens li{background:#000;border-color:#26262e;color:#e5e5e5}
+#central-overlay .central-outras-titulo{color:#a1a1aa}
+#central-overlay .central-outra{background:#17171c;border-color:#26262e;box-shadow:none}
+#central-overlay .central-outra-curta{color:#fff}
+#central-overlay .central-outra .central-explorar-btn{background:#000;border-color:#2e2e38;color:#fff;box-shadow:none}
+#central-overlay .central-voltar{background:#17171c;border-color:#2e2e38;color:#fff;box-shadow:none}
+
+/* Lista Inteligente, dentro de Mais avançados */
+#lista-overlay .lista-wrap{background:#000;border-color:#26262e;box-shadow:none}
+#lista-overlay .lista-titulo{color:#fff}
+#lista-overlay .lista-live{background:#17171c;border-color:#26262e;color:#e5e5e5}
+#lista-overlay .lista-core-nota,
+#lista-overlay .lista-no-nome,
+#lista-overlay .lista-orbita-qtd small{color:#a1a1aa}
+#lista-overlay .lista-no-inner{background:#17171c}
+#lista-overlay .lista-no.ativo .lista-no-inner{background:#17171c}
+#lista-overlay .lista-orbita-nome,
+#lista-overlay .lista-orbita-qtd,
+#lista-overlay .lista-no-qtd{color:#fff}
+#lista-overlay .lista-leitura{background:#17171c;border-color:#26262e}
+#lista-overlay .lista-leitura strong{color:#fff}
+#lista-overlay .lista-item{background:#17171c}
+#lista-overlay .lista-item-nome{color:#fff}
+#lista-overlay .lista-item-qtd{background:#000}
+#lista-overlay .lista-enviar{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);border-color:transparent;box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#lista-overlay .lista-voltar{background:#17171c;border-color:#2e2e38;color:#fff}
+#lista-overlay .lista-vazia h3{color:#fff}
+#lista-overlay .lista-vazia-chip{background:#17171c;border-color:#26262e;color:#e5e5e5}
+
+/* Calculadora, dentro de Mais avançados */
+#calc-overlay .calc-voltar,
+#calc-overlay .calc-limpar-topo{background:#17171c;border-color:#2e2e38;color:#fff}
+#calc-overlay .calc-titulo{color:#fff}
+#calc-overlay .calc-titulo span{color:#c084fc}
+#calc-overlay .calc-sub,
+#calc-overlay .calc-atalhos-rotulo,
+#calc-overlay .calc-historico h3{color:#a1a1aa}
+#calc-overlay .calc-modo{background:#17171c;border-color:#26262e;color:#e5e5e5}
+#calc-overlay .calc-modo[aria-pressed="true"]{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(233,30,140,.3),0 8px 22px rgba(124,58,237,.3)}
+#calc-overlay .calc-campo{background:#17171c;border-color:#26262e;color:#fff}
+#calc-overlay .calc-campo.ativo{background:#17171c;border-color:#a855f7;box-shadow:0 0 0 2px rgba(168,85,247,.45)}
+#calc-overlay .calc-campo .calc-campo-rotulo{color:#a1a1aa}
+#calc-overlay .calc-campo .calc-campo-valor.vazio{color:#5c5c66}
+#calc-overlay .calc-expr{background:#17171c;border-color:#26262e;color:#fff}
+#calc-overlay .calc-expr.vazio{color:#5c5c66}
+#calc-overlay .calc-atalho{background:#17171c;border-color:#26262e;color:#fff}
+#calc-overlay .calc-atalho[aria-pressed="true"]{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);border-color:transparent}
+#calc-overlay .calc-resultado{background:#17171c;border-color:#26262e;box-shadow:none}
+#calc-overlay .calc-resultado-rotulo{color:#a1a1aa}
+#calc-overlay .calc-resultado-valor{color:#fff}
+#calc-overlay .calc-resultado-valor.ok{color:#4ade80}
+#calc-overlay .calc-resultado-valor.alerta{color:#fda4af}
+#calc-overlay .calc-resultado-detalhe{color:#e5e5e5}
+#calc-overlay .calc-limpar-tudo{background:#17171c;border-color:#7f1d1d;color:#fda4af}
+#calc-overlay .calc-historico li{background:#17171c;border-color:#26262e;color:#e5e5e5}
+#calc-overlay .calc-teclado{background:linear-gradient(180deg,rgba(0,0,0,0),#000 26%)}
+#calc-overlay .calc-tecla{background:#17171c;border-color:#26262e;color:#fff}
+#calc-overlay .calc-tecla:active{background:#26262e}
+#calc-overlay .calc-tecla.op{background:#000;color:#c084fc}
+#calc-overlay .calc-tecla.apagar{color:#fda4af}
+#calc-overlay .calc-tecla.igual,
+#calc-overlay .calc-tecla.proximo{background:linear-gradient(90deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);border-color:transparent;color:#fff}
+
+/* ===== Balão do pedido roxo roxo mesmo, igual balão de conversa =====
+   Roxo de verdade, sem cara de azul: o degradê puxa bem mais
+   pro vermelho que pro azul (#b800e6 → #73009e), nada do
+   violeta azulado de antes. A MESMA cor vale nos três: balão
+   da Atendente, cartão da Chapa e cartão do Balcão — mudou
+   um, mudam todos. Formato de balão de conversa: cantos bem
+   redondos, canto de baixo da esquerda quase reto e um
+   rabinho embaixo apontando pra esquerda. A forma de
+   pagamento marcada no Novo pedido (Pix, Débito, Crédito ou
+   Dinheiro) aparece num selo verde lá em cima, do lado
+   direito do balão; sem marcação, não aparece nada, porque o
+   pagamento continua opcional. Só a cor do balão/cartão muda:
+   funcionamento e resto do app continuam iguais. */
+#board .balao{
+  position:relative;
+  background:linear-gradient(160deg,#b800e6,#73009e);
+  border-radius:24px 24px 24px 6px;
+  box-shadow:0 10px 24px rgba(168,0,212,.42);
+}
+#board .balao::after{
+  content:"";position:absolute;left:20px;bottom:-8px;
+  width:18px;height:10px;background:#73009e;
+  clip-path:polygon(0 0,100% 0,18% 100%);
+}
+#board .balao .plbl{color:#f5d0fe}
+#board .balao-total-lbl{color:#f5d0fe}
+#board .balao-hora{color:#f5d0fe}
+/* Chapa e Balcão no mesmo roxo roxo do balão da Atendente. */
+#chapa-list .order,#balcao-list .order{
+  background:linear-gradient(160deg,#b800e6,#73009e);
+  border-color:rgba(240,171,252,.35);
+  box-shadow:0 10px 24px rgba(168,0,212,.42);
+}
+#chapa-list .plbl,#balcao-list .plbl,
+#chapa-list .hora,#balcao-list .hora{color:#f5d0fe}
+#chapa-list .order-total,#balcao-list .order-total{color:#f5d0fe}
+#board .balao-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#board .balao-pagamento{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  margin-top:6px;padding:7px 13px;border-radius:999px;
+  background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;
+  font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(22,163,74,.45);
+}
+#board .balao-pagamento svg{width:16px;height:16px;flex:0 0 auto}
+
+/* Barra Novo pedido de baixo no mesmo roxo do balão, e o +
+   sem amarelo: roxo também, no mesmo degradê do balão. O
+   anel branco fino no círculo do + é só pra ele não sumir
+   dentro da barra da mesma cor. Nada mais muda. */
+body.tela-pedidos #barra-inferior .novo-barra{
+  background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;
+  box-shadow:0 10px 24px rgba(168,0,212,.42);
+}
+body.tela-pedidos #barra-inferior .novo-mais{
+  background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 5px 14px rgba(115,0,158,.45);
+}
+
+/* ===== Fundo preto pra geral: Atendente, Chapa e Balcão =====
+   Preto fixo nas três telas, sem troca de cor: saiu a caixa
+   Cor da conversa das Configurações. O estilo continua o
+   mesmo — balão roxo, cartões roxos, botões e barra Novo
+   pedido como já estavam; só o fundo (e o topo/barra de
+   baixo, que acompanham o fundo) fica preto. */
+html{background:#000}
+body.tela-pedidos,body.tela-chapa,body.tela-balcao{
+  background:#000;background-attachment:fixed;
+}
+#atend .top,
+body.tela-chapa .top,body.tela-balcao .top{
+  background:linear-gradient(180deg,rgba(0,0,0,.98),rgba(0,0,0,.94));
+}
+body.tela-pedidos #barra-inferior{background:rgba(0,0,0,.96)}
+
+/* ===== Caixa Nenhum pedido na cor da barra Novo pedido =====
+   A caixa "Nenhum pedido" fica roxa, no mesmo degradê da
+   barra Novo pedido de baixo (#b800e6 → #73009e), com o
+   texto branco igual ao dela. Vale nos três: Atendente,
+   Chapa e Balcão. Nada mais muda. */
+#board .empty,#chapa-list .empty,#balcao-list .empty{
+  background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;border:0;
+  box-shadow:0 10px 24px rgba(168,0,212,.42);
+}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2a0a4d">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Peddio">
 <link rel="icon" href="icon-192.png">
@@ -1645,6 +2199,27 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 <div id="config-overlay" hidden>
   <div class="config-wrap" role="dialog" aria-modal="true" aria-labelledby="config-titulo">
     <h2 class="config-titulo" id="config-titulo">Configura<span>ções</span></h2>
+    <div id="config-inicio">
+      <button type="button" class="config-item" id="btn-config-planos" aria-label="Abrir os planos">
+        <span class="config-ico" aria-hidden="true">✦</span>
+        <span class="config-texto">
+          <span class="config-nome">Planos</span>
+          <span class="config-desc">Básico, Plus e Pro</span>
+        </span>
+        <span class="config-seta" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="config-item" id="btn-config-avancados" aria-label="Abrir mais avançados">
+        <span class="config-ico" aria-hidden="true">⚙️</span>
+        <span class="config-texto">
+          <span class="config-nome">Mais avançados</span>
+          <span class="config-desc">Plano atual e ferramentas do comércio</span>
+        </span>
+        <span class="config-seta" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="config-fechar" id="btn-fechar-config">← Voltar</button>
+    </div>
+    <div id="config-avancados" hidden>
+    <h3 class="config-avancados-titulo">Mais <span>avançados</span></h3>
     <div class="config-plano-box">
       <span class="config-plano-rotulo">Plano atual</span>
       <span class="config-plano-nome" id="config-plano">Plano Básico</span>
@@ -1697,7 +2272,8 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         <span class="config-seta" id="config-calc-seta" aria-hidden="true" hidden>›</span>
       </button>
     </div>
-    <button type="button" class="config-fechar" id="btn-fechar-config">← Voltar</button>
+    <button type="button" class="config-fechar" id="btn-voltar-config-avancados">← Voltar</button>
+    </div>
   </div>
 </div>
 
@@ -1885,7 +2461,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       <p class="pedidos-sub"><span id="funcao-nome">Atendente</span>, <span id="funcao-abertos">0 em aberto</span></p>
     </div>
     <div class="topo-acoes">
-      <button type="button" id="btn-config-topo" aria-label="Abrir configurações" title="Configurações">Ajustes</button>
+      <button type="button" id="btn-config-topo" aria-label="Abrir configurações" title="Configurações">⚙️</button>
       <button type="button" id="btn-sair" hidden aria-label="Sair" title="Sair">Sair</button>
     </div>
   </div>
@@ -1897,7 +2473,13 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         <a class="switch" id="link-produtos" href="#produtos">Produtos</a>
       </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Status dos pedidos" id="tabs"></div>
+    <!-- Sem as abas Novo, Preparo, Pronto e Balcão: no lugar
+         delas, Produtos e Trocar função, que subiram de baixo.
+         Todos os pedidos aparecem juntos na conversa. -->
+    <div class="topo-funcoes">
+      <button type="button" id="btn-produtos-topo" data-nav="produtos" class="pilula">Produtos</button>
+      <button type="button" id="btn-trocar-topo" class="pilula">Trocar função</button>
+    </div>
   </div>
 
   <main class="board" id="board"></main>
@@ -1925,6 +2507,16 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       <div class="summary empty-sum" id="summary">Nenhum item escolhido.</div>
 
       <textarea id="obs" maxlength="160" placeholder="Observações ou produto que não está na lista" aria-label="Observações"></textarea>
+
+      <div class="novo-pagamento">
+        <span class="novo-pagamento-rotulo" id="novo-pagamento-rotulo">Forma de pagamento</span>
+        <div class="pag-opcoes" role="group" aria-labelledby="novo-pagamento-rotulo">
+          <button type="button" class="pag-opcao" data-pag-novo="pix" aria-pressed="false">Pix</button>
+          <button type="button" class="pag-opcao" data-pag-novo="debito" aria-pressed="false">Débito</button>
+          <button type="button" class="pag-opcao" data-pag-novo="credito" aria-pressed="false">Crédito</button>
+          <button type="button" class="pag-opcao" data-pag-novo="dinheiro" aria-pressed="false">Dinheiro</button>
+        </div>
+      </div>
 
       <div class="msg" id="msg" role="status"></div>
 
@@ -1990,20 +2582,17 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
   <div class="plist" id="prod-list"></div>
 </div>
 
-<!-- Barra inferior fixa. Na tela Pedidos, como na foto: pílulas
-     Produtos, Planos e Trocar função, e a barra Novo pedido com
-     o + roxo. Nas outras telas continua a barra de antes:
-     Pedidos, Produtos, Novo, Planos e Função. Cada botão chama
-     a mesma função que já existia no app. -->
+<!-- Barra inferior fixa. Na tela Pedidos fica só a barra Novo
+     pedido com o + amarelo: Produtos e Trocar função subiram
+     pro topo, no lugar das abas. Nas outras telas continua a
+     barra de antes: Pedidos, Produtos, Novo, Planos e Função.
+     Cada botão chama a mesma função que já existia no app. -->
 <nav id="barra-inferior" aria-label="Navegação principal" hidden>
   <button type="button" data-nav="pedidos" class="nav-geral ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span>Pedidos</span></button>
   <button type="button" data-nav="produtos" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Produtos</span></button>
   <button type="button" data-nav="novo" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Novo</span></button>
   <button type="button" data-nav="planos" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg><span>Planos</span></button>
   <button type="button" data-nav="funcao" class="nav-geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Função</span></button>
-  <button type="button" data-nav="produtos" class="nav-pedidos pilula">Produtos</button>
-  <button type="button" data-nav="planos" class="nav-pedidos pilula">Planos</button>
-  <button type="button" id="btn-trocar-topo" class="nav-pedidos pilula">Trocar função</button>
   <button type="button" data-nav="novo" class="nav-pedidos novo-barra"><span>Novo pedido</span><span class="novo-mais" aria-hidden="true">+</span></button>
 </nav>
 
@@ -2048,7 +2637,7 @@ const STATUS = {
   balcao:   {label:'No balcão',  next:'Pagamento',  btn:'pagamento-btn'}, /* botão do Balcão verde — continua entregando o pedido, só mudou o texto e a cor */
   entregue: {label:'Entregue',   next:null}
 };
-const ORDER_KEYS = ['novo','preparo','pronto','balcao']; /* v3.1: aba Pronto de volta, visível no quadro */
+const ORDER_KEYS = ['novo','preparo','pronto','balcao']; /* status em aberto, para a contagem do topo */
 const numDisp = n => String(Number(n) || 0).padStart(2, '0');
 const brl = v => (Number(v) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const totalOf = o => Math.round((o.total != null ? Number(o.total)
@@ -2063,10 +2652,11 @@ const parsePreco = s => {
 /* Pedido entregue e já pago sai das listas, mas continua salvo no Firestore */
 const isNaLista = (o, k) => o.st === k && !(k === 'entregue' && o.pago === true);
 const TRASH_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
-/* Versão simples: pagamento do pedido. Os 4 meios (Pix, Débito, Crédito e
-   Dinheiro) ficam no cartão do pedido, na tela da frente — saíram do Novo
-   pedido. Tocar num deles marca e salva no pedido, verde com ✓; tocar de
-   novo no escolhido desmarca. O pagamento continua opcional. */
+/* Pagamento do pedido. Os 4 meios (Pix, Débito, Crédito e Dinheiro)
+   ficam no Novo pedido, quando a Atendente adiciona o pedido do
+   cliente — saíram de dentro do balão. Tocar num deles marca e salva
+   no pedido, verde com ✓; tocar de novo no escolhido desmarca.
+   O pagamento continua opcional. */
 const PAGAMENTOS = {
   pix: {label:'Pix', icone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7 7-7 7-7-7 7-7zm0 4.2L8.2 10 12 13.8 15.8 10 12 7.2z"/></svg>'},
   debito: {label:'Débito', icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>'},
@@ -2106,13 +2696,15 @@ let minhaFuncao = null;
 try { minhaFuncao = localStorage.getItem(FUNCAO_KEY) || null; } catch (e) { minhaFuncao = null; }
 if (minhaFuncao && !FUNCOES[minhaFuncao]) minhaFuncao = null;
 
-/* Para onde vai a notificação quando o pedido muda de status.
-   'preparo' não notifica ninguém (a chapa já está com o pedido na mão).
-   'entregue' também não notifica (o ciclo acabou).
-   v3.2: 'pronto' avisa só a Atendente, que encaminha ao balcão na mão;
-   'balcao' avisa Balcão E Atendente — o notifyForOrder amplia o destino;
-   este mapa só diz que o status notifica alguém. */
-const STATUS_PARA_FUNCAO = {novo:'chapa', pronto:'atendente', balcao:'balcao'};
+/* Para onde vai a notificação quando o pedido muda de status,
+   seguindo o encaminhamento igual mensagem: a Atendente aperta
+   Iniciar preparo e o pedido vai pra Chapa ('preparo' avisa a
+   Chapa); a Chapa marca pronto e ele volta pra Atendente
+   ('pronto' avisa a Atendente); ela encaminha e ele vai pro
+   Balcão ('balcao' avisa só o Balcão). 'novo' não avisa ninguém:
+   o pedido ainda está só na tela da Atendente, que acabou de
+   adicionar. 'entregue' também não notifica (o ciclo acabou). */
+const STATUS_PARA_FUNCAO = {preparo:'chapa', pronto:'atendente', balcao:'balcao'};
 /* Último status visto de cada pedido, guardado NESTE aparelho (localStorage).
    v2.2: antes era só na memória — quando fechava e abria o app, o Balcão
    perdia o que já tinha visto e não apitava para pedidos que chegaram
@@ -2149,7 +2741,7 @@ const nowHora = () => new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', mi
 /* ---------- Estado compartilhado (db) ---------- */
 let db = null;            // armazenamento compartilhado entre atendimento, chapa e produtos
 let orders = [];          // pedidos vindos ao vivo do armazenamento
-let vendasHoje = [];      // vendas de hoje da gaveta de vendas (vendas)
+let vendasHoje = [];      // vendas de hoje da gaveta de produção (vendas)
 let vendasOntem = [];     // vendas de ontem da mesma gaveta, só para olhar
 let vendasReady = false;  // gaveta de vendas de hoje já respondeu
 let vendasErro = false;   // gaveta de vendas de hoje não carregou
@@ -2427,8 +3019,14 @@ function aplicarVisualLimpo(){
     if (ovCalc && !ovCalc.hidden) ovCalc.hidden = true;
   }
 }
-function mostrarConfig(){
+/* Fundo preto fixo na Atendente, na Chapa e no Balcão: sem troca de cor. */
+function mostrarConfig(aba){
   aplicarVisualLimpo();
+  const inicio = document.getElementById('config-inicio');
+  const avancados = document.getElementById('config-avancados');
+  const abrirAvancados = aba === 'avancados';
+  if (inicio) inicio.hidden = abrirAvancados;
+  if (avancados) avancados.hidden = !abrirAvancados;
   const ov = document.getElementById('config-overlay');
   if (ov) { ov.hidden = false; ov.scrollTop = 0; }
 }
@@ -2436,13 +3034,14 @@ function fecharConfig(){
   const ov = document.getElementById('config-overlay');
   if (ov) ov.hidden = true;
 }
-/* Gaveta de vendas.
+/* Gaveta de vendas de produção.
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
-   nome do cliente, itens, valor, data e hora. Pedidos e produtos existentes não são
-   apagados nem alterados, e essas vendas nunca aparecem no
-   Balcão (o Balcão só lê a gaveta pedidos).
+   nome do cliente, itens, valor, data e hora. Pedidos e
+   produtos existentes não são apagados nem alterados, e
+   essas vendas nunca aparecem no Balcão (o Balcão só lê a
+   gaveta pedidos).
    A regra atual lojas/{uid}/{document=**} já cobre essa gaveta,
    então nenhuma regra do Firebase muda.
    Venda só entra aqui pelo botão Pagamento do Balcão: marcar
@@ -3111,7 +3710,7 @@ function mostrarCentral(){
 function fecharCentral(){
   const ov = document.getElementById('central-overlay');
   if (ov) ov.hidden = true;
-  mostrarConfig();
+  mostrarConfig('avancados');
 }
 
 /* ===== Lista Inteligente (só do chefe, só no Pro) =====
@@ -3563,7 +4162,7 @@ function fecharLista(){
   listaOrbitaParar();
   const ov = document.getElementById('lista-overlay');
   if (ov) ov.hidden = true;
-  mostrarConfig();
+  mostrarConfig('avancados');
 }
 /* Enviar lista: monta o texto com a lista real de amanhã e
    abre o compartilhamento do celular; se não der, copia o
@@ -3979,9 +4578,9 @@ async function pagarNoBalcao(o){
   } finally { busy.delete(o.id); }
 }
 
-/* v3.2: Pronto volta para a Atendente. Quando a Chapa marca como pronto,
-   o pedido fica na aba Pronto até a Atendente tocar em
-   "Encaminhar ao balcão". Não vai mais sozinho ao balcão. */
+/* Pronto volta para a Atendente: quando a Chapa marca como
+   pronto, o pedido reaparece na conversa dela com Encaminhar
+   ao balcão. Não vai sozinho ao balcão. */
 
 /* ---------- v2.0: função por aparelho ---------- */
 function getFuncao(){ return minhaFuncao; }
@@ -4052,15 +4651,15 @@ function showAlertBanner(text){
   showAlertBanner._t = setTimeout(() => { banner.hidden = true; }, 12000);
 }
 function notifyForOrder(o, prevStatus){
-  /* v3.2: 'pronto' avisa só a Atendente, que encaminha ao balcão na mão.
-     'balcao' avisa o Balcão e a Atendente. */
-  const destinos = o.st === 'balcao' ? ['balcao', 'atendente'] : [STATUS_PARA_FUNCAO[o.st]];
-  if (!destinos[0]) return;                    /* preparo / entregue: sem aviso */
+  /* Cada etapa avisa só quem recebe o pedido: preparo -> Chapa,
+     pronto -> Atendente, balcao -> Balcão. Quem enviou não apita. */
+  const destinos = [STATUS_PARA_FUNCAO[o.st]];
+  if (!destinos[0]) return;                    /* novo / entregue: sem aviso */
   if (minhaFuncao && !destinos.includes(minhaFuncao)) return; /* não é para este aparelho */
   const label = STATUS[o.st] ? STATUS[o.st].label : o.st;
   const text = 'Pedido ' + numDisp(o.num) + ' — ' + label +
     (o.cliente ? ' (' + o.cliente + ')' : '') +
-    (o.st === 'novo' ? ': chegou um pedido novo!' : o.st === 'pronto' ? ': já pode ir ao balcão!' : ': está no balcão para entregar!');
+    (o.st === 'preparo' ? ': chegou um pedido para preparar!' : o.st === 'pronto' ? ': já pode ir ao balcão!' : ': está no balcão para entregar!');
   showAlertBanner(text);
   playBeep();
   if ('vibrate' in navigator) { try { navigator.vibrate([250, 100, 250]); } catch (e) {} }
@@ -4167,54 +4766,38 @@ function renderTabs(){
   const elAbertos = document.getElementById('funcao-abertos');
   if (elNome) elNome.textContent = nomeFuncao;
   if (elAbertos) elAbertos.textContent = open + ' em aberto';
-  /* As abas Novo, Preparo, Pronto e Balcão, com o número de cada
-     uma e o sublinhado roxo na ativa, só aparecem na função
-     Atendente. Na Chapa e no Balcão elas somem da tela de
-     Pedidos, onde fica só o botão grande de voltar. */
-  $('#tabs').hidden = minhaFuncao !== 'atendente';
-  const ROTULOS_ABA = {novo:'Novo', preparo:'Preparo', pronto:'Pronto', balcao:'Balcão'};
-  const aba = k => `
-    <button class="tab tab-texto-tab st-${k}" role="tab" data-tab="${k}" aria-selected="${k === activeTab}" aria-label="${STATUS[k].label}: ${counts[k]}"><span class="tab-texto">${ROTULOS_ABA[k]} ${counts[k]}</span></button>`;
-  $('#tabs').innerHTML = ['novo', 'preparo', 'pronto', 'balcao'].map(aba).join('');
+  /* Sem as abas Novo, Preparo, Pronto e Balcão: no lugar delas
+     ficam Produtos e Trocar função no topo, e na conversa só
+     ficam os pedidos com a Atendente (renderBoard). */
 }
 
 function orderCard(o){
-  /* Balão de conversa, como na foto: nome colorido com o número
-     do pedido, itens, total e hora. A cor do nome gira pelo
-     número do pedido, igual nome colorido em conversa. */
+  /* Balão roxo, igual balão de conversa: número bem grande,
+     nome bem claro, itens claros e Total R$ branco. Os 4
+     pagamentos ficam no Novo pedido, onde a Atendente marca
+     ao adicionar o pedido do cliente; o marcado aparece num
+     selo verde lá em cima, do lado direito do balão. */
+  const pag = pagamentoDe(o);
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
-  const nomeBalao = o.cliente
-    ? `${esc(o.cliente)}, pedido ${numDisp(o.num)}`
-    : `Pedido ${numDisp(o.num)}`;
-  const corNome = 'cor-' + (Math.abs(Number(o.num) || 0) % 4);
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
   const st = STATUS[o.st];
   const action = st.next
     ? `<button class="btn ${st.btn}" data-advance="${o.id}">${st.next}</button>`
     : `<div class="delivered-note">Entregue às ${esc(o.hora || '')}</div>`;
-  /* Pagamento na tela da frente: os 4 meios em pílulas dentro
-     do balão, embaixo do total. Tocar marca e salva no pedido;
-     o escolhido fica verde com ✓, e tocar de novo nele desmarca.
-     Pedido já entregue não marca mais: mostra só a pílula verde
-     do que foi marcado. */
-  const pag = pagamentoDe(o);
-  const pagPill = (pag && o.st === 'entregue')
-    ? `<span class="pag-pill escolhido">\u2713 ${PAGAMENTOS[pag].label}</span>` : '';
-  const pagOpcoes = o.st === 'entregue' ? '' : `
-      <div class="pag-opcoes" role="group" aria-label="Pagamento do pedido ${numDisp(o.num)}">
-        ${Object.keys(PAGAMENTOS).map(k => `<button type="button" class="pag-opcao" data-pag-card="${o.id}" data-pag="${k}" aria-pressed="${k === pag}">${PAGAMENTOS[k].label}</button>`).join('')}
-      </div>`;
   return `
     <article class="order st-${o.st}" aria-label="${who}">
       <div class="balao">
-        <div class="balao-nome ${corNome}">${nomeBalao}</div>
+        <div class="balao-topo">
+          <div class="numrow"><span class="pnum">${numDisp(o.num)}</span><span class="plbl">PEDIDO</span></div>
+          ${pag ? `<span class="balao-pagamento">${PAGAMENTOS[pag].icone}\u2713 ${PAGAMENTOS[pag].label}</span>` : ''}
+        </div>
+        ${o.cliente ? `<div class="balao-nome">${esc(o.cliente)}</div>` : ''}
         <ul class="items">${itens}</ul>
         ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
         <div class="balao-rodape">
-          <span class="balao-total">${brl(totalOf(o))}</span>
+          <span class="balao-total"><span class="balao-total-lbl">Total:</span> ${brl(totalOf(o))}</span>
           ${o.hora ? `<span class="balao-hora">${esc(o.hora)}</span>` : ''}
         </div>
-        ${pagPill}${pagOpcoes}
       </div>
       ${o.st === 'entregue' ? '' : `<div class="actions">${action}</div>`}
       ${o.st === 'entregue' ? `<div class="actions">${o.pago ? '<button type="button" class="btn pago-ok" disabled>\u2713 Pago</button>' : `<button type="button" class="btn primary" data-pagar="${o.id}">Pagamento confirmado</button>`}</div>
@@ -4233,31 +4816,31 @@ function renderBoard(){
       ? '<a class="voltar-funcao" href="#balcao">← Voltar para o Balcão</a>'
       : '';
   /* Chapa/Balcão na tela de Pedidos: só o botão grande de voltar.
-     Sem abas (renderTabs), sem os títulos Novo, Em preparo, Pronto
-     e No balcão e sem os cartões — isso tudo é só do Atendente. */
+     Sem os cartões — a conversa é só do Atendente. */
   if (voltar) { board.innerHTML = voltar; return; }
   if (!ready) { board.innerHTML = '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'; return; }
-  board.innerHTML = ORDER_KEYS.map(k => {
-    const list = orders.filter(o => isNaLista(o, k)).sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.id).localeCompare(String(b.id)));
-    const pedidos = list.length ? list.map(orderCard).join('')
-      : `<div class="empty">Nenhum pedido aqui.</div>`;
-    const body = pedidos;
-    const mobileShow = k === activeTab ? 'show-mobile' : 'hide-mobile';
-    return `
-      <section class="col ${mobileShow}" data-col="${k}">
-        <div class="col-title"><span>${STATUS[k].label}</span><span>${list.length}</span></div>
-        ${body}
-      </section>`;
-  }).join('');
+  /* Conversa igual app de mensagem: na tela da Atendente só
+     ficam os pedidos que estão com ela — o 'novo', com Iniciar
+     preparo, e o 'pronto' que voltou da Chapa, com Encaminhar
+     ao balcão. Ao apertar Iniciar preparo o pedido vira
+     'preparo', some daqui e aparece na Chapa; ao encaminhar
+     vira 'balcao', some daqui e aparece no Balcão. Em ordem
+     de número, sem separar por status. */
+  const list = orders.filter(o => o.st === 'novo' || o.st === 'pronto')
+    .sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.id).localeCompare(String(b.id)));
+  board.innerHTML = list.length
+    ? `<section class="col show-mobile">${list.map(orderCard).join('')}</section>`
+    : '<div class="empty">Nenhum pedido aqui.</div>';
 }
 
 /* ---------- Chapa: só pedidos a preparar ---------- */
 function chapaCard(o){
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
-  const isNovo = o.st === 'novo';
-  const label = isNovo ? 'Iniciar preparo' : 'Marcar como pronto';
-  const cls = isNovo ? 'primary' : 'preparo-btn';
+  /* Na Chapa o pedido já chegou encaminhado pela Atendente:
+     o botão daqui é só Marcar como pronto. */
+  const label = 'Marcar como pronto';
+  const cls = 'preparo-btn';
   return `
     <article class="order" aria-label="${who}">
       <div class="order-head">
@@ -4276,7 +4859,11 @@ function chapaCard(o){
 }
 
 function renderChapa(){
-  const list = orders.filter(o => o.st === 'novo' || o.st === 'preparo')
+  /* A Chapa só recebe o pedido depois que a Atendente aperta
+     Iniciar preparo ('preparo'). Pedido 'novo' ainda está só
+     na conversa da Atendente. Ao marcar como pronto, ele some
+     daqui e volta pra Atendente encaminhar ao balcão. */
+  const list = orders.filter(o => o.st === 'preparo')
                      .sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.id).localeCompare(String(b.id)));
   $('#chapa-count').textContent = list.length + ' na fila';
   $('#chapa-list').innerHTML = !ready
@@ -4417,22 +5004,6 @@ document.addEventListener('click', async e => {
     return;
   }
 
-  const pc = e.target.closest('[data-pag-card]');
-  if (pc) {
-    /* Pagamento no cartão da tela da frente: tocar marca e salva
-       no pedido; tocar de novo no escolhido desmarca (volta a
-       ficar sem pagamento). O cartão só muda quando o servidor
-       confirma, igual aos outros botões do pedido. */
-    const o = orders.find(x => x.id === pc.dataset.pagCard);
-    const escolhido = pc.dataset.pag;
-    if (!o || !db || !PAGAMENTOS[escolhido] || busy.has(o.id)) return;
-    const novoPag = pagamentoDe(o) === escolhido ? null : escolhido;
-    busy.add(o.id);
-    try { await write(() => colOf('pedidos').doc(o.id).update({pagamento: novoPag})); }
-    finally { busy.delete(o.id); }
-    return;
-  }
-
   const a = e.target.closest('[data-advance]');
   if (a) {
     const o = orders.find(x => x.id === a.dataset.advance);
@@ -4450,14 +5021,14 @@ document.addEventListener('click', async e => {
     const o = orders.find(x => x.id === c.dataset.chapa);
     if (!o) return;
     if (o.st === 'novo') setStatus(o.id, 'preparo');
-    else if (o.st === 'preparo') { setStatus(o.id, 'pronto'); } /* v3.2: Chapa marca pronto e o pedido fica na aba Pronto, esperando a Atendente encaminhar ao balcão */
+    else if (o.st === 'preparo') { setStatus(o.id, 'pronto'); } /* Chapa marca pronto: some da Chapa e volta pra conversa da Atendente, que encaminha ao balcão */
     return;
   }
   const b = e.target.closest('[data-balcao]');
   if (b) {
     const o = orders.find(x => x.id === b.dataset.balcao);
     if (!o) return;
-    /* Pagamento: salva a venda na gaveta de vendas e só então some */
+    /* Pagamento: salva a venda na gaveta de teste e só então some */
     if (o.st === 'balcao') pagarNoBalcao(o);
     return;
   }
@@ -4469,9 +5040,15 @@ document.addEventListener('click', async e => {
 
 /* ---------- Novo pedido (tela simples, uma mão) ---------- */
 let draft = {};     // quantidade de cada produto neste pedido
+let draftPagamento = null; // forma de pagamento marcada no Novo pedido
 let sending = false;// impede envio duplo
 
-function resetDraft(){ draft = {}; }
+function resetDraft(){ draft = {}; draftPagamento = null; atualizarPagamentoNovo(); }
+function atualizarPagamentoNovo(){
+  document.querySelectorAll('[data-pag-novo]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.pagNovo === draftPagamento));
+  });
+}
 
 function openSheet(){
   if (atingiuLimite()) { mostrarUpgrade(); return; }
@@ -4527,6 +5104,14 @@ $('#menu').addEventListener('click', e => {
   if (p || m) { renderMenu(); renderSummary(); }
 });
 
+document.querySelectorAll('[data-pag-novo]').forEach(b => {
+  b.addEventListener('click', () => {
+    /* Tocar marca; tocar de novo no escolhido desmarca. */
+    draftPagamento = draftPagamento === b.dataset.pagNovo ? null : b.dataset.pagNovo;
+    atualizarPagamentoNovo();
+  });
+});
+
 $('#btn-new').addEventListener('click', openSheet);
 $('#btn-close').addEventListener('click', closeSheet);
 $('#btn-cancel').addEventListener('click', closeSheet);
@@ -4552,7 +5137,7 @@ $('#form').addEventListener('submit', async e => {
     itens,
     total,
     obs: $('#obs').value.trim(),
-    pagamento: null, /* nasce sem pagamento: marca depois, no cartão da tela da frente */
+    pagamento: draftPagamento, /* marcado no Novo pedido, ao adicionar o pedido do cliente */
     st: 'novo',
     hora: nowHora(),
     atualizadoEm: new Date().toISOString(),
@@ -4581,6 +5166,9 @@ document.getElementById('btn-notify').addEventListener('click', pedirPermissaoNo
    Fechar antes de agir, para o aviso/planos aparecerem na tela. */
 document.getElementById('btn-config').addEventListener('click', mostrarConfig);
 document.getElementById('btn-fechar-config').addEventListener('click', fecharConfig);
+document.getElementById('btn-config-planos').addEventListener('click', () => { fecharConfig(); mostrarPlanos(atingiuLimite()); });
+document.getElementById('btn-config-avancados').addEventListener('click', () => mostrarConfig('avancados'));
+document.getElementById('btn-voltar-config-avancados').addEventListener('click', () => mostrarConfig());
 document.getElementById('btn-config-central').addEventListener('click', mostrarCentral);
 document.getElementById('btn-fechar-central').addEventListener('click', fecharCentral);
 document.getElementById('btn-config-lista').addEventListener('click', mostrarLista);
@@ -4603,10 +5191,14 @@ document.getElementById('btn-config-historico').addEventListener('click', () => 
 });
 aplicarVisualLimpo();
 document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
-/* Visual conversa da foto: Ajustes abre as Configurações e o
-   Trocar função da pílula de baixo chama a mesma função de
-   antes. */
+/* Visual conversa da foto: Ajustes abre as Configurações.
+   Produtos e Trocar função subiram pro topo, no lugar das
+   abas, e chamam as mesmas funções de quando ficavam embaixo. */
 document.getElementById('btn-config-topo').addEventListener('click', mostrarConfig);
+document.getElementById('btn-produtos-topo').addEventListener('click', () => {
+  if (minhaFuncao !== 'atendente') { notice('Produtos é só na função Atendente.'); return; }
+  location.hash = '#produtos';
+});
 document.getElementById('btn-trocar-topo').addEventListener('click', showRolePicker);
 /* Barra inferior fixa: cada botão chama o que já existia —
    Pedidos volta para a tela de pedidos, Produtos abre a tela
