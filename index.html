@@ -1497,7 +1497,7 @@ body.tela-pedidos #barra-inferior .novo-barra{grid-column:1/-1}
 }
 .config-cor-opcao:active{transform:scale(.98)}
 .config-cor-amostra{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.65)}
-.config-cor-amostra.rosa{background:linear-gradient(135deg,#db2777,#3a0f33)}
+.config-cor-amostra.rosa{background:linear-gradient(135deg,#ec4899,#3a0f33)}
 .config-cor-amostra.preta{background:#000}
 .config-cor-opcao .config-cor-check{margin-left:auto;color:#4ade80;font-size:19px;font-weight:900;visibility:hidden}
 .config-cor-opcao.selecionada{border-color:#fff;box-shadow:0 0 0 2px rgba(192,132,252,.65)}
@@ -2011,6 +2011,71 @@ body.tela-pedidos #barra-inferior{background:rgba(0,0,0,.96)}
   background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;border:0;
   box-shadow:0 10px 24px rgba(168,0,212,.42);
 }
+
+/* ===== Cor das telas: Rosa (com rosas) ou Preto, por opção =====
+   A escolha fica nas Configurações e salva neste celular.
+   Preto é o padrão, igual ao fundo preto acima. Só quando a
+   pessoa escolhe Rosa (body.cor-rosa) mudam a Atendente
+   (tela-pedidos), a Chapa e o Balcão: fundo rosa escuro com
+   rosas desenhadas bem de leve, como papel de parede, sem
+   atrapalhar a leitura — e o balão/cartões no rosa de antes.
+   Login, escolha de função, Produtos, Novo pedido,
+   Configurações, Planos, Histórico, Central, Lista e
+   Calculadora continuam pretos, sem mudança nenhuma. */
+/* O rosa cobre a tela toda, mesmo com poucos pedidos: sem
+   isso o corpo da página acabava no meio e aparecia a faixa
+   preta do fundo geral (html) embaixo. */
+html:has(body.cor-rosa.tela-pedidos),
+html:has(body.cor-rosa.tela-chapa),
+html:has(body.cor-rosa.tela-balcao){background:#1e0718}
+body.cor-rosa.tela-pedidos,body.cor-rosa.tela-chapa,body.cor-rosa.tela-balcao{
+  min-height:100vh;min-height:100dvh;
+  background-color:#1e0718;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%20viewBox='0%200%20240%20240'%3E%3Cg%20transform='translate(62%2064)%20rotate(0)%20scale(1)'%3E%3Cpath%20d='M8%2026%20Q30%2038%2046%2028%20Q30%2016%2012%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cpath%20d='M-8%2026%20Q-30%2038%20-46%2028%20Q-30%2016%20-12%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cg%20fill='%23ec4899'%20fill-opacity='.07'%20stroke='%23f9a8d4'%20stroke-opacity='.15'%20stroke-width='1.4'%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(0)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(60)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(120)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(180)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(240)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(300)'/%3E%3C/g%3E%3Ccircle%20r='16'%20fill='%23db2777'%20fill-opacity='.09'%20stroke='%23f9a8d4'%20stroke-opacity='.19'%20stroke-width='1.4'/%3E%3Cpath%20d='M-10%202%20A10%2010%200%200%201%2010%20-3%20A7.5%207.5%200%200%201%20-5%206.5%20A4.5%204.5%200%200%201%203.5%20-1'%20fill='none'%20stroke='%23fbcfe8'%20stroke-opacity='.25'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3Ccircle%20r='2.4'%20fill='%23fbcfe8'%20fill-opacity='.22'/%3E%3C/g%3E%3Cg%20transform='translate(182%20182)%20rotate(35)%20scale(0.78)'%3E%3Cpath%20d='M8%2026%20Q30%2038%2046%2028%20Q30%2016%2012%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cpath%20d='M-8%2026%20Q-30%2038%20-46%2028%20Q-30%2016%20-12%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cg%20fill='%23ec4899'%20fill-opacity='.07'%20stroke='%23f9a8d4'%20stroke-opacity='.15'%20stroke-width='1.4'%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(0)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(60)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(120)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(180)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(240)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(300)'/%3E%3C/g%3E%3Ccircle%20r='16'%20fill='%23db2777'%20fill-opacity='.09'%20stroke='%23f9a8d4'%20stroke-opacity='.19'%20stroke-width='1.4'/%3E%3Cpath%20d='M-10%202%20A10%2010%200%200%201%2010%20-3%20A7.5%207.5%200%200%201%20-5%206.5%20A4.5%204.5%200%200%201%203.5%20-1'%20fill='none'%20stroke='%23fbcfe8'%20stroke-opacity='.25'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3Ccircle%20r='2.4'%20fill='%23fbcfe8'%20fill-opacity='.22'/%3E%3C/g%3E%3Cg%20transform='translate(198%2048)%20rotate(-20)%20scale(0.42)'%3E%3Cpath%20d='M8%2026%20Q30%2038%2046%2028%20Q30%2016%2012%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cpath%20d='M-8%2026%20Q-30%2038%20-46%2028%20Q-30%2016%20-12%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cg%20fill='%23ec4899'%20fill-opacity='.07'%20stroke='%23f9a8d4'%20stroke-opacity='.15'%20stroke-width='1.4'%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(0)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(60)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(120)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(180)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(240)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(300)'/%3E%3C/g%3E%3Ccircle%20r='16'%20fill='%23db2777'%20fill-opacity='.09'%20stroke='%23f9a8d4'%20stroke-opacity='.19'%20stroke-width='1.4'/%3E%3Cpath%20d='M-10%202%20A10%2010%200%200%201%2010%20-3%20A7.5%207.5%200%200%201%20-5%206.5%20A4.5%204.5%200%200%201%203.5%20-1'%20fill='none'%20stroke='%23fbcfe8'%20stroke-opacity='.25'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3Ccircle%20r='2.4'%20fill='%23fbcfe8'%20fill-opacity='.22'/%3E%3C/g%3E%3Cg%20transform='translate(38%20202)%20rotate(55)%20scale(0.38)'%3E%3Cpath%20d='M8%2026%20Q30%2038%2046%2028%20Q30%2016%2012%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cpath%20d='M-8%2026%20Q-30%2038%20-46%2028%20Q-30%2016%20-12%2020%20Z'%20fill='%23f472b6'%20fill-opacity='.05'%20stroke='%23f9a8d4'%20stroke-opacity='.10'/%3E%3Cg%20fill='%23ec4899'%20fill-opacity='.07'%20stroke='%23f9a8d4'%20stroke-opacity='.15'%20stroke-width='1.4'%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(0)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(60)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(120)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(180)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(240)'/%3E%3Cellipse%20cx='0'%20cy='-14'%20rx='15'%20ry='19'%20transform='rotate(300)'/%3E%3C/g%3E%3Ccircle%20r='16'%20fill='%23db2777'%20fill-opacity='.09'%20stroke='%23f9a8d4'%20stroke-opacity='.19'%20stroke-width='1.4'/%3E%3Cpath%20d='M-10%202%20A10%2010%200%200%201%2010%20-3%20A7.5%207.5%200%200%201%20-5%206.5%20A4.5%204.5%200%200%201%203.5%20-1'%20fill='none'%20stroke='%23fbcfe8'%20stroke-opacity='.25'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3Ccircle%20r='2.4'%20fill='%23fbcfe8'%20fill-opacity='.22'/%3E%3C/g%3E%3Ccircle%20cx='140'%20cy='96'%20r='2'%20fill='%23f9a8d4'%20fill-opacity='.13'/%3E%3Ccircle%20cx='96'%20cy='150'%20r='1.6'%20fill='%23f9a8d4'%20fill-opacity='.11'/%3E%3Ccircle%20cx='222'%20cy='128'%20r='1.8'%20fill='%23f9a8d4'%20fill-opacity='.11'/%3E%3C/svg%3E"),
+    radial-gradient(110% 30% at 50% 0%, rgba(219,39,119,.32) 0%, rgba(219,39,119,0) 60%),
+    linear-gradient(180deg,#3a0f33 0%,#2a0a26 55%,#1e0718 100%);
+  background-size:240px 240px,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-attachment:fixed;
+}
+body.cor-rosa.tela-pedidos #atend .top,
+body.cor-rosa.tela-chapa .top,body.cor-rosa.tela-balcao .top{
+  background:linear-gradient(180deg,rgba(58,15,51,.97),rgba(42,10,38,.94));
+}
+body.cor-rosa.tela-pedidos #barra-inferior{background:rgba(42,10,38,.96)}
+body.cor-rosa.tela-pedidos .pedidos-sub,
+body.cor-rosa.tela-pedidos .count,
+body.cor-rosa.tela-chapa .count,body.cor-rosa.tela-balcao .count{color:#f0b8d0}
+/* Balão da Atendente e cartões da Chapa/Balcão no rosa de antes. */
+body.cor-rosa.tela-pedidos #board .balao,
+body.cor-rosa.tela-chapa #chapa-list .order,
+body.cor-rosa.tela-balcao #balcao-list .order{
+  background:linear-gradient(160deg,#c2185b,#8e0e4a);
+  border-color:rgba(255,183,213,.35);
+  box-shadow:0 10px 24px rgba(194,24,91,.35);
+}
+body.cor-rosa.tela-pedidos #board .balao::after{background:#8e0e4a}
+body.cor-rosa.tela-pedidos #board .balao .plbl,
+body.cor-rosa.tela-pedidos #board .balao-total-lbl,
+body.cor-rosa.tela-pedidos #board .balao-hora,
+body.cor-rosa.tela-chapa #chapa-list .plbl,body.cor-rosa.tela-balcao #balcao-list .plbl,
+body.cor-rosa.tela-chapa #chapa-list .hora,body.cor-rosa.tela-balcao #balcao-list .hora,
+body.cor-rosa.tela-chapa #chapa-list .order-total,body.cor-rosa.tela-balcao #balcao-list .order-total{color:#ffd7e8}
+body.cor-rosa.tela-pedidos #board .empty,
+body.cor-rosa.tela-chapa #chapa-list .empty,
+body.cor-rosa.tela-balcao #balcao-list .empty{
+  background:linear-gradient(160deg,#c2185b,#8e0e4a);
+  box-shadow:0 10px 24px rgba(194,24,91,.35);
+}
+body.cor-rosa.tela-pedidos #barra-inferior .novo-barra,
+body.cor-rosa.tela-pedidos #barra-inferior .novo-mais{
+  background:linear-gradient(160deg,#c2185b,#8e0e4a);
+  box-shadow:0 10px 24px rgba(194,24,91,.35);
+}
+body.cor-rosa.tela-pedidos #barra-inferior .novo-mais{
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 5px 14px rgba(142,14,74,.45);
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -2208,6 +2273,19 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         </span>
         <span class="config-seta" aria-hidden="true">›</span>
       </button>
+      <div class="config-cor-box">
+        <div class="config-cor-topo">
+          <span class="config-ico" aria-hidden="true">🌹</span>
+          <span class="config-texto">
+            <span class="config-nome">Cor das telas</span>
+            <span class="config-desc">Atendente, Chapa e Balcão · só neste celular</span>
+          </span>
+        </div>
+        <div class="config-cor-opcoes" role="group" aria-label="Cor das telas Atendente, Chapa e Balcão">
+          <button type="button" class="config-cor-opcao" id="btn-cor-rosa" aria-pressed="false"><span class="config-cor-amostra rosa" aria-hidden="true"></span>Rosa<span class="config-cor-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="config-cor-opcao selecionada" id="btn-cor-preto" aria-pressed="true"><span class="config-cor-amostra preta" aria-hidden="true"></span>Preto<span class="config-cor-check" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
       <button type="button" class="config-item" id="btn-config-avancados" aria-label="Abrir mais avançados">
         <span class="config-ico" aria-hidden="true">⚙️</span>
         <span class="config-texto">
@@ -3019,7 +3097,31 @@ function aplicarVisualLimpo(){
     if (ovCalc && !ovCalc.hidden) ovCalc.hidden = true;
   }
 }
-/* Fundo preto fixo na Atendente, na Chapa e no Balcão: sem troca de cor. */
+/* Cor das telas, por opção: Rosa ou Preto, só na Atendente,
+   na Chapa e no Balcão. A escolha fica salva SÓ neste celular
+   (localStorage, igual à função do aparelho); sem escolha, o
+   padrão continua Preto. No Rosa, o CSS body.cor-rosa põe o
+   fundo rosa com rosas bem de leve nessas três telas — o resto
+   do app não muda. */
+const COR_TELAS_KEY = 'peddio-cor-telas-v1';
+function aplicarCorTelas(cor){
+  const rosa = cor === 'rosa';
+  document.body.classList.toggle('cor-rosa', rosa);
+  const btnRosa = document.getElementById('btn-cor-rosa');
+  const btnPreto = document.getElementById('btn-cor-preto');
+  if (btnRosa) { btnRosa.classList.toggle('selecionada', rosa); btnRosa.setAttribute('aria-pressed', String(rosa)); }
+  if (btnPreto) { btnPreto.classList.toggle('selecionada', !rosa); btnPreto.setAttribute('aria-pressed', String(!rosa)); }
+}
+function escolherCorTelas(cor){
+  try { localStorage.setItem(COR_TELAS_KEY, cor); } catch (e) {}
+  aplicarCorTelas(cor);
+}
+function carregarCorTelas(){
+  let cor = 'preto';
+  try { cor = localStorage.getItem(COR_TELAS_KEY) || 'preto'; } catch (e) {}
+  aplicarCorTelas(cor === 'rosa' ? 'rosa' : 'preto');
+}
+carregarCorTelas();
 function mostrarConfig(aba){
   aplicarVisualLimpo();
   const inicio = document.getElementById('config-inicio');
@@ -5184,6 +5286,8 @@ document.getElementById('btn-notify').addEventListener('click', pedirPermissaoNo
    Fechar antes de agir, para o aviso/planos aparecerem na tela. */
 document.getElementById('btn-config').addEventListener('click', mostrarConfig);
 document.getElementById('btn-fechar-config').addEventListener('click', fecharConfig);
+document.getElementById('btn-cor-rosa').addEventListener('click', () => escolherCorTelas('rosa'));
+document.getElementById('btn-cor-preto').addEventListener('click', () => escolherCorTelas('preto'));
 document.getElementById('btn-config-planos').addEventListener('click', () => { fecharConfig(); mostrarPlanos(atingiuLimite()); });
 document.getElementById('btn-config-avancados').addEventListener('click', () => mostrarConfig('avancados'));
 document.getElementById('btn-voltar-config-avancados').addEventListener('click', () => mostrarConfig());
