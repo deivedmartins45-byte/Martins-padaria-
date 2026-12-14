@@ -4642,8 +4642,21 @@ async function mudarPlano(novo){
     setTimeout(() => notice(''), 4000);
   }
 }
+/* Números livres do dia: quando um pedido é apagado pela
+   lixeira da Atendente, o número dele volta para esta lista
+   (guardada no próprio contador do dia, campo "livres") e o
+   próximo Novo pedido usa esse número de volta — apagou o
+   Nº 01, o próximo aparece Nº 01 de novo. Só vale número
+   inteiro, sem repetir e até o último número já usado. */
+function livresDoContador(dados, ultimo){
+  const brutos = (dados && Array.isArray(dados.livres)) ? dados.livres : [];
+  return [...new Set(brutos.map(Number)
+    .filter(n => Number.isInteger(n) && n > 0 && n <= ultimo))]
+    .sort((a, b) => a - b);
+}
 /* Escuta o plano e o contador do dia em tempo real: quando outro
-   celular cria um pedido, a cota desce aqui também. */
+   celular cria um pedido, a cota desce aqui também. Pedido
+   apagado não conta na cota: o número livre sai da contagem. */
 function subscribePlanoECota(){
   if (cotaUnsub) { try { cotaUnsub(); } catch (e) {} cotaUnsub = null; }
   if (planoUnsub) { try { planoUnsub(); } catch (e) {} planoUnsub = null; }
@@ -4652,7 +4665,9 @@ function subscribePlanoECota(){
   if (!ref || !pref) return;
   cotaDia = todayKey();
   cotaUnsub = ref.onSnapshot(snap => {
-    pedidosHoje = (snap && snap.exists) ? (Number(snap.data().ultimo) || 0) : 0;
+    const dados = (snap && snap.exists) ? snap.data() : null;
+    const ultimo = dados ? (Number(dados.ultimo) || 0) : 0;
+    pedidosHoje = Math.max(0, ultimo - livresDoContador(dados, ultimo).length);
     renderCota();
   }, () => {});
   planoUnsub = pref.onSnapshot(snap => {
@@ -4675,8 +4690,12 @@ let counterDay = null;
 let counterTimer = null;
 function updatePreviewFromCounter(snap) {
   if ($('#overlay').hidden) return;
-  const cur = (snap && snap.exists) ? (Number(snap.data().ultimo) || 0) : 0;
-  $('#new-num').textContent = numDisp(cur + 1);
+  const dados = (snap && snap.exists) ? snap.data() : null;
+  const cur = dados ? (Number(dados.ultimo) || 0) : 0;
+  /* Se um pedido foi apagado, o número dele está livre e é ele
+     que aparece no Novo pedido, antes de qualquer número novo. */
+  const livres = livresDoContador(dados, cur);
+  $('#new-num').textContent = numDisp(livres.length ? livres[0] : cur + 1);
 }
 function subscribeCounter() {
   if (counterUnsub) { try { counterUnsub(); } catch (e) {} counterUnsub = null; }
@@ -4702,15 +4721,76 @@ async function nextNumber(limite) {
   if (!ref) return null;
   return await firebase.firestore().runTransaction(async (tx) => {
     const snap = await tx.get(ref);
-    const cur = snap.exists ? (Number(snap.data().ultimo) || 0) : 0;
-    /* Plano: se a cota do dia já acabou, não cria o pedido e NÃO gasta
-       o número — a transação termina sem escrever nada. Dois celulares
+    const dados = snap.exists ? snap.data() : null;
+    const cur = dados ? (Number(dados.ultimo) || 0) : 0;
+    const livres = livresDoContador(dados, cur);
+    /* Plano: a cota conta só os pedidos que não foram apagados
+       (último número menos os livres). Se a cota do dia já
+       acabou, não cria o pedido e NÃO gasta o número — a
+       transação termina sem escrever nada. Dois celulares
        tentando ao mesmo tempo não furam a cota por causa disso. */
-    if (limite != null && cur >= limite) return null;
+    if (limite != null && cur - livres.length >= limite) return null;
+    /* Número de pedido apagado volta primeiro: usa o menor
+       livre e tira ele da lista, sem mexer no último número. */
+    if (livres.length) {
+      tx.set(ref, { ultimo: cur, livres: livres.slice(1) }, { merge: true });
+      return livres[0];
+    }
     const n = cur + 1;
-    tx.set(ref, { ultimo: n }, { merge: true });
+    tx.set(ref, { ultimo: n, livres: [] }, { merge: true });
     return n;
   });
+}
+
+/* Lixeira da Atendente: apagou, apagou. Numa transação só,
+   apaga o pedido, apaga qualquer venda dele na gaveta (mesmo
+   id do pedido — então ele nunca aparece no Histórico, nas
+   vendas, na Central nem na Lista) e devolve o número dele
+   para a lista de livres do contador de hoje, para o próximo
+   Novo pedido usar esse número de volta. Se qualquer parte
+   falhar, nada é apagado nem liberado. Número de pedido de
+   outro dia não volta para hoje (hoje pode já ter esse número
+   em uso); pedido antigo sem data só libera se nenhum outro
+   pedido de hoje já estiver com o mesmo número. */
+async function apagarPedidoCancelado(o){
+  const user = firebase.auth().currentUser;
+  if (!o || !user) { notice('Faça login de novo para apagar o pedido.'); return false; }
+  const fs = firebase.firestore();
+  const loja = fs.collection('lojas').doc(user.uid);
+  const pedidoRef = loja.collection('pedidos').doc(o.id);
+  const vendaRef = loja.collection(VENDAS_COLECAO).doc(o.id);
+  const contadorRef = counterRef();
+  return write(() => fs.runTransaction(async (tx) => {
+    const pedidoSnap = await tx.get(pedidoRef);
+    if (!pedidoSnap.exists) { tx.delete(vendaRef); return; }
+    const dados = pedidoSnap.data() || {};
+    const num = Number(dados.num);
+    const dataPedido = String(dados.data || '');
+    const podeLiberar = Number.isInteger(num) && num > 0 && !!contadorRef &&
+      (dataPedido === todayKey() || !dataPedido) &&
+      !orders.some(x => x.id !== o.id && Number(x.num) === num &&
+        (!x.data || x.data === todayKey()));
+    const contadorSnap = podeLiberar ? await tx.get(contadorRef) : null;
+    tx.delete(pedidoRef);
+    tx.delete(vendaRef);
+    if (podeLiberar) {
+      const dadosContador = (contadorSnap && contadorSnap.exists)
+        ? contadorSnap.data() : null;
+      /* Sem contador guardado (pedido antigo), o último número
+         não pode ficar menor que os pedidos de hoje que já
+         existem, senão o número seguinte repetiria um em uso. */
+      const maiorDeHoje = orders.reduce((m, x) =>
+        (!x.data || x.data === todayKey())
+          ? Math.max(m, Number(x.num) || 0) : m, num);
+      const ultimo = Math.max(
+        dadosContador ? (Number(dadosContador.ultimo) || 0) : 0,
+        num, dadosContador ? 0 : maiorDeHoje);
+      const livres = livresDoContador(dadosContador, ultimo);
+      if (!livres.includes(num)) livres.push(num);
+      livres.sort((a, b) => a - b);
+      tx.set(contadorRef, { ultimo, livres }, { merge: true });
+    }
+  }));
 }
 
 async function setStatus(id, st, extra){
@@ -5170,7 +5250,9 @@ document.addEventListener('click', async e => {
   }
 
   /* Lixeira pequena do balão, só na Atendente: cancela/apaga
-     o pedido, pedindo confirmação no primeiro toque. */
+     o pedido, pedindo confirmação no primeiro toque. Apagado
+     não entra no Histórico nem nas vendas, e o número dele
+     volta a ficar livre para o próximo Novo pedido. */
   const canc = e.target.closest('[data-cancelar]');
   if (canc) {
     const id = canc.dataset.cancelar;
@@ -5184,7 +5266,7 @@ document.addEventListener('click', async e => {
       return;
     }
     busy.add(id);
-    try { const ok = await write(() => colOf('pedidos').doc(id).delete()); if (ok) notice(''); }
+    try { const ok = await apagarPedidoCancelado(o); if (ok) notice(''); }
     finally { busy.delete(id); armedCancelId = null; renderBoard(); }
     return;
   }
