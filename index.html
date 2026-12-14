@@ -4915,7 +4915,7 @@ function renderBalcao(){
     ? '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'
     : list.length
       ? list.map(balcaoCard).join('')
-      : '<div class="empty" style="grid-column:1/-1">Nenhum pedido no balcão agora.</div>';
+      : '';
 }
 
 /* ---------- Atendimento ---------- */
@@ -4998,7 +4998,7 @@ function renderBoard(){
   document.body.classList.toggle('sem-pedido-atendente', list.length === 0);
   board.innerHTML = list.length
     ? `<section class="col show-mobile">${list.map(orderCard).join('')}</section>`
-    : '<div class="empty">Nenhum pedido aqui.</div>';
+    : '';
 }
 
 /* ---------- Chapa: só pedidos a preparar ---------- */
@@ -5038,7 +5038,7 @@ function renderChapa(){
     ? '<div class="empty" style="grid-column:1/-1">Carregando pedidos…</div>'
     : list.length
       ? list.map(chapaCard).join('')
-      : '<div class="empty" style="grid-column:1/-1">Nenhum pedido para preparar agora.</div>';
+      : '';
 }
 
 /* ---------- Produtos: cadastro do cardápio ---------- */
