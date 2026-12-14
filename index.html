@@ -1972,6 +1972,20 @@ body.tela-produtos #barra-inferior{display:none!important}
   box-shadow:0 4px 14px rgba(22,163,74,.45);
 }
 #board .balao-pagamento svg{width:16px;height:16px;flex:0 0 auto}
+/* Lixeira bem pequena no cantinho do balão, só na Atendente,
+   pra cancelar o pedido sem atrapalhar nada. Primeiro toque
+   pede confirmação ("Cancelar?"), segundo apaga. */
+#board .balao-rodape-dir{display:inline-flex;align-items:center;gap:8px}
+#board .balao-lixeira{
+  flex:0 0 auto;width:30px;height:30px;padding:0;border:0;border-radius:999px;
+  background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+#board .balao-lixeira svg{width:15px;height:15px}
+#board .balao-lixeira.armado{
+  width:auto;padding:0 11px;background:#dc2626;color:#fff;
+  font-weight:800;font-size:13px;line-height:1;
+}
 
 /* Barra Novo pedido de baixo no mesmo roxo do balão, e o +
    sem amarelo: roxo também, no mesmo degradê do balão. O
@@ -2876,6 +2890,7 @@ let activeTab = 'novo'; let knownOrderIds = new Set(); let hasLoadedOrders = fal
 let editingId = null;     // produto em edição
 let armedId = null;       // produto aguardando confirmação de remoção
 let armedDelId = null;    // pedido aguardando confirmação de exclusão (dois toques, sem caixa do navegador)
+let armedCancelId = null; // pedido da Atendente aguardando confirmação de cancelamento pela lixeira do balão
 const busy = new Set();   // evita clique duplo no mesmo item
 
 function notice(text){
@@ -4961,7 +4976,7 @@ function orderCard(o){
         ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
         <div class="balao-rodape">
           <span class="balao-total"><span class="balao-total-lbl">Total:</span> ${brl(totalOf(o))}</span>
-          ${o.hora ? `<span class="balao-hora">${esc(o.hora)}</span>` : ''}
+          <span class="balao-rodape-dir">${o.hora ? `<span class="balao-hora">${esc(o.hora)}</span>` : ''}${(o.st === 'novo' || o.st === 'pronto') ? `<button type="button" class="balao-lixeira${armedCancelId === o.id ? ' armado' : ''}" data-cancelar="${o.id}" aria-label="Cancelar este pedido" title="Cancelar este pedido">${armedCancelId === o.id ? 'Cancelar?' : TRASH_SVG}</button>` : ''}</span>
         </div>
       </div>
       ${o.st === 'entregue' ? '' : `<div class="actions">${action}</div>`}
@@ -5151,6 +5166,26 @@ document.addEventListener('click', async e => {
     busy.add(id);
     try { await write(() => colOf('pedidos').doc(id).update({pago: true, pagoEm: nowHora()})); }
     finally { busy.delete(id); }
+    return;
+  }
+
+  /* Lixeira pequena do balão, só na Atendente: cancela/apaga
+     o pedido, pedindo confirmação no primeiro toque. */
+  const canc = e.target.closest('[data-cancelar]');
+  if (canc) {
+    const id = canc.dataset.cancelar;
+    const o = orders.find(x => x.id === id);
+    if (!o || (o.st !== 'novo' && o.st !== 'pronto') || busy.has(id)) return;
+    if (armedCancelId !== id) {
+      armedCancelId = id;
+      notice('Cancelar este pedido? Toque de novo em "Cancelar?" para confirmar. Não dá para desfazer.');
+      renderBoard();
+      setTimeout(() => { if (armedCancelId === id) { armedCancelId = null; notice(''); renderBoard(); } }, 4000);
+      return;
+    }
+    busy.add(id);
+    try { const ok = await write(() => colOf('pedidos').doc(id).delete()); if (ok) notice(''); }
+    finally { busy.delete(id); armedCancelId = null; renderBoard(); }
     return;
   }
 
