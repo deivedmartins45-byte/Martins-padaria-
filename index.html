@@ -1681,6 +1681,52 @@ body.tela-pedidos{
 .novo-pedido .sheet-actions{background:#000}
 .novo-pedido .sheet-actions .cancel{background:#17171c;border-color:#26262e;color:#fff}
 
+/* ===== Pedir por voz, na tela da Atendente (teste) =====
+   Microfone flutuante embaixo, no lado esquerdo, logo acima
+   da barra Novo pedido: a Atendente toca, fala igual áudio
+   de mensagem, toca pra parar e o pedido vai direto pro
+   balão com itens e preço, sem confirmação. Só aparece na
+   função Atendente, na tela Pedidos — no Novo pedido, na
+   Chapa, no Balcão e nas outras telas ele não existe. O
+   espaço extra embaixo da conversa deixa o último balão
+   passar livre por cima do microfone ao rolar até o fim,
+   pra ele não atrapalhar as mensagens. Ouvindo, o botão
+   fica no degradê do Enviar pedido e o microfone pulsa; o
+   aviso do que ela falou sobe como um balãozinho acima
+   dele, sem receber toque. */
+.voz-atendente{display:none}
+body.funcao-atendente.tela-pedidos .voz-atendente{
+  position:fixed;z-index:7;
+  left:max(14px,env(safe-area-inset-left,0px),calc(50% - 326px));
+  bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  pointer-events:none;
+}
+body.funcao-atendente.tela-pedidos{
+  padding-bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.btn-voz{
+  pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;
+  width:58px;height:58px;padding:0;border:0;border-radius:50%;
+  background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;
+  box-shadow:0 10px 24px rgba(168,0,212,.45),0 4px 12px rgba(0,0,0,.45);
+  cursor:pointer;
+}
+.btn-voz:active{transform:scale(.96)}
+.btn-voz svg{width:27px;height:27px;color:#fff;flex:0 0 auto}
+.btn-voz.ouvindo{background:linear-gradient(135deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%)}
+.btn-voz.ouvindo svg{animation:voz-pulso 1s ease-in-out infinite}
+@keyframes voz-pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.btn-voz.ouvindo svg{animation:none}}
+.voz-status{
+  max-width:min(340px,calc(100vw - 28px));
+  background:#17171c;border:1px solid #a855f7;border-radius:16px;
+  padding:10px 13px;color:#fff;font-size:14.5px;line-height:1.45;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+.voz-status[hidden]{display:none!important}
+
 /* ===== Produtos preto, igual ao login/Novo pedido =====
    A mesma coisa que foi feita no Novo pedido: fundo #000,
    cartões e campos escuros (#17171c com borda #26262e), texto
@@ -2619,6 +2665,17 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
   <main class="board" id="board"></main>
 
+  <!-- Pedir por voz (teste), na tela da Atendente: microfone
+       flutuante embaixo, no lado esquerdo, acima da barra Novo
+       pedido. Toca, fala os produtos com a quantidade, toca pra
+       parar e o pedido aparece direto no balão, com preço. -->
+  <div class="voz-atendente">
+    <div class="voz-status" id="voz-status" role="status" aria-live="polite" hidden></div>
+    <button type="button" class="btn-voz" id="btn-voz" aria-pressed="false" aria-label="Pedir por voz" title="Pedir por voz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+    </button>
+  </div>
+
   <div class="fab"><button type="button" id="btn-new">+ Novo pedido</button></div>
 
   <div class="overlay" id="overlay" hidden>
@@ -2836,9 +2893,9 @@ if (minhaFuncao && !FUNCOES[minhaFuncao]) minhaFuncao = null;
    Iniciar preparo e o pedido vai pra Chapa ('preparo' avisa a
    Chapa); a Chapa marca pronto e ele volta pra Atendente
    ('pronto' avisa a Atendente); ela encaminha e ele vai pro
-   Balcão ('balcao' avisa só o Balcão). 'novo' não avisa ninguém:
-   o pedido ainda está só na tela da Atendente, que acabou de
-   adicionar. 'entregue' também não notifica (o ciclo acabou). */
+   Balcão ('balcao' avisa só o Balcão). 'novo' não apita nem mostra
+   aviso: nesta página de teste, só a voz do mascote chama a
+   Atendente pelo nome. 'entregue' também não notifica. */
 const STATUS_PARA_FUNCAO = {preparo:'chapa', pronto:'atendente', balcao:'balcao'};
 /* Último status visto de cada pedido, guardado NESTE aparelho (localStorage).
    v2.2: antes era só na memória — quando fechava e abria o app, o Balcão
@@ -3181,6 +3238,7 @@ function carregarCorTelas(){
 }
 carregarCorTelas();
 function mostrarConfig(aba){
+  limparVozPedido(); /* saiu da tela da Atendente: para de ouvir */
   aplicarVisualLimpo();
   const inicio = document.getElementById('config-inicio');
   const avancados = document.getElementById('config-avancados');
@@ -3194,7 +3252,7 @@ function fecharConfig(){
   const ov = document.getElementById('config-overlay');
   if (ov) ov.hidden = true;
 }
-/* Gaveta de vendas de produção.
+/* Gaveta de vendas.
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
@@ -4804,7 +4862,7 @@ async function setStatus(id, st, extra){
 /* Botão Pagamento do Balcão (vale também para o botão Pagamento
    da aba "No balcão"): continua igual — o pedido some do Balcão
    virando entregue, como hoje. A diferença é só antes de sumir:
-   primeiro salva a cópia da venda na gaveta de vendas
+   primeiro salva a cópia da venda na gaveta de teste
    (lojas/{uid}/vendas), com nome do cliente, itens,
    valor, data e hora, e
    só depois entrega o pedido. Se salvar a venda falhar, o pedido
@@ -4852,6 +4910,7 @@ function setFuncao(f){
   initMessaging();
 }
 function showRolePicker(){
+  limparVozPedido(); /* saiu da tela da Atendente: para de ouvir */
   document.getElementById('rolebar').hidden = true;
   const nav = document.getElementById('barra-inferior');
   if (nav) nav.hidden = true;
@@ -4910,12 +4969,137 @@ function showAlertBanner(text){
   clearTimeout(showAlertBanner._t);
   showAlertBanner._t = setTimeout(() => { banner.hidden = true; }, 12000);
 }
+/* Voz do mascote (só nesta página de teste): na função Atendente,
+   o celular fala chamando pelo nome quando chega pedido novo ou
+   quando um pedido fica pronto pra ela. Uma vez por pedido e por
+   etapa — a chave pedido+status fica guardada, então atualização
+   repetida, push e snapshot do mesmo pedido não fazem repetir.
+   Pedidos que chegam juntos viram uma fala só. */
+const vozMascoteFalada = new Set();
+let vozMascotePendentes = [];
+let vozMascoteTimer = null;
+function mascoteFala(o){
+  if (minhaFuncao !== 'atendente') return;
+  if (o.st !== 'novo' && o.st !== 'pronto') return;
+  if (!('speechSynthesis' in window)) return;
+  const chave = ((o.id && o.id !== 'push') ? o.id : 'num' + (o.num || '')) + ':' + o.st;
+  if (vozMascoteFalada.has(chave)) return;
+  vozMascoteFalada.add(chave);
+  vozMascotePendentes.push(o);
+  clearTimeout(vozMascoteTimer);
+  vozMascoteTimer = setTimeout(falarPendentesMascote, 700);
+}
+/* Escolhe a voz mais fofa e natural do aparelho: português do Brasil,
+   feminina se tiver, e as vozes "natural/neural" na frente das robóticas.
+   Sem voz feminina, cai na melhor voz em português que houver. */
+function escolherVozMascote(){
+  const vozes = (window.speechSynthesis.getVoices() || [])
+    .filter(v => /^pt([-_]|$)/i.test(v.lang || ''));
+  if (!vozes.length) return null;
+  const femininas = /francisca|luciana|maria|camila|fernanda|vit[óo]ria|joana|alice|ana\b|beatriz|clara|helena|isabela|julia|júlia|lara|laura|let[íi]cia|luana|manuela|mariana|melissa|nat[áa]lia|rafaela|raquel|renata|sabrina|sofia|soraia|tatiana|tha[íi]s|vanessa|female|feminina|mulher|woman/i;
+  const masculinas = /daniel|ricardo|felipe|ant[ôo]nio|carlos|jo[ãa]o|pedro|paulo|rafael|rodrigo|thiago|tiago|bruno|diego|eduardo|fernando|gabriel|henrique|jorge|lucas|marcelo|marcos|mateus|matheus|miguel|ot[áa]vio|renato|roberto|samuel|vin[íi]cius|male|masculina|homem|\bman\b/i;
+  const naturais = /natural|neural|wavenet|premium|enhanced|online|studio/i;
+  const roboticas = /compact|espeak|eloquence|novelty|whisper|bells|organ|trinoids|zarvox/i;
+  let melhor = null, melhorNota = -Infinity;
+  vozes.forEach(v => {
+    const nome = v.name || '';
+    let nota = 0;
+    if (/^pt[-_]BR/i.test(v.lang || '')) nota += 40;
+    if (femininas.test(nome)) nota += 50;
+    if (masculinas.test(nome)) nota -= 60;
+    if (naturais.test(nome)) nota += 25;
+    if (roboticas.test(nome)) nota -= 40;
+    if (/google/i.test(nome)) nota -= 10; /* evita a voz padrão do aparelho: outra feminina, se houver, muda o timbre de verdade */
+    if (v.localService) nota += 5;
+    if (v.default) nota += 2;
+    if (nota > melhorNota) { melhorNota = nota; melhor = v; }
+  });
+  return melhor;
+}
+function falarPendentesMascote(){
+  const lista = vozMascotePendentes;
+  vozMascotePendentes = [];
+  if (!lista.length || minhaFuncao !== 'atendente') return;
+  const novos = lista.filter(o => o.st === 'novo');
+  const prontos = lista.filter(o => o.st === 'pronto');
+  /* Nome do cliente do jeito que a Atendente escreveu no pedido:
+     fala junto da frase de sempre. Sem nome escrito, a frase sai
+     exatamente como antes. */
+  const nomesClientes = pedidos => {
+    const nomes = [];
+    pedidos.forEach(o => {
+      const nome = String(o.cliente || '').replace(/\s+/g, ' ').trim().replace(/[.,;:!?]+$/, '');
+      if (nome && /[A-Za-zÀ-ÿ0-9]/.test(nome) &&
+          !nomes.some(n => n.toLowerCase() === nome.toLowerCase())) nomes.push(nome);
+    });
+    if (!nomes.length) return '';
+    const listaNomes = nomes.length === 1 ? nomes[0]
+      : nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1];
+    return ', ' + (nomes.length === 1 ? 'cliente ' : 'clientes ') + listaNomes;
+  };
+  const partes = [];
+  if (novos.length === 1) partes.push('chegou um pedido novo' + (Number(novos[0].num) ? ', número ' + Number(novos[0].num) : '') + nomesClientes(novos));
+  else if (novos.length > 1) partes.push('chegaram ' + novos.length + ' pedidos novos' + nomesClientes(novos));
+  if (prontos.length === 1) partes.push((Number(prontos[0].num) ? 'o pedido ' + Number(prontos[0].num) : 'um pedido') + ' ficou prontinho' + nomesClientes(prontos));
+  else if (prontos.length > 1) partes.push(prontos.length + ' pedidos ficaram prontinhos' + nomesClientes(prontos));
+  if (!partes.length) return;
+  try {
+    /* Mesma voz fofa de mascote, só mais suave e leve: tom alto
+       sem chegar no máximo (menos estridente), ritmo calmo mas
+       normal — sem ficar devagar —, volume um tiquinho mais baixo
+       e ponto final no lugar da exclamação, pra fala sair tranquila
+       em vez de animada demais. */
+    const voz = escolherVozMascote();
+    const saudacao = new SpeechSynthesisUtterance((novos.length ? 'Oba' : 'Eba') + ', Deivedi.');
+    saudacao.lang = 'pt-BR';
+    saudacao.rate = 1;      /* calmo, no ritmo normal de conversa */
+    saudacao.pitch = 1.6;   /* ainda agudinho de mascote, só mais suave */
+    saudacao.volume = 0.9;  /* leve, sem gritar */
+    if (voz) saudacao.voice = voz;
+    const texto = partes.join(' e ');
+    const fala = new SpeechSynthesisUtterance(texto.charAt(0).toUpperCase() + texto.slice(1) + '.');
+    fala.lang = 'pt-BR';
+    fala.rate = 0.98;    /* tranquilo, sem arrastar */
+    fala.pitch = 1.5;    /* fofo e leve, um tiquinho abaixo da saudação */
+    fala.volume = 0.9;
+    if (voz) fala.voice = voz;
+    window.speechSynthesis.resume();
+    window.speechSynthesis.speak(saudacao);
+    window.speechSynthesis.speak(fala);
+  } catch (e) {}
+}
+/* O celular só libera a voz depois de um toque na tela: no primeiro
+   toque, carrega as vozes e destrava com uma fala muda, sem som.
+   Nada aparece na tela por causa disso. */
+let vozMascoteLiberada = false;
+function liberarVozMascote(){
+  if (vozMascoteLiberada || !('speechSynthesis' in window)) return;
+  vozMascoteLiberada = true;
+  try {
+    window.speechSynthesis.getVoices();
+    const muda = new SpeechSynthesisUtterance(' ');
+    muda.volume = 0;
+    window.speechSynthesis.speak(muda);
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', liberarVozMascote, {once: true});
+document.addEventListener('keydown', liberarVozMascote, {once: true});
+if ('speechSynthesis' in window) {
+  try {
+    window.speechSynthesis.getVoices();
+    if (window.speechSynthesis.addEventListener) {
+      window.speechSynthesis.addEventListener('voiceschanged', () => window.speechSynthesis.getVoices());
+    }
+  } catch (e) {}
+}
 function notifyForOrder(o, prevStatus){
   /* Cada etapa avisa só quem recebe o pedido: preparo -> Chapa,
      pronto -> Atendente, balcao -> Balcão. Quem enviou não apita. */
   const destinos = [STATUS_PARA_FUNCAO[o.st]];
-  if (!destinos[0]) return;                    /* novo / entregue: sem aviso */
+  if (o.st === 'novo') { mascoteFala(o); return; } /* novo: só a voz do mascote, sem banner/beep */
+  if (!destinos[0]) return;                    /* entregue: sem aviso */
   if (minhaFuncao && !destinos.includes(minhaFuncao)) return; /* não é para este aparelho */
+  if (o.st === 'pronto') mascoteFala(o);       /* pronto pra Atendente: mascote chama pelo nome */
   const label = STATUS[o.st] ? STATUS[o.st].label : o.st;
   const text = 'Pedido ' + numDisp(o.num) + ' — ' + label +
     (o.cliente ? ' (' + o.cliente + ')' : '') +
@@ -5337,6 +5521,7 @@ function atualizarPagamentoNovo(){
 
 function openSheet(){
   if (atingiuLimite()) { mostrarUpgrade(); return; }
+  limparVozPedido();
   resetDraft();
   $('#cliente').value = '';
   $('#obs').value = '';
@@ -5346,7 +5531,7 @@ function openSheet(){
   $('#overlay').hidden = false;
   subscribeCounter();
 }
-function closeSheet(){ $('#overlay').hidden = true; unsubscribeCounter(); }
+function closeSheet(){ limparVozPedido(); $('#overlay').hidden = true; unsubscribeCounter(); }
 
 function renderMenu(){
   const box = $('#menu');
@@ -5389,6 +5574,318 @@ $('#menu').addEventListener('click', e => {
   if (p || m) { renderMenu(); renderSummary(); }
 });
 
+/* ===== Pedir por voz, na tela da Atendente (teste) =====
+   A Atendente toca no microfone e fala, por exemplo:
+   "dois café com leite e um pão com ovo". O app procura
+   cada item nos produtos cadastrados e adiciona DIRETO no
+   pedido assim que entende. Quando ela toca pra parar a
+   gravação, o pedido é ENVIADO direto — sem confirmação,
+   sem abrir o Novo pedido e sem tocar em Enviar — e
+   aparece no balão da Atendente
+   com itens e preço. Se não entender nada, não envia e
+   avisa. O que não casar com nenhum produto cadastrado é
+   avisado e NÃO é adicionado — nada é inventado. */
+const NUMEROS_VOZ = {um:1, uma:1, dois:2, duas:2, tres:3, quatro:4, cinco:5, seis:6, sete:7, oito:8, nove:9, dez:10, onze:11, doze:12, treze:13, quatorze:14, catorze:14, quinze:15, dezesseis:16, dezessete:17, dezoito:18, dezenove:19, vinte:20};
+/* Palavras de ligação que a pessoa fala junto e não são produto. */
+const ENCHIMENTO_VOZ = new Set(['e','mais','tambem','depois','ai','entao','por','favor','coloca','colocar','adiciona','adicionar','bota','botar','quero','queria','traz','trazer','me','ve','pra','para','mim','o','a','os','as','de','do','da','dos','das','pedido','item','itens']);
+
+function normalizarVoz(s){
+  return String(s || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' e ')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/* Jeitos de falar o nome de um produto cadastrado: o nome
+   inteiro, com "c/" virando "com", singular/plural das
+   palavras (pão/pães, café/cafés, cafés pretos) e — só
+   quando a primeira palavra é de um produto só — a primeira
+   palavra sozinha ("açaí" para "Açaí 500ml"), que só vale
+   se ela vier sozinha no item: "suco de laranja" não vira
+   "Suco c/ leite". */
+function pluralVoz(palavra){
+  if (palavra.endsWith('ao')) return palavra.slice(0, -2) + 'aes';
+  if (palavra.endsWith('s')) return palavra;
+  return palavra + 's';
+}
+function singularVoz(palavra){
+  if (palavra.endsWith('aes') || palavra.endsWith('oes')) return palavra.slice(0, -3) + 'ao';
+  if (palavra.endsWith('s') && palavra.length > 3) return palavra.slice(0, -1);
+  return palavra;
+}
+function variantesVoz(produto, primeirosUnicos){
+  const base = normalizarVoz(produto.nome).split(' ').filter(Boolean);
+  const vistas = new Set();
+  const lista = [];
+  const por = (tokens, curta) => {
+    if (!tokens.length) return;
+    const chave = tokens.join(' ') + (curta ? '|' : '');
+    if (vistas.has(chave)) return;
+    vistas.add(chave);
+    lista.push({tokens, curta: !!curta});
+  };
+  por(base);
+  por(base.map(t => t === 'c' ? 'com' : t));
+  por(base.map(pluralVoz));
+  por(base.map(singularVoz));
+  base.forEach((palavra, i) => {
+    [pluralVoz(palavra), singularVoz(palavra)].forEach(t => {
+      const v = base.slice(); v[i] = t; por(v);
+    });
+  });
+  if (base.length > 1 && base[0].length >= 3 && primeirosUnicos.has(base[0])) por([base[0]], true);
+  return lista.sort((a, b) => b.tokens.length - a.tokens.length);
+}
+
+function casarProdutoVoz(tokens, inicio, buscadores){
+  let melhor = null;
+  for (const b of buscadores){
+    for (const variante of b.variantes){
+      const tamanho = variante.tokens.length;
+      if (melhor && tamanho <= melhor.tamanho) continue;
+      if (inicio + tamanho > tokens.length) continue;
+      let igual = true;
+      for (let k = 0; k < tamanho; k++){
+        if (tokens[inicio + k] !== variante.tokens[k]) { igual = false; break; }
+      }
+      if (!igual) continue;
+      if (variante.curta){
+        /* Primeira palavra sozinha só vale se o item acabar
+           ali: depois dela só pode vir ligação, quantidade
+           do próximo item ou o fim da fala. */
+        const depois = tokens[inicio + tamanho];
+        const continuaFrase = ['de','do','da','dos','das','com','sem'].includes(depois);
+        const acabaAqui = depois == null ||
+          (ENCHIMENTO_VOZ.has(depois) && !continuaFrase) ||
+          NUMEROS_VOZ[depois] != null || /^\d+$/.test(depois);
+        if (!acabaAqui) continue;
+      }
+      melhor = {produto: b.produto, tamanho};
+    }
+  }
+  return melhor;
+}
+
+/* Lê a fala e separa: itens achados nos produtos cadastrados
+   (com quantidade) e trechos não entendidos, sem inventar. */
+function interpretarFala(texto){
+  const tokens = normalizarVoz(texto).split(' ').filter(Boolean);
+  const contagemPrimeiros = {};
+  products.forEach(p => {
+    const primeira = normalizarVoz(p.nome).split(' ')[0];
+    if (primeira) contagemPrimeiros[primeira] = (contagemPrimeiros[primeira] || 0) + 1;
+  });
+  const primeirosUnicos = new Set(Object.keys(contagemPrimeiros).filter(k => contagemPrimeiros[k] === 1));
+  const buscadores = products.map(p => ({produto: p, variantes: variantesVoz(p, primeirosUnicos)}));
+
+  const achados = new Map();
+  const naoEntendidos = [];
+  let sobra = [];
+  let qtdPendente = null;
+  const fecharSobra = () => {
+    if (sobra.length) { naoEntendidos.push(sobra.join(' ')); sobra = []; }
+  };
+
+  let i = 0;
+  while (i < tokens.length){
+    const t = tokens[i];
+    if (t === 'meia' && tokens[i + 1] === 'duzia') { qtdPendente = 6; i += 2; continue; }
+    if (t === 'duzia' || t === 'duzias') { qtdPendente = 12; i++; continue; }
+    const num = /^\d+$/.test(t) ? parseInt(t, 10) : NUMEROS_VOZ[t];
+    if (num != null && num > 0 && (tokens[i + 1] === 'duzia' || tokens[i + 1] === 'duzias')){
+      qtdPendente = Math.min(99, num * 12); i += 2; continue;
+    }
+    if (num != null && num > 0){
+      /* Número só vira quantidade se um produto vier logo
+         depois (pulando ligação: "dois de café com leite"
+         não, mas "dois, café com leite" sim). Senão fica
+         como trecho não entendido, pra avisar. */
+      let j = i + 1;
+      while (j < tokens.length && ENCHIMENTO_VOZ.has(tokens[j]) && tokens[j] !== 'e') j++;
+      if (casarProdutoVoz(tokens, j, buscadores)) { qtdPendente = Math.min(99, num); i = j; continue; }
+      sobra.push(t); i++; continue;
+    }
+    if (t === 'x' && qtdPendente != null) { i++; continue; }
+    const casou = casarProdutoVoz(tokens, i, buscadores);
+    if (casou){
+      fecharSobra();
+      const q = Math.min(99, (achados.get(casou.produto.id) || 0) + (qtdPendente || 1));
+      achados.set(casou.produto.id, q);
+      qtdPendente = null;
+      i += casou.tamanho;
+      continue;
+    }
+    if (ENCHIMENTO_VOZ.has(t)) { fecharSobra(); i++; continue; }
+    sobra.push(t);
+    i++;
+  }
+  fecharSobra();
+  return {
+    itens: Array.from(achados.entries()).map(([id, q]) => ({produto: products.find(p => p.id === id), q})),
+    naoEntendidos
+  };
+}
+
+let reconhecimentoVoz = null;
+let ouvindoVoz = false;
+let transcricaoVoz = '';
+let erroVoz = '';
+let descartarVoz = false;
+let timerVoz = null;
+let timerStatusVoz = null;
+let vozAplicada = {}; /* qtd já posta no pedido nesta fala, por produto */
+
+function statusVoz(texto){
+  const el = $('#voz-status');
+  el.textContent = texto || '';
+  el.hidden = !texto;
+  /* Aviso parado não fica cobrindo os balões: some sozinho.
+     Ouvindo, ele fica até ela tocar pra parar. */
+  if (timerStatusVoz) { clearTimeout(timerStatusVoz); timerStatusVoz = null; }
+  if (texto && !ouvindoVoz) timerStatusVoz = setTimeout(() => statusVoz(''), 8000);
+}
+
+function botaoVozOuvindo(ouvindo){
+  ouvindoVoz = ouvindo;
+  const btn = $('#btn-voz');
+  btn.classList.toggle('ouvindo', ouvindo);
+  btn.setAttribute('aria-pressed', String(ouvindo));
+  const rotulo = ouvindo ? 'Ouvindo… toque para parar' : 'Pedir por voz';
+  btn.setAttribute('aria-label', rotulo);
+  btn.title = rotulo;
+}
+
+function limparVozPedido(){
+  descartarVoz = true;
+  if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
+  if (reconhecimentoVoz) { try { reconhecimentoVoz.stop(); } catch (e) {} }
+  botaoVozOuvindo(false);
+  vozAplicada = {};
+  statusVoz('');
+}
+
+/* Falou, entrou: cada trecho que o reconhecimento fecha já
+   cai direto no pedido. Reinterpreta a fala inteira e só
+   soma a diferença do que ainda não entrou, então nenhum
+   item entra duas vezes. Devolve o resultado pra o fim da
+   fala avisar o que entrou e o que não achou. */
+function adicionarVozDireto(textoFalado){
+  const resultado = interpretarFala(textoFalado);
+  let mudou = false;
+  resultado.itens.forEach(({produto, q}) => {
+    const jaEntrou = vozAplicada[produto.id] || 0;
+    if (q > jaEntrou){
+      draft[produto.id] = Math.min(99, (draft[produto.id] || 0) + (q - jaEntrou));
+      vozAplicada[produto.id] = q;
+      mudou = true;
+    }
+  });
+  if (mudou) { renderMenu(); renderSummary(); }
+  return resultado;
+}
+function pararDeOuvirVoz(){
+  if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
+  if (reconhecimentoVoz) { try { reconhecimentoVoz.stop(); } catch (e) {} }
+}
+
+$('#btn-voz').addEventListener('click', () => {
+  if (ouvindoVoz) { pararDeOuvirVoz(); return; }
+  if (minhaFuncao !== 'atendente') return;
+  if (sending) { statusVoz('Enviando o pedido…'); return; }
+  if (atingiuLimite()) { mostrarUpgrade(); return; }
+  const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Reconhecimento){
+    statusVoz('Este navegador não entende voz. Abra o Peddio no Chrome do celular para pedir por voz.');
+    return;
+  }
+  if (!productsReady) { statusVoz('Carregando os produtos… espere um instante e toque de novo.'); return; }
+  if (!products.length) { statusVoz('Nenhum produto cadastrado ainda. Cadastre na tela Produtos para pedir por voz.'); return; }
+  /* Pedido por voz começa limpo: sem item, cliente, observação
+     ou pagamento sobrando de um pedido anterior. */
+  resetDraft();
+  $('#cliente').value = '';
+  $('#obs').value = '';
+  $('#msg').textContent = '';
+  renderMenu(); renderSummary();
+  vozAplicada = {};
+  transcricaoVoz = '';
+  erroVoz = '';
+  descartarVoz = false;
+  const rec = new Reconhecimento();
+  reconhecimentoVoz = rec;
+  rec.lang = 'pt-BR';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  rec.onresult = e => {
+    let parcial = '';
+    let fechouTrecho = false;
+    for (let k = e.resultIndex; k < e.results.length; k++){
+      const trecho = e.results[k][0].transcript;
+      if (e.results[k].isFinal) { transcricaoVoz += (transcricaoVoz ? ' ' : '') + trecho.trim(); fechouTrecho = true; }
+      else parcial += trecho;
+    }
+    /* Entendeu um trecho: já entra direto no pedido, sem
+       esperar ela parar de falar nem pedir confirmação. */
+    if (fechouTrecho && transcricaoVoz.trim()) adicionarVozDireto(transcricaoVoz);
+    const ouvindo = (transcricaoVoz + ' ' + parcial).trim();
+    statusVoz(ouvindo ? 'Ouvindo: “' + ouvindo + '”' : 'Ouvindo… pode falar.');
+    /* Parou de falar: encerra sozinho. */
+    if (timerVoz) clearTimeout(timerVoz);
+    timerVoz = setTimeout(pararDeOuvirVoz, 2000);
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+      erroVoz = 'O microfone está bloqueado. Permita o microfone para este site nas configurações do navegador e toque de novo.';
+    else if (e.error === 'no-speech')
+      erroVoz = 'Não ouvi nada. Toque no microfone e fale perto do celular.';
+    else if (e.error === 'audio-capture')
+      erroVoz = 'Não achei microfone neste aparelho.';
+    else if (e.error === 'network')
+      erroVoz = 'Sem internet para entender a voz agora. Confira a conexão e toque de novo.';
+    else if (e.error !== 'aborted')
+      erroVoz = 'Não consegui ouvir agora. Toque no microfone e tente de novo.';
+  };
+  rec.onend = () => {
+    if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
+    botaoVozOuvindo(false);
+    reconhecimentoVoz = null;
+    if (descartarVoz) { descartarVoz = false; return; }
+    const falado = transcricaoVoz.trim();
+    if (!falado) { statusVoz(erroVoz || 'Não ouvi nada. Toque no microfone e fale de novo.'); return; }
+    const resultado = adicionarVozDireto(falado);
+    if (!resultado.itens.length){
+      /* Não entendeu nada: não envia nada e avisa no balãozinho
+         acima do microfone, pra ela tocar e falar de novo. */
+      statusVoz(resultado.naoEntendidos.length
+        ? 'Não achei “' + resultado.naoEntendidos.join('”, “') + '” nos produtos cadastrados. Não enviei nada — toque no microfone e fale de novo.'
+        : 'Não entendi. Não enviei nada — toque no microfone e fale de novo, por exemplo: “dois café com leite e um pão com ovo”.');
+      return;
+    }
+    /* Parou a gravação: envia direto, sem confirmação, sem
+       abrir o Novo pedido e sem tocar em Enviar. É o mesmo
+       envio do botão Enviar pedido, então o pedido aparece
+       no balão da Atendente com itens e preço. */
+    if (resultado.naoEntendidos.length){
+      notice('Não achei nos produtos cadastrados: “' + resultado.naoEntendidos.join('”, “') + '” — isso não entrou no pedido.');
+      setTimeout(() => notice(''), 6000);
+    }
+    statusVoz('Enviando o pedido…');
+    $('#form').requestSubmit();
+  };
+  try {
+    rec.start();
+    botaoVozOuvindo(true);
+    statusVoz('Ouvindo… pode falar. Exemplo: “dois café com leite e um pão com ovo”.');
+    timerVoz = setTimeout(pararDeOuvirVoz, 15000);
+  } catch (e) {
+    statusVoz('Não consegui ligar o microfone agora. Toque de novo.');
+  }
+});
+
 document.querySelectorAll('[data-pag-novo]').forEach(b => {
   b.addEventListener('click', () => {
     /* Tocar marca; tocar de novo no escolhido desmarca. */
@@ -5408,12 +5905,12 @@ $('#form').addEventListener('submit', async e => {
   const msgEl = $('#msg');
   const itens = products.filter(p => (draft[p.id] || 0) > 0)
     .map(p => ({n: p.nome, q: draft[p.id], p: Number(p.preco) || 0}));
-  if (!itens.length) { msgEl.textContent = 'Escolha pelo menos um produto.'; return; }
-  if (!db) { msgEl.textContent = 'Sem conexão para enviar o pedido.'; return; }
+  if (!itens.length) { msgEl.textContent = 'Escolha pelo menos um produto.'; if ($('#overlay').hidden) statusVoz(msgEl.textContent); return; }
+  if (!db) { msgEl.textContent = 'Sem conexão para enviar o pedido.'; if ($('#overlay').hidden) statusVoz(msgEl.textContent); return; }
   if (atingiuLimite()) { closeSheet(); mostrarUpgrade(); return; }
   const total = Math.round(itens.reduce((s, i) => s + i.q * i.p, 0) * 100) / 100;
   const num = await nextNumber(limiteDoPlano());
-  if (!num) { if (atingiuLimite()) { closeSheet(); mostrarUpgrade(); } else msgEl.textContent = 'Não foi possível pegar o número do pedido. Verifique a internet e tente de novo.'; return; }
+  if (!num) { if (atingiuLimite()) { closeSheet(); mostrarUpgrade(); } else { msgEl.textContent = 'Não foi possível pegar o número do pedido. Verifique a internet e tente de novo.'; if ($('#overlay').hidden) statusVoz(msgEl.textContent); } return; }
   const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const body = {
     num,
@@ -5441,6 +5938,7 @@ $('#form').addEventListener('submit', async e => {
     renderAll();
   } else {
     msgEl.textContent = $('#notice').textContent || 'Não foi possível enviar o pedido. Tente de novo.';
+    if ($('#overlay').hidden) statusVoz(msgEl.textContent);
     renderSummary();
   }
 });
@@ -5569,6 +6067,7 @@ function applyView(){
   /* Visual conversa só na tela Pedidos: fora dela, a barra
      inferior volta a ser a de antes. */
   document.body.classList.toggle('tela-pedidos', !(prod || chapa || balcao));
+  if (prod || chapa || balcao) limparVozPedido(); /* saiu da tela da Atendente: para de ouvir */
   $('#atend').hidden = chapa || prod || balcao;
   $('#chapaView').hidden = !chapa;
   const bv = document.getElementById('balcaoView');
