@@ -1682,44 +1682,186 @@ body.tela-pedidos{
 .novo-pedido .sheet-actions .cancel{background:#17171c;border-color:#26262e;color:#fff}
 
 /* ===== Pedir por voz, na tela da Atendente (teste) =====
-   Microfone flutuante embaixo, no lado esquerdo, logo acima
-   da barra Novo pedido: a Atendente segura, fala igual áudio
-   de mensagem, solta e o pedido vai direto pro
-   balão com itens e preço, sem confirmação. Só aparece na
-   função Atendente, na tela Pedidos — no Novo pedido, na
-   Chapa, no Balcão e nas outras telas ele não existe. O
-   espaço extra embaixo da conversa deixa o último balão
-   passar livre por cima do microfone ao rolar até o fim,
-   pra ele não atrapalhar as mensagens. Ouvindo, o botão
-   fica no degradê do Enviar pedido e o microfone pulsa; o
-   aviso do que ela falou sobe como um balãozinho acima
-   dele, sem receber toque. */
+   A barra Novo pedido de baixo some e embaixo da conversa
+   fica o microfone pequeno, embaixo no meio, com um ícone
+   pequeno de teclado do lado dele: tocando no teclado abre
+   o Novo pedido digitado, com a mesma lista de produtos, o
+   número do pedido e Pix/débito/crédito/dinheiro. A lista de
+   produtos cadastrados e os 4 pagamentos fica escondida:
+   ela toca e segura o microfone e a lista toda aparece
+   acima do botão (o botão não sai do lugar debaixo do
+   dedo); ela fala livre igual áudio de mensagem e o
+   celular aperta sozinho cada item e pagamento que ela
+   citar, marcando na lista na hora (produto no roxo do
+   balão, com a quantidade; pagamento verde com ✓).
+   Soltou, a lista some na hora e o pedido vai direto pro
+   balão organizado, com nome, produtos, pagamento e
+   preço, sem confirmação e sem a lista na frente. Só
+   aparece na função Atendente, na tela Pedidos — na
+   Chapa, no Balcão e nas outras telas nem o microfone
+   existe. O espaço extra embaixo da conversa é só o do
+   botão, pra o último balão rolar livre até o fim.
+   Ouvindo, o botão fica no degradê do Enviar pedido e o
+   microfone pulsa; o aviso do que ela falou sobe como um
+   balãozinho acima da lista, sem receber toque. A lista
+   é só pra ver: nada nela abre teclado nem precisa de
+   toque — quem aperta é a voz. Segurando o microfone com
+   um dedo, ela rola a lista de produtos com o outro dedo
+   sem parar a voz: a lista rola na vertical (pan-y), sem
+   selecionar texto nem abrir menu ao segurar, e tem
+   altura pra caber o dedo e ver a rolagem. A escuta dura
+   o tempo que ela segurar — só termina quando ela solta
+   o microfone. */
 .voz-atendente{display:none}
+body.funcao-atendente.tela-pedidos #barra-inferior{display:none!important}
 body.funcao-atendente.tela-pedidos .voz-atendente{
-  position:fixed;z-index:7;
-  left:max(14px,env(safe-area-inset-left,0px),calc(50% - 326px));
-  bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  position:fixed;z-index:7;left:50%;transform:translateX(-50%);
+  width:min(720px,100%);
+  bottom:0;
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;
   pointer-events:none;
 }
 body.funcao-atendente.tela-pedidos{
-  padding-bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* Só o espaço do microfone pequeno embaixo: a área dos
+     balões fica livre, sem a lista ocupando a tela. */
+  padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.lista-voz{
+  /* Escondida normalmente: só aparece enquanto ela toca e
+     segura o microfone (body.segurando-voz), acima do
+     botão. Soltou, some e o balão aparece livre. */
+  display:none;
+  pointer-events:auto;
+  /* Outro dedo rola a lista sem selecionar nem abrir menu. */
+  touch-action:pan-y;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  margin:0 10px;
+  background:rgba(10,10,14,.97);
+  border:1px solid rgba(168,85,247,.55);
+  border-radius:24px;
+  box-shadow:0 -10px 32px rgba(0,0,0,.55);
+  padding:12px max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px));
+  flex-direction:column;gap:10px;
+}
+body.segurando-voz .lista-voz{display:flex}
+.lista-voz-topo{display:flex;align-items:center;gap:12px;min-width:0}
+.lista-voz-titulo{min-width:0}
+.lista-voz-titulo strong{display:block;font-size:17px;line-height:1.2;color:#fff}
+.lista-voz-titulo span{display:block;font-size:13.5px;line-height:1.3;color:#c9a5f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista-voz-produtos{
+  position:relative;
+  list-style:none;margin:0;padding:8px 6px 2px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  /* Altura pra rolar com o outro dedo enquanto segura o
+     microfone: umas quatro fileiras e a próxima aparecendo
+     cortada, mostrando que tem mais pra baixo. */
+  max-height:236px;max-height:min(38dvh,264px);
+  overflow-y:auto;overscroll-behavior:contain;
+  touch-action:pan-y;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.lista-voz-produtos::-webkit-scrollbar{display:none}
+@media (min-width:640px){.lista-voz-produtos{grid-template-columns:repeat(3,1fr)}}
+.lista-voz-item{
+  touch-action:pan-y;
+  position:relative;display:flex;align-items:center;gap:8px;min-width:0;
+  min-height:50px;padding:9px 12px;border-radius:16px;
+  background:#17171c;border:1px solid #2c2c34;color:#fff;
+  transition:background .18s ease,border-color .18s ease;
+}
+.lista-voz-item .lv-nome{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.lista-voz-item .lv-preco{flex:0 0 auto;font-size:13px;font-weight:700;color:#c084fc;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lista-voz-item .lv-qtd{
+  position:absolute;top:-7px;right:-4px;display:none;
+  min-width:30px;padding:2px 7px;border-radius:999px;text-align:center;
+  background:#fff;color:#73009e;font-size:13px;font-weight:900;line-height:1.35;
+  box-shadow:0 3px 10px rgba(0,0,0,.45);font-variant-numeric:tabular-nums;
+}
+.lista-voz-item.marcado{
+  background:linear-gradient(160deg,#b800e6,#73009e);
+  border-color:#fff;box-shadow:0 0 0 1px #fff,0 6px 18px rgba(168,0,212,.5);
+}
+body.cor-rosa .lista-voz-item.marcado{background:linear-gradient(160deg,#c2185b,#8e0e4a);box-shadow:0 0 0 1px #fff,0 6px 18px rgba(194,24,91,.5)}
+.lista-voz-item.marcado .lv-preco{color:#f5d0fe}
+.lista-voz-item.marcado .lv-qtd{display:block}
+.lista-voz-vazio{grid-column:1/-1;padding:14px;text-align:center;color:#c9a5f2;font-size:15px;font-weight:600}
+.lista-voz-pagamentos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lista-voz-pag{
+  touch-action:pan-y;
+  display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;
+  min-height:46px;padding:9px 4px;border-radius:999px;
+  background:#17171c;border:1px solid #2c2c34;color:#fff;
+  font-size:14.5px;font-weight:800;white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease;
+}
+.lista-voz-pag.marcado{
+  background:linear-gradient(135deg,#16a34a,#22c55e);
+  border-color:transparent;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(22,163,74,.55);
+}
+.lista-voz-pag.marcado::before{content:"\2713";font-weight:900}
+@media (max-width:380px){
+  .lista-voz-pag{font-size:13px;gap:3px;padding:9px 2px}
+  .lista-voz-item .lv-nome{font-size:14.5px}
+}
+/* O aperto do celular: o item/pagamento citado afunda e
+   volta, igual dedo apertando, e fica marcado. */
+@keyframes lista-voz-aperto{
+  0%{transform:scale(1)}35%{transform:scale(.93)}70%{transform:scale(1.04)}100%{transform:scale(1)}
+}
+.lista-voz-item.apertou,.lista-voz-pag.apertou{animation:lista-voz-aperto .45s ease}
+@media (prefers-reduced-motion:reduce){
+  .lista-voz-item,.lista-voz-pag{transition:none}
+  .lista-voz-item.apertou,.lista-voz-pag.apertou{animation:none}
 }
 .btn-voz{
-  pointer-events:auto;
+  /* Sozinho embaixo, no meio da conversa; quando a lista
+     aparece acima dele, ele não sai do lugar. */
+  pointer-events:auto;flex:0 0 auto;align-self:center;
+  margin-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;align-items:center;justify-content:center;
   width:58px;height:58px;padding:0;border:0;border-radius:50%;
   background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;
   box-shadow:0 10px 24px rgba(168,0,212,.45),0 4px 12px rgba(0,0,0,.45);
-  cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  cursor:pointer;
+  /* Segurar igual mensagem de voz: sem rolar a tela, sem
+     selecionar, sem abrir menu ao segurar. */
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease;
 }
 .btn-voz:active{transform:scale(.96)}
 .btn-voz svg{width:27px;height:27px;color:#fff;flex:0 0 auto}
-.btn-voz.ouvindo{background:linear-gradient(135deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%)}
+.btn-voz.ouvindo{background:linear-gradient(135deg,#f0441e 0%,#e91e8c 48%,#7c3aed 100%);transform:scale(1.12)}
 .btn-voz.ouvindo svg{animation:voz-pulso 1s ease-in-out infinite}
 @keyframes voz-pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.btn-voz.ouvindo svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.btn-voz{transition:none}.btn-voz.ouvindo svg{animation:none}}
+/* Microfone continua bem no meio; o teclado pequeno fica
+   do lado direito dele, sem tirar o microfone do lugar. */
+.voz-botoes{
+  position:relative;flex:0 0 auto;align-self:stretch;
+  display:flex;justify-content:center;pointer-events:none;
+  margin-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.voz-botoes .btn-voz{margin-bottom:0}
+.btn-teclado{
+  pointer-events:auto;
+  position:absolute;top:50%;left:calc(50% + 41px);transform:translateY(-50%);
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;border-radius:50%;
+  background:#17171c;border:1px solid rgba(168,85,247,.65);color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);
+  cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease;
+}
+.btn-teclado:active{transform:translateY(-50%) scale(.94)}
+.btn-teclado svg{width:24px;height:24px;color:#fff;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){.btn-teclado{transition:none}}
 .voz-status{
+  align-self:flex-start;margin-left:max(14px,env(safe-area-inset-left,0px));
   max-width:min(340px,calc(100vw - 28px));
   background:#17171c;border:1px solid #a855f7;border-radius:16px;
   padding:10px 13px;color:#fff;font-size:14.5px;line-height:1.45;
@@ -2665,15 +2807,45 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
   <main class="board" id="board"></main>
 
-  <!-- Pedir por voz (teste), na tela da Atendente: microfone
-       flutuante embaixo, no lado esquerdo, acima da barra Novo
-       pedido. Toca, fala os produtos com a quantidade, toca pra
-       parar e o pedido aparece direto no balão, com preço. -->
+  <!-- Pedir por voz (teste), na tela da Atendente: embaixo
+       da conversa fica o microfone pequeno, embaixo no meio,
+       com um ícone pequeno de teclado do lado dele, sem barra
+       Novo pedido, pra não cobrir os balões. Tocando no
+       teclado abre o Novo pedido digitado, com a mesma lista
+       de produtos, o número do pedido e os pagamentos.
+       A lista de produtos e pagamentos fica escondida: ela
+       toca e segura o microfone, a lista toda aparece
+       acima do botão e, enquanto ela fala livre igual
+       mensagem de voz, o celular aperta sozinho cada item
+       e pagamento que ela citar, marcando na lista. Solta
+       quando terminar: a lista some e o pedido aparece
+       direto no balão organizado, livre, com nome,
+       produtos, pagamento e preço. -->
   <div class="voz-atendente">
     <div class="voz-status" id="voz-status" role="status" aria-live="polite" hidden></div>
-    <button type="button" class="btn-voz" id="btn-voz" aria-pressed="false" aria-label="Segure para pedir por voz" title="Segure para pedir por voz">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
-    </button>
+    <section class="lista-voz" aria-label="Lista de produtos e pagamentos do pedido por voz">
+      <div class="lista-voz-topo">
+        <div class="lista-voz-titulo">
+          <strong>Produtos</strong>
+          <span id="lista-voz-resumo">Segure o microfone e fale</span>
+        </div>
+      </div>
+      <ul class="lista-voz-produtos" id="lista-voz-produtos" aria-label="Produtos cadastrados"></ul>
+      <ul class="lista-voz-pagamentos" aria-label="Formas de pagamento">
+        <li class="lista-voz-pag" data-pag-voz="pix">Pix</li>
+        <li class="lista-voz-pag" data-pag-voz="debito">Débito</li>
+        <li class="lista-voz-pag" data-pag-voz="credito">Crédito</li>
+        <li class="lista-voz-pag" data-pag-voz="dinheiro">Dinheiro</li>
+      </ul>
+    </section>
+    <div class="voz-botoes">
+      <button type="button" class="btn-voz" id="btn-voz" aria-pressed="false" aria-label="Segurar para pedir por voz" title="Segurar para pedir por voz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+      </button>
+      <button type="button" class="btn-teclado" id="btn-teclado" aria-label="Abrir Novo pedido digitado" title="Novo pedido digitado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg>
+      </button>
+    </div>
   </div>
 
   <div class="fab"><button type="button" id="btn-new">+ Novo pedido</button></div>
@@ -3252,14 +3424,16 @@ function fecharConfig(){
   const ov = document.getElementById('config-overlay');
   if (ov) ov.hidden = true;
 }
-/* Gaveta de vendas.
+/* Gaveta de vendas — SÓ NA VERSÃO DE TESTE.
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
-   nome do cliente, itens, valor, data e hora. Pedidos e
-   produtos existentes não são apagados nem alterados, e
-   essas vendas nunca aparecem no Balcão (o Balcão só lê a
-   gaveta pedidos).
+   nome do cliente, itens, valor, data e hora. É gaveta de
+   TESTE, separada dos
+   clientes reais: pedidos e produtos existentes não são
+   apagados nem alterados, e essas vendas nunca aparecem no
+   Balcão (o Balcão só lê a gaveta pedidos). Na versão de
+   verdade, a gaveta se chamaria só "vendas".
    A regra atual lojas/{uid}/{document=**} já cobre essa gaveta,
    então nenhuma regra do Firebase muda.
    Venda só entra aqui pelo botão Pagamento do Balcão: marcar
@@ -4862,7 +5036,7 @@ async function setStatus(id, st, extra){
 /* Botão Pagamento do Balcão (vale também para o botão Pagamento
    da aba "No balcão"): continua igual — o pedido some do Balcão
    virando entregue, como hoje. A diferença é só antes de sumir:
-   primeiro salva a cópia da venda na gaveta de vendas
+   primeiro salva a cópia da venda na gaveta de produção
    (lojas/{uid}/vendas), com nome do cliente, itens,
    valor, data e hora, e
    só depois entrega o pedido. Se salvar a venda falhar, o pedido
@@ -5373,7 +5547,7 @@ document.addEventListener('click', async e => {
   if (b) {
     const o = orders.find(x => x.id === b.dataset.balcao);
     if (!o) return;
-    /* Pagamento: salva a venda na gaveta de vendas e só então some */
+    /* Pagamento: salva a venda na gaveta de produção e só então some */
     if (o.st === 'balcao') pagarNoBalcao(o);
     return;
   }
@@ -5396,6 +5570,12 @@ function atualizarPagamentoNovo(){
 }
 
 function openSheet(){
+  /* Os outros botões continuam sem abrir a tela digitada:
+     na lista da Atendente ela abre só pelo ícone pequeno de
+     teclado do lado do microfone. */
+  return;
+}
+function abrirNovoPedidoDigitado(){
   if (atingiuLimite()) { mostrarUpgrade(); return; }
   limparVozPedido();
   resetDraft();
@@ -5465,7 +5645,7 @@ $('#menu').addEventListener('click', e => {
    todo o resto da frase é simplesmente ignorado, sem
    aviso e sem reclamação. Só nome, produto e pagamento
    vão pro balão.
-   Quando ela solta o botão, o pedido
+   Quando ela toca pra parar (ou para de falar), o pedido
    é ENVIADO direto — sem confirmação, sem abrir o Novo
    pedido e sem tocar em Enviar — e aparece no balão da
    Atendente com nome do cliente, itens, preço e
@@ -5500,7 +5680,7 @@ const LIGACAO_VOZ = new Set(['de','do','da','dos','das','com','c','no','na']);
 const DESCRICAO_VOZ = new Set(['gelado','gelada','quente','frio','fria','grande','pequeno','pequena','medio','media','natural','especial','tradicional','caseiro','caseira','fresco','fresca','duplo','dupla','simples','completo','completa','recheado','recheada','frito','frita','assado','assada','cozido','cozida','torrado','torrada','cremoso','cremosa','crocante','novo','nova','preto','preta','branco','branca','verde','vermelho','vermelha','amarelo','amarela','rosa','azul','marrom','dourado','dourada']);
 /* Correção falando: "tira o salgado" tira do pedido;
    "sem o salgado" / "não coloca salgado" não adiciona. */
-const REMOVER_VOZ = new Set(['tira','tirar','tirou','retira','retirar','remove','remover','cancela','cancelar','exclui','excluir','desconsidera']);
+const REMOVER_VOZ = new Set(['tira','tirar','tirou','retira','retirar','remove','remover','cancela','cancelar','exclui','excluir','desconsidera','esquece','esquecer','esqueceu']);
 /* Jeito dela falar não vira produto por semelhança: "manda"
    não é "Manga", "acredito" não é "Crédito". Palavra comum
    só casa se for exatamente a palavra do produto. */
@@ -5576,10 +5756,27 @@ function quaseIgualVoz(a, b){
   return erros + (a.length - i) + (b.length - j) <= 1;
 }
 
+/* Leitura da fala leve: comparar palavra com palavra é a
+   parte pesada e se repete igual a cada trecho ouvido.
+   Guardar o resultado já calculado (mesma palavra, mesma
+   resposta) evita refazer a conta dezenas de vezes por
+   segundo no celular dela — era isso que travava falando
+   três produtos e impedia rolar a lista. */
+const cacheSomVoz = new Map();
+const cacheIgualPalavraVoz = new Map();
+const cachePagamentoPalavraVoz = new Map();
+function guardarCacheVoz(cache, chave, valor){
+  if (cache.size > 6000) cache.clear();
+  cache.set(chave, valor);
+  return valor;
+}
+
 /* Como a palavra soa: o reconhecimento troca letra pelo
    som ("xocolate", "calabreza", "sucu", "dinheiru",
    "sal" ouvido "sau"). Se soa igual, é a mesma palavra. */
 function somVoz(palavra){
+  const guardado = cacheSomVoz.get(palavra);
+  if (guardado !== undefined) return guardado;
   let s = palavra
     .replace(/ph/g, 'f')
     .replace(/ch/g, 'x')
@@ -5599,7 +5796,7 @@ function somVoz(palavra){
   if (s.endsWith('l')) s = s.slice(0, -1) + 'u';
   if (s.endsWith('e')) s = s.slice(0, -1) + 'i';
   else if (s.endsWith('o')) s = s.slice(0, -1) + 'u';
-  return s;
+  return guardarCacheVoz(cacheSomVoz, palavra, s);
 }
 
 /* Quantas letras separam a palavra ouvida da certa. */
@@ -5622,7 +5819,7 @@ function distanciaVoz(a, b){
    "calabresa") e letra ouvida errada — uma em palavra
    curta, até duas em palavra comprida, que é onde o
    reconhecimento mais erra ("muçarela", "dinherio"). */
-function igualPalavraVoz(falada, doProduto){
+function igualPalavraVozSemCache(falada, doProduto){
   if (falada === doProduto) return true;
   if (singularVoz(falada) === singularVoz(doProduto)) return true;
   const diminutivo = falada.match(/^(.*?)(zinho|zinha|inho|inha)$/);
@@ -5655,13 +5852,21 @@ function igualPalavraVoz(falada, doProduto){
   return false;
 }
 
+function igualPalavraVoz(falada, doProduto){
+  const chave = falada + '|' + doProduto;
+  const guardado = cacheIgualPalavraVoz.get(chave);
+  if (guardado !== undefined) return guardado;
+  return guardarCacheVoz(cacheIgualPalavraVoz, chave,
+    igualPalavraVozSemCache(falada, doProduto));
+}
+
 /* A palavra ouvida é pagamento? Vale o nome certo, as
    ouvidas erradas conhecidas ("pizza" por Pix), diminutivo
    e plural ("cartãozinho", "pixs"), mesmo som ("debitu",
    "dinheiru"), palavra cortada ("especi", "dinheir") e
    letra errada ("debto", "credto", "dinhero", "catao").
    Começo diferente não vale: "acredito" não é Crédito. */
-function pagamentoDaPalavraVoz(palavra){
+function pagamentoDaPalavraVozSemCache(palavra){
   const semDiminutivo = palavra.replace(/(zinho|zinha|inho|inha)$/, '');
   for (const forma of [palavra, semDiminutivo, singularVoz(palavra), singularVoz(semDiminutivo)])
     if (PAGAMENTOS_VOZ[forma]) return PAGAMENTOS_VOZ[forma];
@@ -5675,6 +5880,13 @@ function pagamentoDaPalavraVoz(palavra){
       return PAGAMENTOS_VOZ[chave];
   }
   return null;
+}
+
+function pagamentoDaPalavraVoz(palavra){
+  const guardado = cachePagamentoPalavraVoz.get(palavra);
+  if (guardado !== undefined) return guardado;
+  return guardarCacheVoz(cachePagamentoPalavraVoz, palavra,
+    pagamentoDaPalavraVozSemCache(palavra));
 }
 
 /* Jeitos de falar um produto cadastrado: o nome inteiro,
@@ -5722,6 +5934,7 @@ function variantesVoz(produto, palavrasUnicas){
    fora de ordem com só ligação no meio ("ovo no pão" vale
    por "Pão com ovo", quando não há produto "Ovo" sozinho). */
 function casarProdutoVoz(tokens, inicio, buscadores){
+  if (inicio >= tokens.length) return null;
   /* Palavra comum da fala dela só casa exata; o resto pode
      vir ouvido errado e é corrigido pela semelhança. */
   const casaPalavra = (falada, doProduto) =>
@@ -5812,8 +6025,16 @@ function negacaoVoz(tokens, inicio){
       (NUMEROS_VOZ[ultimo] != null || /^\d+$/.test(ultimo || ''))) return 'remover';
   if (ultimo === 'sem') return 'sem';
   if (penultimo === 'sem' && meio.includes(ultimo)) return 'sem';
+  /* "não era pão de queijo, era misto": o item citado sai
+     todo e a quantidade passa pro item certo que vem
+     depois — correção de item falando, pra qualquer
+     produto. */
+  if (penultimo === 'nao' && ['era','e','foi'].includes(ultimo)) return 'trocar';
   if (ultimo === 'nao') return 'sem';
   if (penultimo === 'nao' && ['coloca','coloque','bota','bote','poe','quero','queria','manda','traz','e'].includes(ultimo)) return 'sem';
+  if (antepenultimo === 'nao' &&
+      ['coloca','coloque','bota','bote','poe','quero','queria','manda','traz'].includes(penultimo) &&
+      (NUMEROS_VOZ[ultimo] != null || /^\d+$/.test(ultimo || ''))) return 'sem';
   return null;
 }
 
@@ -5832,28 +6053,35 @@ const ALIMENTOS_VOZ = new Set('pao cafe leite ovo queijo presunto manteiga marga
    ou produto ouvido errado sozinho ("mizto") não é mexido,
    e palavra que não separa em pedaços conhecidos fica como
    veio, pra não inventar item que ela não falou. */
+let cacheExpansaoVoz = {buscadores: null};
 function expandirFalaRapidaVoz(tokens, originais, buscadores){
-  const vocab = new Set([...NOMES_VOZ, ...SOBRENOMES_VOZ, ...ALIMENTOS_VOZ,
-    ...DESCRICAO_VOZ, ...LIGACAO_VOZ, ...Object.keys(NUMEROS_VOZ),
-    ...Object.keys(PAGAMENTOS_VOZ),
-    'e', 'a', 'o', 'pra', 'para', 'pro', 'no', 'na', 'em', 'sem', 'nome',
-    'cliente', 'pagamento', 'coloca', 'coloque', 'bota', 'bote', 'manda',
-    'mande', 'traz', 'traga', 'anota', 'quero', 'queria', 'vai', 'ser',
-    'paga', 'pagar', 'por', 'favor', 'ai', 'la', 'entao', 'agora',
-    'rapidinho', 'bem', 'muito', 'mais', 'outro', 'outra', 'duzia',
-    'duzias', 'meia', 'reais', 'real']);
-  const palavrasProduto = [];
-  buscadores.forEach(b => {
-    b.conteudo.forEach(t => palavrasProduto.push(t));
-    b.variantes.forEach(v => v.tokens.forEach(t => {
-      vocab.add(t); vocab.add(pluralVoz(t)); vocab.add(singularVoz(t));
-    }));
-  });
-  /* Pedaço ouvido errado só corrige pra palavra do pedido:
-     produto cadastrado, ligação, pagamento ou número. */
-  const corrigiveis = Array.from(new Set([...palavrasProduto, ...LIGACAO_VOZ,
-    'pix', 'debito', 'credito', 'dinheiro', 'especie', 'cartao',
-    ...Object.keys(NUMEROS_VOZ)]));
+  /* Vocabulário montado uma vez por cadastro, não a cada
+     trecho ouvido. */
+  if (cacheExpansaoVoz.buscadores !== buscadores){
+    const vocab = new Set([...NOMES_VOZ, ...SOBRENOMES_VOZ, ...ALIMENTOS_VOZ,
+      ...DESCRICAO_VOZ, ...LIGACAO_VOZ, ...Object.keys(NUMEROS_VOZ),
+      ...Object.keys(PAGAMENTOS_VOZ),
+      'e', 'a', 'o', 'pra', 'para', 'pro', 'no', 'na', 'em', 'sem', 'nome',
+      'cliente', 'pagamento', 'coloca', 'coloque', 'bota', 'bote', 'manda',
+      'mande', 'traz', 'traga', 'anota', 'quero', 'queria', 'vai', 'ser',
+      'paga', 'pagar', 'por', 'favor', 'ai', 'la', 'entao', 'agora',
+      'rapidinho', 'bem', 'muito', 'mais', 'outro', 'outra', 'duzia',
+      'duzias', 'meia', 'reais', 'real']);
+    const palavrasProduto = [];
+    buscadores.forEach(b => {
+      b.conteudo.forEach(t => palavrasProduto.push(t));
+      b.variantes.forEach(v => v.tokens.forEach(t => {
+        vocab.add(t); vocab.add(pluralVoz(t)); vocab.add(singularVoz(t));
+      }));
+    });
+    /* Pedaço ouvido errado só corrige pra palavra do pedido:
+       produto cadastrado, ligação, pagamento ou número. */
+    const corrigiveis = Array.from(new Set([...palavrasProduto, ...LIGACAO_VOZ,
+      'pix', 'debito', 'credito', 'dinheiro', 'especie', 'cartao',
+      ...Object.keys(NUMEROS_VOZ)]));
+    cacheExpansaoVoz = {buscadores, vocab, palavrasProduto, corrigiveis};
+  }
+  const {vocab, palavrasProduto, corrigiveis} = cacheExpansaoVoz;
   const conhecida = t => vocab.has(t) || NAO_NOME_VOZ.has(t) ||
     FALA_COMUM_VOZ.has(t) || /^\d/.test(t);
   const segmentar = palavra => {
@@ -5940,12 +6168,17 @@ function expandirFalaRapidaVoz(tokens, originais, buscadores){
    ela falou (com acento) e as posições dele na fala, pra
    o nome não ser lido como produto. Sem nome falado,
    devolve null e o pedido vai sem nome. */
+let cachePalavrasClienteVoz = {buscadores: null, palavras: null};
 function extrairClienteVoz(tokens, originais, buscadores){
-  const palavrasProduto = new Set();
-  buscadores.forEach(b => {
-    b.conteudo.forEach(t => palavrasProduto.add(t));
-    b.variantes.forEach(v => v.tokens.forEach(t => palavrasProduto.add(t)));
-  });
+  if (cachePalavrasClienteVoz.buscadores !== buscadores){
+    const palavras = new Set();
+    buscadores.forEach(b => {
+      b.conteudo.forEach(t => palavras.add(t));
+      b.variantes.forEach(v => v.tokens.forEach(t => palavras.add(t)));
+    });
+    cachePalavrasClienteVoz = {buscadores, palavras};
+  }
+  const palavrasProduto = cachePalavrasClienteVoz.palavras;
   const capitalizada = i => /^[A-ZÀ-ÖØ-Þ]/.test(originais[i] || '') &&
     (/[a-zà-öø-ÿ]/.test((originais[i] || '').slice(1)) || (originais[i] || '').length >= 3);
   const candidato = i => {
@@ -6058,6 +6291,31 @@ function extrairClienteVoz(tokens, originais, buscadores){
   return null;
 }
 
+/* Jeitos de falar cada produto, montados uma vez por
+   cadastro: remontar a cada trecho ouvido pesava no
+   celular e travava a fala com três produtos. */
+let cacheBuscadoresVoz = {assinatura: '', buscadores: null};
+function buscadoresVoz(){
+  const assinatura = products.map(p => p.id + ':' + p.nome + ':' + p.preco).join('|');
+  if (cacheBuscadoresVoz.assinatura === assinatura && cacheBuscadoresVoz.buscadores)
+    return cacheBuscadoresVoz.buscadores;
+  const contagemPalavras = {};
+  products.forEach(p => {
+    const vistas = new Set(normalizarVoz(p.nome).split(' ')
+      .filter(t => t && !LIGACAO_VOZ.has(t)).map(singularVoz));
+    vistas.forEach(t => { contagemPalavras[t] = (contagemPalavras[t] || 0) + 1; });
+  });
+  const palavrasUnicas = new Set(Object.keys(contagemPalavras).filter(k => contagemPalavras[k] === 1));
+  const buscadores = products.map(p => ({
+    produto: p,
+    variantes: variantesVoz(p, palavrasUnicas),
+    conteudo: Array.from(new Set(normalizarVoz(p.nome).split(' ')
+      .filter(t => t && !LIGACAO_VOZ.has(t) && /^[a-z]+$/.test(t))))
+  }));
+  cacheBuscadoresVoz = {assinatura, buscadores};
+  return buscadores;
+}
+
 /* Lê a fala livre e pesca só o que importa: o nome do
    cliente, os produtos cadastrados (com quantidade) e o
    pagamento. Qualquer outra palavra — "coloque", "por
@@ -6072,19 +6330,7 @@ function interpretarFala(texto){
   let originais = String(texto || '').replace(/&/g, ' e ')
     .split(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+/).filter(Boolean);
   if (originais.length !== tokens.length) originais = tokens;
-  const contagemPalavras = {};
-  products.forEach(p => {
-    const vistas = new Set(normalizarVoz(p.nome).split(' ')
-      .filter(t => t && !LIGACAO_VOZ.has(t)).map(singularVoz));
-    vistas.forEach(t => { contagemPalavras[t] = (contagemPalavras[t] || 0) + 1; });
-  });
-  const palavrasUnicas = new Set(Object.keys(contagemPalavras).filter(k => contagemPalavras[k] === 1));
-  const buscadores = products.map(p => ({
-    produto: p,
-    variantes: variantesVoz(p, palavrasUnicas),
-    conteudo: Array.from(new Set(normalizarVoz(p.nome).split(' ')
-      .filter(t => t && !LIGACAO_VOZ.has(t) && /^[a-z]+$/.test(t))))
-  }));
+  const buscadores = buscadoresVoz();
 
   /* Fala rápida e embolada: separa palavra colada
      ("paocomovo", "nopix") antes de pescar nome, produto
@@ -6101,7 +6347,11 @@ function interpretarFala(texto){
   const achados = new Map();
   let pagamentoVoz = null; /* último pagamento falado manda (correção vale) */
   let qtdPendente = null;
+  let qtdCorrecao = false; /* quantidade pendente troca a antiga, não soma */
+  let correcaoArmada = false; /* correção falada esperando o número seguinte */
+  let ultimoProduto = null; /* último produto citado: alvo da correção sem nome */
   let ultimoItem = null; /* pra "café com leite, dois" valer 2 */
+  let trocaPendenteQtd = null; /* qtd do item trocado ("não era X, era Y") */
 
   /* Produto logo adiante, com as palavras dela no meio:
      "dois daquele pão com ovo", "meia dúzia de pão de
@@ -6123,6 +6373,45 @@ function interpretarFala(texto){
     if (comX) return parseInt(comX[1], 10);
     if (/^\d+$/.test(t)) return parseInt(t, 10);
     return NUMEROS_VOZ[t];
+  };
+
+  /* Jeitos de corrigir a quantidade falando, pra qualquer
+     produto: "só um", "um só", "somente/apenas dois", "só
+     quero um", "na verdade é um", "quer dizer um",
+     "corrige pra um", "deixa/fica/muda/troca um",
+     "diminui/baixa/aumenta pra um". Sem um desses jeitos,
+     número novo soma como sempre — corrigir é ela dizer
+     que é só aquilo. */
+  const gatilhoCorrecaoQtd = pos => {
+    const antes = tokens.slice(Math.max(0, pos - 3), pos);
+    const ultimo = antes[antes.length - 1];
+    const penultimo = antes[antes.length - 2];
+    if (['so', 'somente', 'apenas'].includes(ultimo)) return true;
+    if (['so', 'somente', 'apenas', 'mesmo', 'chega', 'basta'].includes(tokens[pos + 1])) return true;
+    if (tokens[pos + 1] === 'ta' && tokens[pos + 2] === 'bom') return true;
+    if (['espera', 'pera', 'perai', 'melhor', 'alias', 'ops', 'opa'].includes(ultimo)) return true;
+    /* "não é quatro, é um": o número depois do "não é
+       <outro número>" é a quantidade certa. */
+    for (let k = pos - 1; k >= Math.max(0, pos - 4); k--){
+      if (tokens[k] === 'nao') return true;
+      if (tokens[k] !== 'e' && tokens[k] !== 'eh' && numeroDaPalavra(tokens[k]) == null) break;
+    }
+    /* "corrige o pão de queijo pra um", "deixa o misto em
+       dois": verbo de correção antes do produto e o número
+       depois do pra/em é a quantidade nova. */
+    if (['pra', 'para', 'pro', 'em'].includes(ultimo) &&
+        tokens.slice(Math.max(0, pos - 6), pos - 1)
+          .some(t => ['corrige','corrigindo','correcao','deixa','fica','muda','troca'].includes(t)))
+      return true;
+    for (let k = antes.length - 1; k >= 0; k--){
+      if (['so', 'somente', 'apenas'].includes(antes[k])) return true;
+      if (!['quero', 'queria', 'e', 'vai', 'ser', 'deixa', 'fica', 'coloca', 'bota', 'manda', 'poe', 'mesmo', 'ta'].includes(antes[k])) break;
+    }
+    if (['deixa', 'fica', 'muda', 'troca', 'corrige', 'corrigindo'].includes(ultimo)) return true;
+    if (['pra', 'para', 'em', 'pro'].includes(ultimo) &&
+        ['deixa', 'fica', 'muda', 'troca', 'diminui', 'reduz', 'baixa', 'aumenta', 'sobe', 'corrige', 'corrigindo'].includes(penultimo)) return true;
+    const frase = antes.join(' ');
+    return /(^| )(na verdade|quer dizer|correcao)( e| pra| para| em| pro)?$/.test(frase);
   };
 
   /* O contexto diz que é pagamento, não item: "coloque
@@ -6148,10 +6437,15 @@ function interpretarFala(texto){
        "não coloca pix"): "sem salgado, dinheiro" e "tira o
        misto, pix" o pagamento vale normal. */
     const antes = tokens.slice(Math.max(0, pos - 2), pos);
-    const negado = antes[antes.length - 1] === 'sem' || antes[antes.length - 1] === 'nao' ||
+    /* "pix, não, débito" é correção do pagamento já falado,
+       não negação: o último pagamento manda. Negação de
+       verdade é "sem pix" / "não coloca pix". */
+    const correcaoPagamento = antes[antes.length - 1] === 'nao' && !!pagamentoVoz;
+    const negado = !correcaoPagamento &&
+      (antes[antes.length - 1] === 'sem' || antes[antes.length - 1] === 'nao' ||
       (antes[antes.length - 2] === 'sem' && ['o', 'a', 'os', 'as', 'esse', 'essa'].includes(antes[antes.length - 1])) ||
       (antes[antes.length - 2] === 'nao' &&
-        ['coloca', 'coloque', 'bota', 'bote', 'poe', 'quero', 'queria', 'manda', 'traz', 'e'].includes(antes[antes.length - 1]));
+        ['coloca', 'coloque', 'bota', 'bote', 'poe', 'quero', 'queria', 'manda', 'traz', 'e'].includes(antes[antes.length - 1])));
     if (!negado){
       if (palavra === 'cartao' || pagamento === 'credito' && quaseIgualVoz(palavra, 'cartao')){
         /* "cartão de débito/crédito" ou "débito no cartão":
@@ -6169,7 +6463,26 @@ function interpretarFala(texto){
       }
     }
     qtdPendente = null;
+    qtdCorrecao = false;
+    correcaoArmada = false;
     ultimoItem = null;
+    /* ultimoProduto fica: "pix, só um" ainda corrige o item. */
+  };
+
+  /* Correção de quantidade sem repetir o produto depois do
+     número: o alvo é o produto nomeado colado antes dele
+     ("corrige o misto pra um" corrige o misto, mesmo com
+     café citado depois dele na fala); sem nome colado, é o
+     último produto citado ("só um" corrige o último). */
+  const alvoCorrecaoQtd = pos => {
+    for (let k = pos - 1; k >= Math.max(0, pos - 6); k--){
+      const casou = casarProdutoVoz(tokens, k, buscadores);
+      if (!casou || k + casou.tamanho > pos) continue;
+      const entre = tokens.slice(k + casou.tamanho, pos);
+      if (entre.every(t => ['pra','para','pro','em','e','so'].includes(t)))
+        return casou.produto.id;
+    }
+    return ultimoProduto;
   };
 
   let i = 0;
@@ -6178,18 +6491,78 @@ function interpretarFala(texto){
     const t = tokens[i];
     if (t === 'meia' && (tokens[i + 1] === 'duzia' || tokens[i + 1] === 'duzias')){
       const j = produtoAdiante(i + 2);
-      if (j >= 0) { qtdPendente = 6; i = j; } else i += 2;
+      if (j >= 0) { qtdPendente = 6; qtdCorrecao = correcaoArmada || gatilhoCorrecaoQtd(i); i = j; } else i += 2;
+      correcaoArmada = false;
       continue;
     }
     const num = numeroDaPalavra(t);
     if (num != null && num > 0){
+      /* Correção de quantidade falando, pra qualquer
+         produto: "2 esfoliante, eu quero só um" troca o 2
+         pelo 1, em vez de somar. Vale citando o produto de
+         novo ("só um esfoliante") ou sem citar, corrigindo
+         o último produto falado. "Outro" é soma, não correção. */
+      const corrige = t !== 'outro' && t !== 'outra' &&
+        (correcaoArmada || gatilhoCorrecaoQtd(i));
+      correcaoArmada = false;
       if (tokens[i + 1] === 'duzia' || tokens[i + 1] === 'duzias'){
         const j = produtoAdiante(i + 2);
-        if (j >= 0) { qtdPendente = Math.min(99, num * 12); i = j; } else i += 2;
+        if (j >= 0) { qtdPendente = Math.min(99, num * 12); qtdCorrecao = corrige; i = j; } else i += 2;
+        continue;
+      }
+      /* Número repetido colado é ela falando a mesma
+         quantidade de outro jeito ("só um 1", "dois 2"):
+         vale uma vez só, e a correção passa pro número
+         seguinte, que é quem acha o produto. */
+      if (tokens[i + 1] && numeroDaPalavra(tokens[i + 1]) != null &&
+          !(ultimoItem && i === ultimoItem.fim)){
+        correcaoArmada = corrige;
+        i++;
         continue;
       }
       const j = produtoAdiante(i + 1);
-      if (j >= 0) { qtdPendente = Math.min(99, num); i = j; continue; }
+      if (j >= 0) { qtdPendente = Math.min(99, num); qtdCorrecao = corrige; i = j; continue; }
+      /* Número sem produto depois dele ainda corrige falando,
+         pra qualquer produto: "tira três" diminui, "mais um"
+         e "aumenta um" somam, "só um" troca a quantidade.
+         O alvo é o produto nomeado colado ou o último
+         citado. "Diminui pra dois" / "aumenta pra seis" é
+         quantidade nova (cai na correção), não soma. */
+      const alvo = alvoCorrecaoQtd(i);
+      const antesNum = tokens[i - 1];
+      const antesNum2 = tokens[i - 2];
+      if (alvo && achados.has(alvo)){
+        const atualAlvo = achados.get(alvo);
+        if (REMOVER_VOZ.has(antesNum) ||
+            (REMOVER_VOZ.has(antesNum2) && ['o','a','os','as','uns','umas'].includes(antesNum)) ||
+            ['diminui','reduz','baixa'].includes(antesNum)){
+          if (atualAlvo - num > 0) achados.set(alvo, atualAlvo - num);
+          else achados.delete(alvo);
+          if (!achados.has(alvo) && ultimoProduto === alvo) ultimoProduto = null;
+          ultimoItem = null;
+          i++;
+          continue;
+        }
+        if (antesNum === 'mais' || ['aumenta','sobe','acrescenta'].includes(antesNum)){
+          achados.set(alvo, Math.min(99, atualAlvo + num));
+          ultimoItem = null;
+          i++;
+          continue;
+        }
+      }
+      /* Correção sem repetir o produto: "2 esfoliante, eu
+         quero só um" deixa 1 do produto corrigido. "Só um a
+         mais" é soma: entra mais um, não troca. */
+      const aMais = tokens[i + 1] === 'mais' ||
+        (tokens[i + 1] === 'a' && tokens[i + 2] === 'mais');
+      if (corrige && alvo && achados.has(alvo)){
+        achados.set(alvo, aMais
+          ? Math.min(99, achados.get(alvo) + num)
+          : Math.min(99, num));
+        ultimoItem = null;
+        i++;
+        continue;
+      }
       /* Número colado depois do produto é a quantidade dele:
          "pão com ovo dois". "Outro" colado soma mais um. */
       if (ultimoItem && i === ultimoItem.fim){
@@ -6203,7 +6576,74 @@ function interpretarFala(texto){
     }
     if (t === 'duzia' || t === 'duzias'){
       const j = produtoAdiante(i + 1);
-      if (j >= 0) { qtdPendente = 12; i = j; } else i++;
+      if (j >= 0) { qtdPendente = 12; qtdCorrecao = correcaoArmada || gatilhoCorrecaoQtd(i); i = j; } else i++;
+      correcaoArmada = false;
+      continue;
+    }
+    /* Troca de item falando, pra qualquer produto: "troca o
+       pão de queijo pelo misto", "muda o salgado pra
+       coxinha", "troca pelo misto" (troca o último citado).
+       A quantidade passa pro item certo. "Muda pra dois"
+       sem produto depois é correção de quantidade, não de
+       item, e segue o caminho normal. */
+    if (['troca','trocar','muda','mudar','substitui','substituir'].includes(t)){
+      let j = i + 1;
+      const pularArtigos = () => {
+        while (['o','a','os','as','esse','essa','um','uma'].includes(tokens[j])) j++;
+      };
+      pularArtigos();
+      let qtdTroca = null;
+      if (tokens[j] && numeroDaPalavra(tokens[j]) != null &&
+          casarProdutoVoz(tokens, j + 1, buscadores)){
+        qtdTroca = numeroDaPalavra(tokens[j]); j++;
+      }
+      let deProduto = casarProdutoVoz(tokens, j, buscadores);
+      if (deProduto) j += deProduto.tamanho;
+      let temConector = false;
+      if (['por','pelo','pela','pelos','pelas','pra','para','pro'].includes(tokens[j])){
+        temConector = true; j++;
+      }
+      pularArtigos();
+      let qtdNovo = null;
+      if (tokens[j] && numeroDaPalavra(tokens[j]) != null &&
+          casarProdutoVoz(tokens, j + 1, buscadores)){
+        qtdNovo = numeroDaPalavra(tokens[j]); j++;
+      }
+      const paraProduto = casarProdutoVoz(tokens, j, buscadores);
+      if (paraProduto && (deProduto || temConector)){
+        const deId = deProduto ? deProduto.produto.id : ultimoProduto;
+        const tinha = deId ? (achados.get(deId) || 0) : 0;
+        const sai = qtdTroca || tinha || qtdPendente || 1;
+        if (deId && tinha){
+          if (tinha - sai > 0) achados.set(deId, tinha - sai);
+          else achados.delete(deId);
+        }
+        const entra = qtdNovo || sai;
+        achados.set(paraProduto.produto.id,
+          Math.min(99, (achados.get(paraProduto.produto.id) || 0) + entra));
+        ultimoProduto = paraProduto.produto.id;
+        ultimoItem = null;
+        qtdPendente = null;
+        qtdCorrecao = false;
+        trocaPendenteQtd = null;
+        i = j + paraProduto.tamanho;
+        continue;
+      }
+      if (deProduto && temConector){
+        /* Ainda falando ("troca o pão de queijo pelo…"): o
+           item errado já sai da lista e a quantidade espera
+           o item certo. */
+        const tinha = achados.get(deProduto.produto.id) || 0;
+        if (tinha) achados.delete(deProduto.produto.id);
+        trocaPendenteQtd = qtdTroca || tinha || trocaPendenteQtd || 1;
+        if (ultimoProduto === deProduto.produto.id) ultimoProduto = null;
+        ultimoItem = null;
+        qtdPendente = null;
+        qtdCorrecao = false;
+        i = j;
+        continue;
+      }
+      i++; /* "muda pra dois": quem corrige é o número seguinte */
       continue;
     }
     const casou = casarProdutoVoz(tokens, i, buscadores);
@@ -6229,20 +6669,67 @@ function interpretarFala(texto){
       continue;
     }
     if (casou){
-      const negacao = negacaoVoz(tokens, i);
+      let negacao = negacaoVoz(tokens, i);
+      /* "dois mistos, não misto": negar item já citado tira
+         ele todo, não é só "não põe". */
+      if (negacao === 'sem' && tokens[i - 1] === 'nao' && achados.has(casou.produto.id))
+        negacao = 'remover';
       const q = qtdPendente || 1;
-      if (negacao === 'remover'){
-        const atual = (achados.get(casou.produto.id) || 0) - q;
+      if (negacao === 'trocar'){
+        /* "não era pão de queijo, era misto": sai todo e a
+           quantidade espera o item certo. */
+        const tinha = achados.get(casou.produto.id) || 0;
+        if (tinha) achados.delete(casou.produto.id);
+        trocaPendenteQtd = tinha || trocaPendenteQtd || q;
+        if (ultimoProduto === casou.produto.id) ultimoProduto = null;
+        ultimoItem = null;
+      } else if (negacao === 'remover'){
+        /* "tira dois mistos" tira dois; "tira o misto" sem
+           quantidade tira o item todo. */
+        const atual = qtdPendente
+          ? (achados.get(casou.produto.id) || 0) - q
+          : 0;
         if (atual > 0) achados.set(casou.produto.id, atual);
         else achados.delete(casou.produto.id);
+        if (achados.has(casou.produto.id)) ultimoProduto = casou.produto.id;
+        else if (ultimoProduto === casou.produto.id) ultimoProduto = null;
         ultimoItem = null;
       } else if (negacao === 'sem'){
         ultimoItem = null;
       } else {
-        achados.set(casou.produto.id, Math.min(99, (achados.get(casou.produto.id) || 0) + q));
-        ultimoItem = {id: casou.produto.id, fim: i + casou.tamanho, qtdPadrao: !qtdPendente};
+        /* Correção citada com o produto ("só um
+           esfoliante", "um esfoliante só"): a quantidade
+           nova troca a antiga, não soma. "Só um esfoliante
+           a mais" soma, como antes. Item certo depois de
+           "não era X" entra com a quantidade do X; "era
+           misto" depois de outro item troca o item. */
+        const depoisProduto = i + casou.tamanho;
+        const aMais = tokens[depoisProduto] === 'mais' ||
+          (tokens[depoisProduto] === 'a' && tokens[depoisProduto + 1] === 'mais');
+        const soDepois = qtdPendente &&
+          ['so','somente','apenas'].includes(tokens[depoisProduto]);
+        let qEntra = q;
+        let transferiu = false;
+        if (!qtdPendente && trocaPendenteQtd){
+          qEntra = trocaPendenteQtd;
+          transferiu = true;
+        } else if (!qtdPendente && tokens[i - 1] === 'era' &&
+            ultimoProduto && ultimoProduto !== casou.produto.id &&
+            achados.has(ultimoProduto)){
+          qEntra = achados.get(ultimoProduto);
+          achados.delete(ultimoProduto);
+          transferiu = true;
+        }
+        if ((qtdCorrecao || soDepois) && !aMais && !transferiu)
+          achados.set(casou.produto.id, qEntra);
+        else
+          achados.set(casou.produto.id, Math.min(99, (achados.get(casou.produto.id) || 0) + qEntra));
+        ultimoItem = {id: casou.produto.id, fim: i + casou.tamanho, qtdPadrao: !qtdPendente && !transferiu};
+        ultimoProduto = casou.produto.id;
       }
+      if (negacao !== 'trocar') trocaPendenteQtd = null;
       qtdPendente = null;
+      qtdCorrecao = false;
       i += casou.tamanho;
       continue;
     }
@@ -6275,13 +6762,132 @@ let transcricaoVoz = '';
 let parcialVoz = ''; /* trecho ainda não fechado pelo reconhecimento */
 let erroVoz = '';
 let descartarVoz = false;
-let segurandoVoz = false; /* dedo segurado no microfone, igual mensagem de voz */
-let inicioSegurarVoz = 0;
+let segurandoVoz = false; /* dedo (ou tecla) segurando o botão */
+let ponteiroVoz = null; /* qual dedo está segurando */
+let religandoVoz = null; /* reconhecimento religando com ela ainda segurando */
+let ligouReconhecimentoEm = 0;
+let falhasSeguidasVoz = 0;
+let erroFatalVoz = false;
 let timerStatusVoz = null;
 let vozAplicada = {}; /* qtd já posta no pedido nesta fala, por produto */
+let vozPreviaItens = {}; /* o que a fala já citou, pra marcar na lista de baixo */
+let vozPreviaPagamento = null; /* pagamento citado na fala, marcado na lista */
+let listaVozAssinatura = ''; /* produtos já desenhados na lista (evita redesenhar à toa) */
+let toqueVozId = null; /* dedo que está segurando o microfone (toque) */
+let ponteiroCanceladoVoz = false; /* sistema cancelou o ponteiro, mas o dedo continua segurando */
+let rolandoListaVoz = false; /* outro dedo rolando a lista de produtos */
+let ultimoScrollManualVoz = 0; /* última rolagem dela na lista (a lista não briga com o dedo) */
+let timerPreviaVoz = null; /* marcação ao vivo agendada (não a cada trecho ouvido) */
+let previaPendenteVoz = ''; /* fala mais recente esperando marcar na lista */
+let ultimaPreviaVozEm = 0;
+let elementosListaVoz = []; /* itens já desenhados, pra não procurar na tela toda hora */
+let elementosPagVoz = null;
+let escutaComecouVoz = false; /* escuta ligou nesta segurada (soltar só envia se ligou) */
+let vigiaVoz = null; /* vigia: segurando, a escuta nunca fica desligada */
+let ultimoEventoVoz = 0; /* último sinal do reconhecimento (resultado, início) */
+
+/* Lista da Atendente: os produtos cadastrados e os 4
+   pagamentos, só pra ela ver — sem teclado e sem toque.
+   Normalmente escondida, pra não cobrir a área dos
+   pedidos: aparece só enquanto ela toca e segura o
+   microfone, e some ao soltar, deixando o balão livre.
+   Enquanto ela segura e fala, o celular aperta sozinho
+   cada item e pagamento citado: o produto fica no roxo
+   do balão com a quantidade, o pagamento fica verde com
+   ✓, e o item citado rola pra dentro da lista se estiver
+   escondido. Ao soltar, o pedido vai direto pro balão
+   organizado. */
+function mostrarListaVoz(mostrar){
+  document.body.classList.toggle('segurando-voz', !!mostrar);
+}
+function renderListaVoz(){
+  const box = $('#lista-voz-produtos');
+  if (!box) return;
+  const assinatura = (productsReady ? 'pronto' : 'carregando') + '|' +
+    products.map(p => p.id + ':' + p.nome + ':' + p.preco).join('|');
+  if (assinatura !== listaVozAssinatura){
+    listaVozAssinatura = assinatura;
+    box.innerHTML = !productsReady
+      ? '<li class="lista-voz-vazio">Carregando produtos…</li>'
+      : !products.length
+        ? '<li class="lista-voz-vazio">Nenhum produto cadastrado ainda.</li>'
+        : products.map(p => `<li class="lista-voz-item" data-item-voz="${esc(p.id)}" data-qtd="0"><span class="lv-nome">${esc(p.nome)}</span><span class="lv-preco">${brl(p.preco)}</span><span class="lv-qtd" aria-hidden="true"></span></li>`).join('');
+    elementosListaVoz = Array.from(box.querySelectorAll('[data-item-voz]'));
+  }
+  atualizarMarcasListaVoz(false);
+}
+function apertarNaLista(el){
+  el.classList.remove('apertou');
+  void el.offsetWidth; /* reinicia o aperto se citar de novo */
+  el.classList.add('apertou');
+  el.addEventListener('animationend', () => el.classList.remove('apertou'), {once:true});
+}
+function atualizarMarcasListaVoz(animar){
+  /* Só mexe no que mudou: redesenhar a lista inteira a
+     cada trecho ouvido travava a fala e a rolagem. */
+  if (!elementosListaVoz.length)
+    elementosListaVoz = Array.from(document.querySelectorAll('[data-item-voz]'));
+  let rolarAte = null;
+  elementosListaVoz.forEach(el => {
+    const q = vozPreviaItens[el.dataset.itemVoz] || 0;
+    const antes = Number(el.dataset.qtd) || 0;
+    if (q === antes) return;
+    el.dataset.qtd = q;
+    el.classList.toggle('marcado', q > 0);
+    el.querySelector('.lv-qtd').textContent = q > 0 ? q + '×' : '';
+    /* Correção pra menos também aperta: ela vê o celular
+       trocar a quantidade na lista na hora. */
+    if (animar && q > 0){
+      apertarNaLista(el);
+      if (!rolarAte) rolarAte = el;
+    }
+  });
+  /* Item citado fora da vista: a lista rola até ele — mas
+     nunca enquanto ela está rolando com o outro dedo, nem
+     logo depois: quem manda na lista é o dedo dela. */
+  if (rolarAte && !rolandoListaVoz && Date.now() - ultimoScrollManualVoz > 2000){
+    const box = $('#lista-voz-produtos');
+    if (box && (rolarAte.offsetTop < box.scrollTop ||
+        rolarAte.offsetTop + rolarAte.offsetHeight > box.scrollTop + box.clientHeight))
+      box.scrollTop = Math.max(0, rolarAte.offsetTop - 8);
+  }
+  if (!elementosPagVoz)
+    elementosPagVoz = Array.from(document.querySelectorAll('[data-pag-voz]'));
+  elementosPagVoz.forEach(el => {
+    const marcado = el.dataset.pagVoz === vozPreviaPagamento;
+    if (marcado === el.classList.contains('marcado')) return;
+    if (animar && marcado) apertarNaLista(el);
+    el.classList.toggle('marcado', marcado);
+  });
+  const resumo = $('#lista-voz-resumo');
+  if (resumo){
+    let itens = 0, total = 0;
+    products.forEach(p => {
+      const q = vozPreviaItens[p.id] || 0;
+      itens += q;
+      total += q * (Number(p.preco) || 0);
+    });
+    const texto = itens
+      ? itens + (itens === 1 ? ' item' : ' itens') + ' • ' + brl(Math.round(total * 100) / 100)
+      : 'Segure o microfone e fale';
+    if (resumo.textContent !== texto) resumo.textContent = texto;
+  }
+}
+function marcarPreviaVoz(resultado){
+  vozPreviaItens = {};
+  resultado.itens.forEach(({produto, q}) => { vozPreviaItens[produto.id] = q; });
+  vozPreviaPagamento = resultado.pagamento || null;
+  atualizarMarcasListaVoz(true);
+}
+function limparMarcasListaVoz(){
+  vozPreviaItens = {};
+  vozPreviaPagamento = null;
+  atualizarMarcasListaVoz(false);
+}
 
 function statusVoz(texto){
   const el = $('#voz-status');
+  if ((texto || '') === el.textContent && el.hidden === !texto) return;
   el.textContent = texto || '';
   el.hidden = !texto;
   /* Aviso parado não fica cobrindo os balões: some sozinho.
@@ -6295,26 +6901,99 @@ function botaoVozOuvindo(ouvindo){
   const btn = $('#btn-voz');
   btn.classList.toggle('ouvindo', ouvindo);
   btn.setAttribute('aria-pressed', String(ouvindo));
-  const rotulo = ouvindo ? 'Gravando… solte para enviar' : 'Segure para pedir por voz';
+  const rotulo = ouvindo ? 'Gravando… continue falando' : 'Segurar para pedir por voz';
   btn.setAttribute('aria-label', rotulo);
   btn.title = rotulo;
 }
 
+/* Marcação ao vivo com respiro: o reconhecimento manda
+   trecho novo muitas vezes por segundo e reler a fala
+   inteira em cada um travava o celular com três produtos.
+   Marca no máximo a cada 200ms, sempre com a fala mais
+   recente — continua apertando na hora que ela cita. */
+function agendarPreviaVoz(texto){
+  previaPendenteVoz = texto;
+  const espera = 200 - (Date.now() - ultimaPreviaVozEm);
+  if (espera <= 0) { executarPreviaVoz(); return; }
+  if (timerPreviaVoz) return;
+  timerPreviaVoz = setTimeout(() => {
+    timerPreviaVoz = null;
+    executarPreviaVoz();
+  }, espera);
+}
+function executarPreviaVoz(){
+  if (!previaPendenteVoz || !segurandoVoz) { previaPendenteVoz = ''; return; }
+  const texto = previaPendenteVoz;
+  previaPendenteVoz = '';
+  ultimaPreviaVozEm = Date.now();
+  marcarPreviaVoz(interpretarFala(texto));
+  statusVoz('Gravando… ouvindo: “' + texto + '”');
+}
+function cancelarPreviaVoz(){
+  previaPendenteVoz = '';
+  if (timerPreviaVoz) { clearTimeout(timerPreviaVoz); timerPreviaVoz = null; }
+}
+
+function pararVigiaVoz(){
+  if (vigiaVoz) { clearInterval(vigiaVoz); vigiaVoz = null; }
+}
+/* Segurando o microfone, a gravação NÃO para: se o
+   reconhecimento fechar sozinho (silêncio, fim de trecho,
+   erro passageiro) ou travar sem dar sinal, o vigia religa
+   na hora e ela continua falando e corrigindo. Só soltar o
+   botão termina e envia. */
+function ligarVigiaVoz(){
+  pararVigiaVoz();
+  ultimoEventoVoz = Date.now();
+  vigiaVoz = setInterval(() => {
+    if (!segurandoVoz || descartarVoz || erroFatalVoz) return;
+    if (!reconhecimentoVoz && !religandoVoz){
+      if (!ligarReconhecimentoVoz()){
+        falhasSeguidasVoz++;
+        agendarReligarVoz();
+      }
+    } else if (reconhecimentoVoz && Date.now() - ultimoEventoVoz > 6000){
+      /* Escuta travada: sem resultado nem sinal há 6s com ela
+         segurando. Troca por uma escuta nova sem perder o
+         que já foi ouvido. */
+      const travada = reconhecimentoVoz;
+      reconhecimentoVoz = null;
+      juntarParcialVoz();
+      try { travada.stop(); } catch (e) {}
+      ultimoEventoVoz = Date.now();
+      if (!ligarReconhecimentoVoz()) agendarReligarVoz();
+    }
+  }, 300);
+}
+
 function limparVozPedido(){
+  pararVigiaVoz();
   descartarVoz = true;
   segurandoVoz = false;
+  ponteiroVoz = null;
+  toqueVozId = null;
+  ponteiroCanceladoVoz = false;
+  rolandoListaVoz = false;
+  escutaComecouVoz = false;
+  cancelarPreviaVoz();
+  mostrarListaVoz(false);
+  if (religandoVoz) { clearTimeout(religandoVoz); religandoVoz = null; }
   if (reconhecimentoVoz) { try { reconhecimentoVoz.stop(); } catch (e) {} }
   botaoVozOuvindo(false);
   vozAplicada = {};
   parcialVoz = '';
+  limparMarcasListaVoz();
   statusVoz('');
 }
 
 /* Falou, entrou: cada trecho que o reconhecimento fecha já
-   cai direto no pedido. Reinterpreta a fala inteira e só
-   soma a diferença do que ainda não entrou, então nenhum
-   item entra duas vezes. Devolve o resultado pra o fim da
-   fala avisar o que entrou e o que não achou. */
+   cai direto no pedido. Reinterpreta a fala inteira e acerta
+   a diferença do que já entrou — soma o que aumentou e
+   diminui ou tira o que ela corrigiu falando ("2
+   esfoliante, eu quero só um" deixa 1), então nenhum item
+   entra duas vezes e o balão fica igual à lista. Devolve o
+   resultado pra o fim da fala avisar o que entrou e o que
+   não achou. */
 function adicionarVozDireto(textoFalado){
   const resultado = interpretarFala(textoFalado);
   /* Nome falado vai pro campo cliente do Novo pedido, o
@@ -6330,33 +7009,56 @@ function adicionarVozDireto(textoFalado){
     atualizarPagamentoNovo();
   }
   let mudou = false;
+  const idsNaFala = new Set();
   resultado.itens.forEach(({produto, q}) => {
+    idsNaFala.add(produto.id);
     const jaEntrou = vozAplicada[produto.id] || 0;
-    if (q > jaEntrou){
-      draft[produto.id] = Math.min(99, (draft[produto.id] || 0) + (q - jaEntrou));
+    if (q !== jaEntrou){
+      draft[produto.id] = Math.max(0, Math.min(99, (draft[produto.id] || 0) + (q - jaEntrou)));
       vozAplicada[produto.id] = q;
       mudou = true;
     }
   });
-  if (mudou) { renderMenu(); renderSummary(); }
+  /* Produto que saiu da leitura (corrigiu pra tirar): sai
+     do pedido também, pra o balão não ficar com item que a
+     lista já desmarcou. */
+  Object.keys(vozAplicada).forEach(id => {
+    if (idsNaFala.has(id)) return;
+    const jaEntrou = vozAplicada[id] || 0;
+    if (jaEntrou){
+      draft[id] = Math.max(0, (draft[id] || 0) - jaEntrou);
+      mudou = true;
+    }
+    delete vozAplicada[id];
+  });
+  /* Segurando, a tela do Novo pedido está escondida:
+     redesenhar ela a cada produto só pesava e travava.
+     Ao soltar, finalizarVoz chama de novo e redesenha. */
+  if (mudou && !segurandoVoz) { renderMenu(); renderSummary(); }
+  /* O que entrou no pedido aperta e marca na lista de baixo. */
+  marcarPreviaVoz(resultado);
   return resultado;
 }
 function pararDeOuvirVoz(){
   if (reconhecimentoVoz) { try { reconhecimentoVoz.stop(); } catch (e) {} }
 }
 
-function comecarVozSegurando(){
+/* Igual mensagem de voz: segurou, grava livre pelo tempo que
+   ela quiser, sem parar sozinho por silêncio nem por tempo;
+   soltou, o pedido vai direto pro balão. */
+function iniciarVoz(){
   if (ouvindoVoz) return;
   if (minhaFuncao !== 'atendente') return;
   if (sending) { statusVoz('Enviando o pedido…'); return; }
   if (atingiuLimite()) { mostrarUpgrade(); return; }
   const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Reconhecimento){
-    statusVoz('Este navegador não entende voz. Abra o Peddio no Chrome do celular para pedir por voz.');
+    erroVoz = 'Este navegador não entende voz. Abra o Peddio no Chrome do celular para pedir por voz.';
+    statusVoz(erroVoz);
     return;
   }
-  if (!productsReady) { statusVoz('Carregando os produtos… espere um instante e segure de novo.'); return; }
-  if (!products.length) { statusVoz('Nenhum produto cadastrado ainda. Cadastre na tela Produtos para pedir por voz.'); return; }
+  if (!productsReady) { erroVoz = 'Carregando os produtos… espere um instante e segure de novo.'; statusVoz(erroVoz); return; }
+  if (!products.length) { erroVoz = 'Nenhum produto cadastrado ainda. Cadastre na tela Produtos para pedir por voz.'; statusVoz(erroVoz); return; }
   /* Pedido por voz começa limpo: sem item, cliente, observação
      ou pagamento sobrando de um pedido anterior. */
   resetDraft();
@@ -6364,18 +7066,61 @@ function comecarVozSegurando(){
   $('#obs').value = '';
   $('#msg').textContent = '';
   renderMenu(); renderSummary();
+  limparMarcasListaVoz(); /* lista de baixo começa desmarcada */
   vozAplicada = {};
   transcricaoVoz = '';
   parcialVoz = '';
   erroVoz = '';
+  erroFatalVoz = false;
+  falhasSeguidasVoz = 0;
   descartarVoz = false;
+  escutaComecouVoz = true;
+  ultimaPreviaVozEm = 0;
+  ligarVigiaVoz();
+  if (!ligarReconhecimentoVoz()){
+    /* Não ligou de primeira, mas ela continua segurando:
+       tenta de novo sozinho, sem terminar a escuta. */
+    falhasSeguidasVoz = 1;
+    agendarReligarVoz();
+  }
+  statusVoz('Gravando… fale o que quiser e corrija falando. Só para quando você soltar.');
+}
+
+/* Ela continua segurando: religa quantas vezes precisar,
+   com uma pausa curta que cresce só se fechar rápido
+   demais seguidas vezes. A escuta nunca termina sozinha
+   nem desiste — só termina quando ela solta. */
+function agendarReligarVoz(){
+  if (religandoVoz || !segurandoVoz || descartarVoz || erroFatalVoz) return;
+  const espera = falhasSeguidasVoz
+    ? Math.min(400, 100 * falhasSeguidasVoz) : 30;
+  religandoVoz = setTimeout(() => {
+    religandoVoz = null;
+    if (!segurandoVoz || descartarVoz) return;
+    if (!ligarReconhecimentoVoz()){
+      falhasSeguidasVoz++;
+      agendarReligarVoz();
+    }
+  }, espera);
+}
+
+function ligarReconhecimentoVoz(){
+  const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Reconhecimento) return false;
   const rec = new Reconhecimento();
   reconhecimentoVoz = rec;
   rec.lang = 'pt-BR';
   rec.continuous = true;
   rec.interimResults = true;
   rec.maxAlternatives = 5;
+  rec.onstart = () => { if (reconhecimentoVoz === rec) ultimoEventoVoz = Date.now(); };
+  rec.onaudiostart = rec.onstart;
+  rec.onspeechstart = rec.onstart;
   rec.onresult = e => {
+    if (reconhecimentoVoz !== rec) return; /* trecho de uma escuta já trocada */
+    ultimoEventoVoz = Date.now();
+    erroVoz = '';
+    falhasSeguidasVoz = 0;
     let parcial = '';
     let fechouTrecho = false;
     for (let k = e.resultIndex; k < e.results.length; k++){
@@ -6384,8 +7129,11 @@ function comecarVozSegurando(){
            entre os jeitos que ele entendeu, fica o que casa
            mais produto cadastrado e pagamento. */
         let trecho = e.results[k][0].transcript, melhorNota = -1;
+        const candidatosVistos = new Set();
         for (let a = 0; a < e.results[k].length; a++){
           const candidato = e.results[k][a].transcript;
+          if (candidatosVistos.has(candidato)) continue;
+          candidatosVistos.add(candidato);
           const leitura = interpretarFala(candidato);
           /* Nome, produto e pagamento pesam igual: o jeito
              certo de ouvir é o que pesca os três, não o que
@@ -6405,114 +7153,267 @@ function comecarVozSegurando(){
        esperar ela parar de falar nem pedir confirmação. */
     if (fechouTrecho && transcricaoVoz.trim()) adicionarVozDireto(transcricaoVoz);
     const ouvindo = (transcricaoVoz + ' ' + parcial).trim();
-    statusVoz(ouvindo ? 'Gravando: “' + ouvindo + '” Solte para enviar.' : 'Gravando… pode falar. Solte quando terminar.');
-    /* Segurando, não encerra por silêncio nem por tempo:
-       só envia quando ela soltar o botão. */
+    if (parcial.trim()){
+      /* Ainda falando: o celular aperta na lista cada item
+         e pagamento citado, sem esperar o trecho fechar —
+         com respiro entre uma leitura e outra, pra não
+         travar falando três produtos nem travar a rolagem
+         da lista com o outro dedo. */
+      agendarPreviaVoz(ouvindo);
+    } else if (ouvindo){
+      /* Trecho fechado já marcou na lista em
+         adicionarVozDireto: não relê a fala à toa. */
+      cancelarPreviaVoz();
+      ultimaPreviaVozEm = Date.now();
+      statusVoz('Gravando… ouvindo: “' + ouvindo + '”');
+    } else {
+      statusVoz('Gravando… pode falar o que quiser.');
+    }
+    /* Sem parada por silêncio: enquanto ela segurar, grava. */
   };
   rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+    if (reconhecimentoVoz !== rec) return;
+    ultimoEventoVoz = Date.now();
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){
       erroVoz = 'O microfone está bloqueado. Permita o microfone para este site nas configurações do navegador e segure de novo.';
-    else if (e.error === 'no-speech' && !segurandoVoz)
-      erroVoz = 'Não ouvi nada. Segure o microfone e fale perto do celular.';
-    else if (e.error === 'audio-capture')
+      erroFatalVoz = true;
+    }
+    else if (e.error === 'no-speech')
+      erroVoz = 'Não ouvi nada. Segure o botão, fale perto do celular e solte quando terminar.';
+    else if (e.error === 'audio-capture'){
       erroVoz = 'Não achei microfone neste aparelho.';
+      erroFatalVoz = true;
+    }
     else if (e.error === 'network')
       erroVoz = 'Sem internet para entender a voz agora. Confira a conexão e segure de novo.';
     else if (e.error !== 'aborted')
-      erroVoz = 'Não consegui ouvir agora. Segure o microfone e tente de novo.';
+      erroVoz = 'Não consegui ouvir agora. Segure o botão e tente de novo.';
   };
   rec.onend = () => {
-    if (descartarVoz) { descartarVoz = false; botaoVozOuvindo(false); reconhecimentoVoz = null; return; }
-    /* Ela soltou rápido antes do
-       reconhecimento fechar o último trecho: o que já foi
-       ouvido entra também, sem repetir o que já fechou. */
-    if (parcialVoz){
-      const jaFechou = normalizarVoz(transcricaoVoz);
-      const trecho = normalizarVoz(parcialVoz);
-      if (!jaFechou) transcricaoVoz = parcialVoz;
-      else if (trecho && !jaFechou.endsWith(trecho) && !jaFechou.includes(trecho)){
-        const fechadas = jaFechou.split(' ');
-        const novas = trecho.split(' ');
-        let repetidas = 0;
-        for (let k = Math.min(fechadas.length, novas.length); k > 0; k--){
-          if (fechadas.slice(-k).join(' ') === novas.slice(0, k).join(' ')) { repetidas = k; break; }
-        }
-        if (repetidas < novas.length){
-          const originaisTrecho = parcialVoz.split(/\s+/).filter(Boolean);
-          transcricaoVoz += ' ' + (originaisTrecho.length === novas.length
-            ? originaisTrecho.slice(repetidas).join(' ')
-            : novas.slice(repetidas).join(' '));
-        }
-      }
-      parcialVoz = '';
-    }
-    /* O reconhecimento fechou sozinho mas ela ainda está
-       segurando: religa e continua gravando, sem enviar.
-       Só envia ao soltar. */
-    if (segurandoVoz && !erroVoz){
-      try { rec.start(); return; } catch (e) { /* cai pro envio do que já ouviu */ }
-    }
-    botaoVozOuvindo(false);
+    if (reconhecimentoVoz !== rec) return; /* uma escuta nova já assumiu */
     reconhecimentoVoz = null;
-    const falado = transcricaoVoz.trim();
-    if (!falado) { statusVoz(erroVoz || (Date.now() - inicioSegurarVoz < 600 ? 'Segure o microfone enquanto fala e solte quando terminar.' : 'Não ouvi nada. Segure o microfone e fale de novo.')); return; }
-    const resultado = adicionarVozDireto(falado);
-    if (!resultado.itens.length){
-      /* Nenhum produto cadastrado na fala: não envia nada e
-         avisa no balãozinho acima do microfone, pra ela
-         tocar e falar de novo do jeito dela. */
-      statusVoz('Não achei nenhum produto cadastrado nessa fala. Não enviei nada — segure o microfone e fale de novo, do seu jeito.');
+    if (descartarVoz) { descartarVoz = false; botaoVozOuvindo(false); return; }
+    juntarParcialVoz();
+    /* O reconhecimento fecha sozinho no silêncio e entre um
+       produto e outro, mas ela ainda está segurando: religa
+       e continua gravando, sem enviar nada e sem desistir,
+       falando três produtos ou quantos forem. Só envia
+       quando ela soltar o microfone. */
+    if (segurandoVoz){
+      if (erroFatalVoz){
+        /* Microfone bloqueado: não religa em vão, mas também
+           não termina sozinho — avisa e espera ela soltar. */
+        statusVoz(erroVoz);
+        return;
+      }
+      const durou = Date.now() - ligouReconhecimentoEm;
+      falhasSeguidasVoz = durou < 700 ? falhasSeguidasVoz + 1 : 0;
+      if (!transcricaoVoz.trim())
+        statusVoz('Gravando… pode falar o que quiser.');
+      agendarReligarVoz();
       return;
     }
-    /* Soltou o botão: envia direto, sem confirmação, sem
-       abrir o Novo pedido e sem tocar em Enviar. É o mesmo
-       envio do botão Enviar pedido, então o pedido aparece
-       no balão da Atendente com itens e preço. */
-    statusVoz('Enviando o pedido…' + (resultado.cliente ? ' Cliente: ' + resultado.cliente + '.' : '') + (resultado.pagamento ? ' Pagamento: ' + PAGAMENTOS[resultado.pagamento].label + '.' : ''));
-    $('#form').requestSubmit();
+    finalizarVoz();
   };
   try {
     rec.start();
-    botaoVozOuvindo(true);
-    statusVoz('Gravando… fale livre, rápido, do seu jeito: nome, produtos e pagamento. Solte quando terminar.');
   } catch (e) {
-    statusVoz('Não consegui ligar o microfone agora. Segure de novo.');
+    reconhecimentoVoz = null;
+    return false;
   }
+  ligouReconhecimentoEm = Date.now();
+  ultimoEventoVoz = Date.now();
+  botaoVozOuvindo(true);
+  return true;
 }
 
-/* Igual mensagem de voz: segura o botão pra falar e,
-   quando soltar, o pedido vai direto pro balão. */
-const btnVoz = $('#btn-voz');
-function soltarVoz(){
-  if (!segurandoVoz) return;
-  segurandoVoz = false;
-  if (ouvindoVoz) pararDeOuvirVoz();
+/* Ela falou rápido e soltou antes do reconhecimento fechar o
+   último trecho: o que já foi ouvido entra também, sem
+   repetir o que já fechou. */
+function juntarParcialVoz(){
+  if (!parcialVoz) return;
+  const jaFechou = normalizarVoz(transcricaoVoz);
+  const trecho = normalizarVoz(parcialVoz);
+  if (!jaFechou) transcricaoVoz = parcialVoz;
+  else if (trecho && !jaFechou.endsWith(trecho) && !jaFechou.includes(trecho)){
+    const fechadas = jaFechou.split(' ');
+    const novas = trecho.split(' ');
+    let repetidas = 0;
+    for (let k = Math.min(fechadas.length, novas.length); k > 0; k--){
+      if (fechadas.slice(-k).join(' ') === novas.slice(0, k).join(' ')) { repetidas = k; break; }
+    }
+    if (repetidas < novas.length){
+      const originaisTrecho = parcialVoz.split(/\s+/).filter(Boolean);
+      transcricaoVoz += ' ' + (originaisTrecho.length === novas.length
+        ? originaisTrecho.slice(repetidas).join(' ')
+        : novas.slice(repetidas).join(' '));
+    }
+  }
+  parcialVoz = '';
 }
+
+/* Soltou o botão: envia direto, sem confirmação, sem abrir o
+   Novo pedido e sem tocar em Enviar. É o mesmo envio do botão
+   Enviar pedido, então o pedido aparece no balão da Atendente
+   com nome, itens, pagamento e preço. */
+function finalizarVoz(){
+  pararVigiaVoz();
+  escutaComecouVoz = false;
+  cancelarPreviaVoz();
+  botaoVozOuvindo(false);
+  segurandoVoz = false;
+  ponteiroVoz = null;
+  toqueVozId = null;
+  ponteiroCanceladoVoz = false;
+  mostrarListaVoz(false); /* lista some: o balão aparece livre */
+  const falado = transcricaoVoz.trim();
+  if (!falado) { limparMarcasListaVoz(); statusVoz(erroVoz || 'Não ouvi nada. Segure o botão, fale e solte quando terminar.'); return; }
+  const resultado = adicionarVozDireto(falado);
+  if (!resultado.itens.length){
+    /* Nenhum produto cadastrado na fala: não envia nada,
+       desmarca a lista e avisa no balãozinho acima dela,
+       pra ela segurar e falar de novo do jeito dela. */
+    limparMarcasListaVoz();
+    statusVoz('Não achei nenhum produto cadastrado nessa fala. Não enviei nada — segure o botão e fale de novo, do seu jeito.');
+    return;
+  }
+  statusVoz('Enviando o pedido…' + (resultado.cliente ? ' Cliente: ' + resultado.cliente + '.' : '') + (resultado.pagamento ? ' Pagamento: ' + PAGAMENTOS[resultado.pagamento].label + '.' : ''));
+  $('#form').requestSubmit();
+}
+
+function soltarVoz(){
+  /* Só soltar o microfone termina a escuta. */
+  segurandoVoz = false;
+  ponteiroVoz = null;
+  toqueVozId = null;
+  ponteiroCanceladoVoz = false;
+  cancelarPreviaVoz();
+  /* Soltou, a lista some na hora, sem esperar o
+     reconhecimento fechar: o balão aparece livre. */
+  mostrarListaVoz(false);
+  /* Soltou bem na hora em que o reconhecimento estava
+     religando (ou nem tinha ligado): finaliza com o que
+     já foi ouvido, sem esperar escuta nenhuma. */
+  if (religandoVoz){
+    clearTimeout(religandoVoz);
+    religandoVoz = null;
+    finalizarVoz();
+    return;
+  }
+  if (reconhecimentoVoz) { pararDeOuvirVoz(); return; }
+  /* Escuta nem ligou nesta segurada (sem produto, limite,
+     enviando): o aviso já está na tela, soltar só fecha. */
+  if (escutaComecouVoz) finalizarVoz();
+}
+
+const btnVoz = $('#btn-voz');
 btnVoz.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (segurandoVoz){
+    /* O sistema cancelou o toque dela e o dedo saiu sem
+       avisar: apertar o microfone de novo solta e envia,
+       em vez de ficar gravando pra sempre. */
+    if (ponteiroCanceladoVoz && e.pointerId !== ponteiroVoz) soltarVoz();
+    return;
+  }
+  segurandoVoz = true;
+  ponteiroVoz = e.pointerId;
+  ponteiroCanceladoVoz = false;
+  escutaComecouVoz = false;
+  /* Mesmo se o dedo escorregar um pouco, soltar continua
+     valendo neste botão. */
+  try { btnVoz.setPointerCapture(e.pointerId); } catch (err) {}
+  /* Tocou e segurou: a lista toda aparece acima do botão. */
+  mostrarListaVoz(true);
+  iniciarVoz();
+});
+function soltarBotaoVoz(e){
+  if (ponteiroVoz === null || e.pointerId !== ponteiroVoz) return;
+  e.preventDefault();
+  soltarVoz();
+}
+btnVoz.addEventListener('pointerup', soltarBotaoVoz);
+/* Rolar a lista com o outro dedo (ou um gesto do sistema)
+   pode cancelar o ponteiro do microfone no Android — isso
+   NÃO é ela soltando, então não envia nem para a voz. Quem
+   termina é o dedo do microfone saindo da tela, ouvido no
+   touchend abaixo. Mouse/caneta cancelados são saída de
+   verdade e soltam normal. */
+btnVoz.addEventListener('pointercancel', e => {
+  if (ponteiroVoz === null || e.pointerId !== ponteiroVoz) return;
+  if (e.pointerType !== 'touch') { soltarVoz(); return; }
+  ponteiroCanceladoVoz = true;
+});
+/* Soltar fora do botão também termina: rede de segurança
+   se a captura do ponteiro se perder no meio da rolagem. */
+window.addEventListener('pointerup', e => {
+  if (segurandoVoz && ponteiroVoz !== null && ponteiroVoz !== 'teclado' &&
+      e.pointerId === ponteiroVoz) soltarVoz();
+});
+/* O dedo do microfone, pelo toque: guardar qual é ele pra
+   saber a hora exata que ele sai da tela — o outro dedo
+   rolando a lista e saindo não termina a escuta. */
+btnVoz.addEventListener('touchstart', e => {
+  if (toqueVozId === null && e.changedTouches.length)
+    toqueVozId = e.changedTouches[0].identifier;
+}, {passive: true});
+function fimDoToqueVoz(e){
+  if (!segurandoVoz || toqueVozId === null) return;
+  for (let k = 0; k < e.changedTouches.length; k++)
+    if (e.changedTouches[k].identifier === toqueVozId) { soltarVoz(); return; }
+}
+window.addEventListener('touchend', fimDoToqueVoz, {passive: true});
+/* Toque cancelado pelo sistema (rolar a lista com o outro
+   dedo, gesto do aparelho) NÃO é ela soltando: a gravação
+   continua até o dedo do microfone sair da tela. */
+window.addEventListener('touchcancel', e => {
+  if (!segurandoVoz || toqueVozId === null) return;
+  for (let k = 0; k < e.changedTouches.length; k++)
+    if (e.changedTouches[k].identifier === toqueVozId)
+      ponteiroCanceladoVoz = true;
+}, {passive: true});
+btnVoz.addEventListener('contextmenu', e => e.preventDefault());
+/* Lista de produtos: o outro dedo rola enquanto ela segura
+   o microfone e fala. Nada aqui para a voz; a rolagem dela
+   só avisa a lista pra não rolar sozinha por cima do dedo. */
+const listaProdutosVozEl = $('#lista-voz-produtos');
+listaProdutosVozEl.addEventListener('pointerdown', e => {
+  if (e.pointerId === ponteiroVoz) return;
+  rolandoListaVoz = true;
+  ultimoScrollManualVoz = Date.now();
+});
+function fimDaRolagemListaVoz(e){
+  if (e.pointerId === ponteiroVoz) return;
+  rolandoListaVoz = false;
+  ultimoScrollManualVoz = Date.now();
+}
+listaProdutosVozEl.addEventListener('pointerup', fimDaRolagemListaVoz);
+listaProdutosVozEl.addEventListener('pointercancel', fimDaRolagemListaVoz);
+listaProdutosVozEl.addEventListener('scroll', () => {
+  /* Rolagem dela (inclusive o embalo depois de tirar o
+     dedo) renova o aviso; a rolagem automática da lista,
+     sozinha, não. */
+  if (rolandoListaVoz || Date.now() - ultimoScrollManualVoz < 2000)
+    ultimoScrollManualVoz = Date.now();
+}, {passive: true});
+document.querySelector('.lista-voz')
+  .addEventListener('contextmenu', e => e.preventDefault());
+/* Teclado igual ao dedo: segura Espaço ou Enter, solta pra enviar. */
+btnVoz.addEventListener('keydown', e => {
+  if ((e.key !== ' ' && e.key !== 'Enter') || e.repeat) return;
   e.preventDefault();
   if (segurandoVoz) return;
   segurandoVoz = true;
-  inicioSegurarVoz = Date.now();
-  try { btnVoz.setPointerCapture(e.pointerId); } catch (err) {}
-  comecarVozSegurando();
-  if (!ouvindoVoz) segurandoVoz = false;
-});
-btnVoz.addEventListener('pointerup', e => { e.preventDefault(); soltarVoz(); });
-btnVoz.addEventListener('pointercancel', soltarVoz);
-btnVoz.addEventListener('contextmenu', e => e.preventDefault());
-btnVoz.addEventListener('click', e => e.preventDefault());
-btnVoz.addEventListener('keydown', e => {
-  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat){
-    e.preventDefault();
-    if (segurandoVoz) return;
-    segurandoVoz = true;
-    inicioSegurarVoz = Date.now();
-    comecarVozSegurando();
-    if (!ouvindoVoz) segurandoVoz = false;
-  }
+  ponteiroVoz = 'teclado';
+  ponteiroCanceladoVoz = false;
+  escutaComecouVoz = false;
+  mostrarListaVoz(true);
+  iniciarVoz();
 });
 btnVoz.addEventListener('keyup', e => {
-  if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); soltarVoz(); }
+  if ((e.key !== ' ' && e.key !== 'Enter') || ponteiroVoz !== 'teclado') return;
+  e.preventDefault();
+  soltarVoz();
 });
 
 document.querySelectorAll('[data-pag-novo]').forEach(b => {
@@ -6524,6 +7425,7 @@ document.querySelectorAll('[data-pag-novo]').forEach(b => {
 });
 
 $('#btn-new').addEventListener('click', openSheet);
+$('#btn-teclado').addEventListener('click', abrirNovoPedidoDigitado);
 $('#btn-close').addEventListener('click', closeSheet);
 $('#btn-cancel').addEventListener('click', closeSheet);
 $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSheet(); });
@@ -6676,7 +7578,7 @@ document.getElementById('alert-close').addEventListener('click', () => { documen
 
 /* ---------- Navegação entre telas ---------- */
 function renderAll(){
-  renderTabs(); renderBoard(); renderChapa(); renderBalcao(); renderProducts(); renderResumo();
+  renderTabs(); renderBoard(); renderChapa(); renderBalcao(); renderProducts(); renderResumo(); renderListaVoz();
 }
 
 function applyView(){
