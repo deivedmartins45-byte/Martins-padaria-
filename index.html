@@ -4862,7 +4862,7 @@ async function setStatus(id, st, extra){
 /* Botão Pagamento do Balcão (vale também para o botão Pagamento
    da aba "No balcão"): continua igual — o pedido some do Balcão
    virando entregue, como hoje. A diferença é só antes de sumir:
-   primeiro salva a cópia da venda na gaveta de teste
+   primeiro salva a cópia da venda na gaveta de vendas
    (lojas/{uid}/vendas), com nome do cliente, itens,
    valor, data e hora, e
    só depois entrega o pedido. Se salvar a venda falhar, o pedido
@@ -4991,13 +4991,20 @@ function mascoteFala(o){
 }
 /* Escolhe a voz mais fofa e natural do aparelho: português do Brasil,
    feminina se tiver, e as vozes "natural/neural" na frente das robóticas.
-   Sem voz feminina, cai na melhor voz em português que houver. */
+   No Chrome/atalho Peddio a lista de vozes é outra que na página de
+   teste: lá a voz boa e feminina em pt-BR é a do Google ("Google
+   português do Brasil" ou a variante #female do motor de voz), então
+   ela ganha prioridade em vez de ser evitada — é ela que deixa o
+   mascote soando igual ao aprovado aqui. Sem voz feminina, cai na
+   melhor voz em português que houver. */
 function escolherVozMascote(){
   const vozes = (window.speechSynthesis.getVoices() || [])
     .filter(v => /^pt([-_]|$)/i.test(v.lang || ''));
   if (!vozes.length) return null;
   const femininas = /francisca|luciana|maria|camila|fernanda|vit[óo]ria|joana|alice|ana\b|beatriz|clara|helena|isabela|julia|júlia|lara|laura|let[íi]cia|luana|manuela|mariana|melissa|nat[áa]lia|rafaela|raquel|renata|sabrina|sofia|soraia|tatiana|tha[íi]s|vanessa|female|feminina|mulher|woman/i;
-  const masculinas = /daniel|ricardo|felipe|ant[ôo]nio|carlos|jo[ãa]o|pedro|paulo|rafael|rodrigo|thiago|tiago|bruno|diego|eduardo|fernando|gabriel|henrique|jorge|lucas|marcelo|marcos|mateus|matheus|miguel|ot[áa]vio|renato|roberto|samuel|vin[íi]cius|male|masculina|homem|\bman\b/i;
+  /* "male" só conta fora de "female": as variantes do Chrome Android
+     vêm nomeadas tipo "...#female_1-local" e "...#male_1-local". */
+  const masculinas = /daniel|ricardo|felipe|ant[ôo]nio|carlos|jo[ãa]o|pedro|paulo|rafael|rodrigo|thiago|tiago|bruno|diego|eduardo|fernando|gabriel|henrique|jorge|lucas|marcelo|marcos|mateus|matheus|miguel|ot[áa]vio|renato|roberto|samuel|vin[íi]cius|(^|[^a-z])male([^a-z]|$)|masculina|homem|\bman\b/i;
   const naturais = /natural|neural|wavenet|premium|enhanced|online|studio/i;
   const roboticas = /compact|espeak|eloquence|novelty|whisper|bells|organ|trinoids|zarvox/i;
   let melhor = null, melhorNota = -Infinity;
@@ -5006,15 +5013,28 @@ function escolherVozMascote(){
     let nota = 0;
     if (/^pt[-_]BR/i.test(v.lang || '')) nota += 40;
     if (femininas.test(nome)) nota += 50;
-    if (masculinas.test(nome)) nota -= 60;
+    else if (masculinas.test(nome)) nota -= 60;
     if (naturais.test(nome)) nota += 25;
     if (roboticas.test(nome)) nota -= 40;
-    if (/google/i.test(nome)) nota -= 10; /* evita a voz padrão do aparelho: outra feminina, se houver, muda o timbre de verdade */
+    if (/google/i.test(nome)) nota += 30; /* no Chrome é a voz feminina natural em pt-BR: força ela */
     if (v.localService) nota += 5;
     if (v.default) nota += 2;
     if (nota > melhorNota) { melhorNota = nota; melhor = v; }
   });
   return melhor;
+}
+/* No Chrome a lista de vozes carrega depois da página abrir: se o
+   mascote falar antes dela chegar, o navegador usa a voz padrão do
+   aparelho (outra voz, outro timbre). Então espera a lista chegar —
+   no máximo um instante — pra sempre falar com a voz escolhida acima. */
+function esperarVozesMascote(cb){
+  const prontas = () => (window.speechSynthesis.getVoices() || [])
+    .some(v => /^pt([-_]|$)/i.test(v.lang || ''));
+  if (prontas() || !window.speechSynthesis.addEventListener) { cb(); return; }
+  let feito = false;
+  const seguir = () => { if (!feito) { feito = true; cb(); } };
+  window.speechSynthesis.addEventListener('voiceschanged', () => { if (prontas()) seguir(); });
+  setTimeout(seguir, 1500);
 }
 function falarPendentesMascote(){
   const lista = vozMascotePendentes;
@@ -5043,12 +5063,12 @@ function falarPendentesMascote(){
   if (prontos.length === 1) partes.push((Number(prontos[0].num) ? 'o pedido ' + Number(prontos[0].num) : 'um pedido') + ' ficou prontinho' + nomesClientes(prontos));
   else if (prontos.length > 1) partes.push(prontos.length + ' pedidos ficaram prontinhos' + nomesClientes(prontos));
   if (!partes.length) return;
-  try {
+  esperarVozesMascote(() => { try {
     /* Mesma voz fofa de mascote, só mais suave e leve: tom alto
        sem chegar no máximo (menos estridente), ritmo calmo mas
        normal — sem ficar devagar —, volume um tiquinho mais baixo
        e ponto final no lugar da exclamação, pra fala sair tranquila
-       em vez de animada demais. */
+       em vez de animada demais. Mesmo tom/ritmo no Chrome e aqui. */
     const voz = escolherVozMascote();
     const saudacao = new SpeechSynthesisUtterance((novos.length ? 'Oba' : 'Eba') + ', Deivedi.');
     saudacao.lang = 'pt-BR';
@@ -5066,7 +5086,7 @@ function falarPendentesMascote(){
     window.speechSynthesis.resume();
     window.speechSynthesis.speak(saudacao);
     window.speechSynthesis.speak(fala);
-  } catch (e) {}
+  } catch (e) {} });
 }
 /* O celular só libera a voz depois de um toque na tela: no primeiro
    toque, carrega as vozes e destrava com uma fala muda, sem som.
@@ -5079,6 +5099,9 @@ function liberarVozMascote(){
     window.speechSynthesis.getVoices();
     const muda = new SpeechSynthesisUtterance(' ');
     muda.volume = 0;
+    muda.lang = 'pt-BR';
+    const voz = escolherVozMascote();
+    if (voz) muda.voice = voz; /* já destrava na voz certa, não na padrão do Chrome */
     window.speechSynthesis.speak(muda);
   } catch (e) {}
 }
@@ -5088,7 +5111,9 @@ if ('speechSynthesis' in window) {
   try {
     window.speechSynthesis.getVoices();
     if (window.speechSynthesis.addEventListener) {
-      window.speechSynthesis.addEventListener('voiceschanged', () => window.speechSynthesis.getVoices());
+      /* Assim que a lista do Chrome chegar, já deixa a voz do mascote
+         escolhida — a primeira fala não cai na voz padrão do aparelho. */
+      window.speechSynthesis.addEventListener('voiceschanged', () => escolherVozMascote());
     }
   } catch (e) {}
 }
