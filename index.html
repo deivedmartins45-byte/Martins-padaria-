@@ -2326,7 +2326,7 @@ body.funcao-atendente.tela-pedidos #board{position:relative;z-index:1}
 }
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" id="meta-theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Peddio">
 <link rel="icon" href="icon-192.png">
@@ -3376,6 +3376,12 @@ const COR_TELAS_KEY = 'peddio-cor-telas-v1';
 function aplicarCorTelas(cor){
   const rosa = cor === 'rosa';
   document.body.classList.toggle('cor-rosa', rosa);
+  /* A barra do celular (a faixa de baixo, dos botões do
+     aparelho) acompanha a cor escolhida: no Rosa ela fica no
+     mesmo rosa escuro do fim do papel de parede, rosa até
+     embaixo, sem faixa roxa; no Preto volta a ficar preta. */
+  const metaTema = document.getElementById('meta-theme-color');
+  if (metaTema) metaTema.setAttribute('content', rosa ? '#1e0718' : '#000000');
   const btnRosa = document.getElementById('btn-cor-rosa');
   const btnPreto = document.getElementById('btn-cor-preto');
   if (btnRosa) { btnRosa.classList.toggle('selecionada', rosa); btnRosa.setAttribute('aria-pressed', String(rosa)); }
