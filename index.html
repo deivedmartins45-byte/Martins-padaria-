@@ -1530,6 +1530,17 @@ body.tela-pedidos.conversa-preta #barra-inferior{background:rgba(0,0,0,.96)}
 #board .balao .pnum{font-size:48px;font-weight:900;line-height:1;color:#fff}
 #board .balao .plbl{color:#ffd7e8}
 #board .balao-nome{font-size:24px;font-weight:800;line-height:1.25;color:#fff;margin:4px 0 0}
+/* Nome da pessoa só na tela da Atendente na cor do botão
+   Iniciar preparo: mesmo degradê rosa/roxo/azul do botão,
+   um pouco mais luminoso pra ler bem dentro do balão roxo.
+   Largura só do nome, pro degradê atravessar o nome inteiro.
+   Chapa e Balcão usam .who e não mudam. */
+#board .balao-nome{
+  width:fit-content;max-width:100%;
+  background:linear-gradient(90deg,#ff5fd7 0%,#cd94ff 52%,#82b0ff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
 #board .balao .items{gap:7px;margin-top:10px}
 #board .balao .items li:nth-child(n){
   align-self:stretch;width:auto;padding:0;border-radius:0;
