@@ -1681,37 +1681,16 @@ body.tela-pedidos{
 .novo-pedido .sheet-actions{background:#000}
 .novo-pedido .sheet-actions .cancel{background:#17171c;border-color:#26262e;color:#fff}
 
-/* ===== Pedir por voz, na tela da Atendente (teste) =====
-   A barra Novo pedido de baixo some e embaixo da conversa
-   fica o microfone pequeno, embaixo no meio, com um ícone
-   pequeno de teclado do lado dele: tocando no teclado abre
-   o Novo pedido digitado, com a mesma lista de produtos, o
-   número do pedido e Pix/débito/crédito/dinheiro. A lista de
-   produtos cadastrados e os 4 pagamentos fica escondida:
-   ela toca e segura o microfone e a lista toda aparece
-   acima do botão (o botão não sai do lugar debaixo do
-   dedo); ela fala livre igual áudio de mensagem e o
-   celular aperta sozinho cada item e pagamento que ela
-   citar, marcando na lista na hora (produto no roxo do
-   balão, com a quantidade; pagamento verde com ✓).
-   Soltou, a lista some na hora e o pedido vai direto pro
-   balão organizado, com nome, produtos, pagamento e
-   preço, sem confirmação e sem a lista na frente. Só
-   aparece na função Atendente, na tela Pedidos — na
-   Chapa, no Balcão e nas outras telas nem o microfone
-   existe. O espaço extra embaixo da conversa é só o do
-   botão, pra o último balão rolar livre até o fim.
-   Ouvindo, o botão fica no degradê do Enviar pedido e o
-   microfone pulsa; o aviso do que ela falou sobe como um
-   balãozinho acima da lista, sem receber toque. A lista
-   é só pra ver: nada nela abre teclado nem precisa de
-   toque — quem aperta é a voz. Segurando o microfone com
-   um dedo, ela rola a lista de produtos com o outro dedo
-   sem parar a voz: a lista rola na vertical (pan-y), sem
-   selecionar texto nem abrir menu ao segurar, e tem
-   altura pra caber o dedo e ver a rolagem. A escuta dura
-   o tempo que ela segurar — só termina quando ela solta
-   o microfone. */
+/* ===== Teclado da Atendente (teste) =====
+   Sem microfone/voz: a barra Novo pedido de baixo some e
+   embaixo da conversa fica só o ícone médio de teclado,
+   no meio. Tocando nele abre o Novo pedido digitado, com
+   a mesma lista de produtos, o número do pedido e
+   Pix/débito/crédito/dinheiro. Só aparece na função
+   Atendente, na tela Pedidos — na Chapa, no Balcão e nas
+   outras telas ele não existe. O espaço extra embaixo da
+   conversa é só o do botão, pra o último balão rolar
+   livre até o fim. */
 .voz-atendente{display:none}
 body.funcao-atendente.tela-pedidos #barra-inferior{display:none!important}
 body.funcao-atendente.tela-pedidos .voz-atendente{
@@ -1722,9 +1701,9 @@ body.funcao-atendente.tela-pedidos .voz-atendente{
   pointer-events:none;
 }
 body.funcao-atendente.tela-pedidos{
-  /* Só o espaço do microfone pequeno embaixo: a área dos
-     balões fica livre, sem a lista ocupando a tela. */
-  padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* Só o espaço do teclado médio embaixo: a área dos
+     balões fica livre. */
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 }
 .lista-voz{
   /* Escondida normalmente: só aparece enquanto ela toca e
@@ -1768,7 +1747,9 @@ body.segurando-voz .lista-voz{display:flex}
   position:relative;display:flex;align-items:center;gap:8px;min-width:0;
   min-height:50px;padding:9px 12px;border-radius:16px;
   background:#17171c;border:1px solid #2c2c34;color:#fff;
-  transition:background .18s ease,border-color .18s ease;
+  /* Marcação quase instantânea: ela cita ou corrige e a
+     lista já mostra, sem a cor demorar pra chegar. */
+  transition:background .06s ease,border-color .06s ease;
 }
 .lista-voz-item .lv-nome{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .lista-voz-item .lv-preco{flex:0 0 auto;font-size:13px;font-weight:700;color:#c084fc;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1793,7 +1774,7 @@ body.cor-rosa .lista-voz-item.marcado{background:linear-gradient(160deg,#c2185b,
   min-height:46px;padding:9px 4px;border-radius:999px;
   background:#17171c;border:1px solid #2c2c34;color:#fff;
   font-size:14.5px;font-weight:800;white-space:nowrap;
-  transition:background .18s ease,border-color .18s ease;
+  transition:background .06s ease,border-color .06s ease;
 }
 .lista-voz-pag.marcado{
   background:linear-gradient(135deg,#16a34a,#22c55e);
@@ -1809,7 +1790,7 @@ body.cor-rosa .lista-voz-item.marcado{background:linear-gradient(160deg,#c2185b,
 @keyframes lista-voz-aperto{
   0%{transform:scale(1)}35%{transform:scale(.93)}70%{transform:scale(1.04)}100%{transform:scale(1)}
 }
-.lista-voz-item.apertou,.lista-voz-pag.apertou{animation:lista-voz-aperto .45s ease}
+.lista-voz-item.apertou,.lista-voz-pag.apertou{animation:lista-voz-aperto .24s ease}
 @media (prefers-reduced-motion:reduce){
   .lista-voz-item,.lista-voz-pag{transition:none}
   .lista-voz-item.apertou,.lista-voz-pag.apertou{animation:none}
@@ -1837,37 +1818,54 @@ body.cor-rosa .lista-voz-item.marcado{background:linear-gradient(160deg,#c2185b,
 .btn-voz.ouvindo svg{animation:voz-pulso 1s ease-in-out infinite}
 @keyframes voz-pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.btn-voz{transition:none}.btn-voz.ouvindo svg{animation:none}}
-/* Microfone continua bem no meio; o teclado pequeno fica
-   do lado direito dele, sem tirar o microfone do lugar. */
+/* Sem microfone: só o teclado médio, embaixo no meio. */
 .voz-botoes{
   position:relative;flex:0 0 auto;align-self:stretch;
   display:flex;justify-content:center;pointer-events:none;
   margin-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 }
-.voz-botoes .btn-voz{margin-bottom:0}
 .btn-teclado{
   pointer-events:auto;
-  position:absolute;top:50%;left:calc(50% + 41px);transform:translateY(-50%);
   display:flex;align-items:center;justify-content:center;
-  width:44px;height:44px;padding:0;border-radius:50%;
-  background:#17171c;border:1px solid rgba(168,85,247,.65);color:#fff;
-  box-shadow:0 6px 16px rgba(0,0,0,.45);
+  width:56px;height:56px;padding:0;border:0;border-radius:50%;
+  background:linear-gradient(160deg,#b800e6,#73009e);color:#fff;
+  box-shadow:0 10px 24px rgba(168,0,212,.45),0 4px 12px rgba(0,0,0,.45);
   cursor:pointer;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   -webkit-tap-highlight-color:transparent;
   transition:transform .15s ease;
 }
-.btn-teclado:active{transform:translateY(-50%) scale(.94)}
-.btn-teclado svg{width:24px;height:24px;color:#fff;flex:0 0 auto}
+.btn-teclado:active{transform:scale(.94)}
+.btn-teclado svg{width:30px;height:30px;color:#fff;flex:0 0 auto}
 @media (prefers-reduced-motion:reduce){.btn-teclado{transition:none}}
 .voz-status{
-  align-self:flex-start;margin-left:max(14px,env(safe-area-inset-left,0px));
-  max-width:min(340px,calc(100vw - 28px));
-  background:#17171c;border:1px solid #a855f7;border-radius:16px;
-  padding:10px 13px;color:#fff;font-size:14.5px;line-height:1.45;
+  /* Caixa de escrita da gravação: larga, acima da lista,
+     mostrando o que ela está falando enquanto segura. */
+  align-self:stretch;margin:0 10px;
+  background:rgba(10,10,14,.97);border:1px solid rgba(168,85,247,.55);border-radius:18px;
+  padding:13px 15px;color:#fff;font-size:16px;line-height:1.45;
+  overflow-wrap:anywhere;white-space:pre-line;
   box-shadow:0 10px 24px rgba(0,0,0,.45);
 }
+/* O que ela falou, do jeito que saiu na escrita, dentro
+   do balão (e nos cartões da Chapa e do Balcão). */
+#board .balao-fala{margin:12px 0 0;color:#fff;font-size:20px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+#chapa-list .fala-pedido,#balcao-list .fala-pedido{margin:12px 0 0;color:#fff;font-size:19px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
 .voz-status[hidden]{display:none!important}
+/* Correção sem certeza: pergunta antes de alterar o
+   pedido, com botões grandes pra tocar na correria. */
+.voz-confirmacao{
+  pointer-events:auto;margin:0 10px;
+  background:#17171c;border:1px solid #a855f7;border-radius:20px;
+  padding:14px;color:#fff;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+.voz-confirmacao[hidden]{display:none!important}
+.voz-confirmacao p{margin:0 0 12px;font-size:16px;font-weight:700;line-height:1.4}
+.voz-confirmacao-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.voz-confirmacao button{flex:1 1 140px;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer}
+#voz-confirmar{border:0;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff}
+#voz-manter{border:1px solid rgba(192,132,252,.65);background:#1c0533;color:#fff}
 
 /* ===== Produtos preto, igual ao login/Novo pedido =====
    A mesma coisa que foi feita no Novo pedido: fundo #000,
@@ -2807,41 +2805,14 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
 
   <main class="board" id="board"></main>
 
-  <!-- Pedir por voz (teste), na tela da Atendente: embaixo
-       da conversa fica o microfone pequeno, embaixo no meio,
-       com um ícone pequeno de teclado do lado dele, sem barra
-       Novo pedido, pra não cobrir os balões. Tocando no
-       teclado abre o Novo pedido digitado, com a mesma lista
-       de produtos, o número do pedido e os pagamentos.
-       A lista de produtos e pagamentos fica escondida: ela
-       toca e segura o microfone, a lista toda aparece
-       acima do botão e, enquanto ela fala livre igual
-       mensagem de voz, o celular aperta sozinho cada item
-       e pagamento que ela citar, marcando na lista. Solta
-       quando terminar: a lista some e o pedido aparece
-       direto no balão organizado, livre, com nome,
-       produtos, pagamento e preço. -->
+  <!-- Atendente (teste): sem microfone/voz. Embaixo da
+       conversa fica só o ícone pequeno de teclado, no meio,
+       sem barra Novo pedido, pra não cobrir os balões.
+       Tocando nele abre o Novo pedido digitado, com a mesma
+       lista de produtos, o número do pedido e os pagamentos. -->
   <div class="voz-atendente">
     <div class="voz-status" id="voz-status" role="status" aria-live="polite" hidden></div>
-    <section class="lista-voz" aria-label="Lista de produtos e pagamentos do pedido por voz">
-      <div class="lista-voz-topo">
-        <div class="lista-voz-titulo">
-          <strong>Produtos</strong>
-          <span id="lista-voz-resumo">Segure o microfone e fale</span>
-        </div>
-      </div>
-      <ul class="lista-voz-produtos" id="lista-voz-produtos" aria-label="Produtos cadastrados"></ul>
-      <ul class="lista-voz-pagamentos" aria-label="Formas de pagamento">
-        <li class="lista-voz-pag" data-pag-voz="pix">Pix</li>
-        <li class="lista-voz-pag" data-pag-voz="debito">Débito</li>
-        <li class="lista-voz-pag" data-pag-voz="credito">Crédito</li>
-        <li class="lista-voz-pag" data-pag-voz="dinheiro">Dinheiro</li>
-      </ul>
-    </section>
     <div class="voz-botoes">
-      <button type="button" class="btn-voz" id="btn-voz" aria-pressed="false" aria-label="Segurar para pedir por voz" title="Segurar para pedir por voz">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
-      </button>
       <button type="button" class="btn-teclado" id="btn-teclado" aria-label="Abrir Novo pedido digitado" title="Novo pedido digitado">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg>
       </button>
@@ -3424,16 +3395,14 @@ function fecharConfig(){
   const ov = document.getElementById('config-overlay');
   if (ov) ov.hidden = true;
 }
-/* Gaveta de vendas — SÓ NA VERSÃO DE TESTE.
+/* Gaveta de vendas de produção.
    Quando aperta Pagamento no Balcão, antes de o pedido sumir
    (virar entregue), uma cópia da venda é salva separada no
    Firebase, em lojas/{uid}/vendas/{id do pedido}, com
    nome do cliente, itens, valor, data e hora. É gaveta de
-   TESTE, separada dos
-   clientes reais: pedidos e produtos existentes não são
+   clientes: pedidos e produtos existentes não são
    apagados nem alterados, e essas vendas nunca aparecem no
-   Balcão (o Balcão só lê a gaveta pedidos). Na versão de
-   verdade, a gaveta se chamaria só "vendas".
+   Balcão (o Balcão só lê a gaveta pedidos).
    A regra atual lojas/{uid}/{document=**} já cobre essa gaveta,
    então nenhuma regra do Firebase muda.
    Venda só entra aqui pelo botão Pagamento do Balcão: marcar
@@ -5047,6 +5016,7 @@ async function setStatus(id, st, extra){
    Plus e Pro, no resumo. */
 async function pagarNoBalcao(o){
   if (!db || !o || o.st !== 'balcao' || busy.has(o.id)) return;
+  o = pedidoDaFalaVoz(o);
   busy.add(o.id);
   try {
     const ref = vendasRef();
@@ -5214,8 +5184,32 @@ async function saveFcmToken(token){
   } catch (e) { console.log('[Peddio v2] Não foi possível salvar o token do aparelho:', e); }
 }
 
+/* Pedido antigo que entrou como texto corrido da fala
+   ("Café com leite misto pão com ovo Pix") aparece no
+   mesmo formato do pedido organizado: quantidade ×
+   produto, Total e pagamento. A leitura é a mesma da
+   voz, contra os produtos cadastrados; texto que não
+   casa com produto nenhum fica como estava, pra não
+   sumir informação do pedido. */
+function pedidoDaFalaVoz(o){
+  if (!o || (Array.isArray(o.itens) && o.itens.length) || !o.fala) return o;
+  try {
+    const leitura = interpretarFala(o.fala);
+    if (!leitura.itens.length) return o;
+    const itens = leitura.itens.map(({produto, q}) =>
+      ({n: produto.nome, q, p: Number(produto.preco) || 0}));
+    return {...o,
+      cliente: o.cliente || leitura.cliente || '',
+      itens,
+      total: Math.round(itens.reduce((s, i) => s + i.q * i.p, 0) * 100) / 100,
+      pagamento: o.pagamento || leitura.pagamento || null,
+      fala: ''};
+  } catch (e) { return o; }
+}
+
 /* ---------- v2.0: Balcão ---------- */
 function balcaoCard(o){
+  o = pedidoDaFalaVoz(o);
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
   return `
@@ -5227,9 +5221,9 @@ function balcaoCard(o){
         </div>
         <div class="head-right"><span class="badge ${pagamentoDe(o) ? 'pag-verde' : o.st}">${pagamentoSelo(o)}</span><span class="hora">${esc(o.hora || '')}</span></div>
       </div>
-      <ul class="items">${itens}</ul>
+      ${o.fala ? `<p class="fala-pedido">${esc(o.fala)}</p>` : `<ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
-      ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
+      ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}`}
       <div class="actions"><button class="btn pagamento-btn" data-balcao="${o.id}">Pagamento</button></div>
     </article>`;
 }
@@ -5271,6 +5265,7 @@ function orderCard(o){
      pagamentos ficam no Novo pedido, onde a Atendente marca
      ao adicionar o pedido do cliente; o marcado aparece num
      selo verde lá em cima, do lado direito do balão. */
+  o = pedidoDaFalaVoz(o);
   const pag = pagamentoDe(o);
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
@@ -5286,10 +5281,10 @@ function orderCard(o){
           ${pag ? `<span class="balao-pagamento">${PAGAMENTOS[pag].icone}\u2713 ${PAGAMENTOS[pag].label}</span>` : ''}
         </div>
         ${o.cliente ? `<div class="balao-nome">${esc(o.cliente)}</div>` : ''}
-        <ul class="items">${itens}</ul>
-        ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
+        ${o.fala ? `<p class="balao-fala">${esc(o.fala)}</p>` : `<ul class="items">${itens}</ul>
+        ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}`}
         <div class="balao-rodape">
-          <span class="balao-total"><span class="balao-total-lbl">Total:</span> ${brl(totalOf(o))}</span>
+          ${o.fala ? '<span></span>' : `<span class="balao-total"><span class="balao-total-lbl">Total:</span> ${brl(totalOf(o))}</span>`}
           <span class="balao-rodape-dir">${o.hora ? `<span class="balao-hora">${esc(o.hora)}</span>` : ''}${(o.st === 'novo' || o.st === 'pronto') ? `<button type="button" class="balao-lixeira${armedCancelId === o.id ? ' armado' : ''}" data-cancelar="${o.id}" aria-label="Cancelar este pedido" title="Cancelar este pedido">${armedCancelId === o.id ? 'Cancelar?' : TRASH_SVG}</button>` : ''}</span>
         </div>
       </div>
@@ -5332,6 +5327,7 @@ function renderBoard(){
 
 /* ---------- Chapa: só pedidos a preparar ---------- */
 function chapaCard(o){
+  o = pedidoDaFalaVoz(o);
   const who = o.cliente ? esc(o.cliente) : `Pedido ${numDisp(o.num)}`;
   const itens = o.itens.map(i => `<li><span class="q">${i.q}×</span><span>${esc(i.n)}</span></li>`).join('');
   /* Na Chapa o pedido já chegou encaminhado pela Atendente:
@@ -5347,10 +5343,10 @@ function chapaCard(o){
         </div>
         <div class="head-right"><span class="badge ${o.st}">${STATUS[o.st].label}</span><span class="hora">${esc(o.hora || '')}</span></div>
       </div>
-      <ul class="items">${itens}</ul>
+      ${o.fala ? `<p class="fala-pedido">${esc(o.fala)}</p>` : `<ul class="items">${itens}</ul>
       <div class="order-total">Total: <strong>${brl(totalOf(o))}</strong></div>
       ${pagamentoHtml(o)}
-      ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}
+      ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ''}`}
       <div class="actions"><button class="btn ${cls}" data-chapa="${o.id}">${label}</button></div>
     </article>`;
 }
@@ -5572,7 +5568,7 @@ function atualizarPagamentoNovo(){
 function openSheet(){
   /* Os outros botões continuam sem abrir a tela digitada:
      na lista da Atendente ela abre só pelo ícone pequeno de
-     teclado do lado do microfone. */
+     teclado embaixo no meio. */
   return;
 }
 function abrirNovoPedidoDigitado(){
@@ -5631,33 +5627,42 @@ $('#menu').addEventListener('click', e => {
 });
 
 /* ===== Pedir por voz, na tela da Atendente (teste) =====
-   Fala LIVRE, do jeito dela, sem frase decorada: ela toca
-   no microfone e fala como falaria com uma pessoa —
-   "Julia, pão com ovo e café com leite, Pix", "coloque
-   pão com ovo, café com leite e salgado, e coloque Pix
-   como pagamento", "quero dois daquele café com leite
-   aí, um misto bem quente, vai ser no débito", o que ela
-   quiser, com as palavras dela no meio. O app NÃO exige
-   roteiro: ele só pesca na fala o nome do cliente
-   (qualquer nome que ela citar — Julia, David, Lana…),
-   os produtos cadastrados (com quantidade, se ela falar)
-   e o pagamento (Pix, Débito, Crédito ou Dinheiro), e
-   todo o resto da frase é simplesmente ignorado, sem
-   aviso e sem reclamação. Só nome, produto e pagamento
-   vão pro balão.
-   Quando ela toca pra parar (ou para de falar), o pedido
-   é ENVIADO direto — sem confirmação, sem abrir o Novo
-   pedido e sem tocar em Enviar — e aparece no balão da
-   Atendente com nome do cliente, itens, preço e
-   pagamento marcado. Se não achar nenhum produto
-   cadastrado na fala, não envia nada e avisa pra falar
-   de novo. Sem falar nome, vai sem nome; sem falar
-   pagamento, vai sem marcar — os dois continuam
-   opcionais. Nada é inventado: só entra produto que está
-   cadastrado. */
-/* Número do jeito que sai falando rápido: "treis", "deis",
+   SCRIPT ORDENADO, sempre na mesma ordem, como um roteiro:
+   "adicione 2 misto, coloque 3 esfoliante, débito".
+   Primeiro o verbo (adicione/coloque) e o NÚMERO, depois o
+   PRODUTO certo, repete número+produto pra cada item, e
+   por último o PAGAMENTO sozinho (Pix, Débito, Crédito ou
+   Dinheiro). A ordem é essa pra falar, mas a leitura não
+   pode zerar por uma palavra: o microfone corta o começo
+   ao ligar e ao religar entre um item e outro, e o
+   reconhecimento ouve número errado ("pois" por dois,
+   "traz" por três, "quadro" por quatro) — era isso que
+   fazia repetir três vezes, porque sem o número o item
+   não marcava e, sem item, nem o pagamento marcava.
+   Número ouvido errado é corrigido, palavra no meio do
+   número e do produto não cancela o item, e produto com
+   o número cortado marca com 1 em vez de sumir. Nome do
+   cliente pode vir antes do script ("Julia, adicione 2
+   misto, débito"). Ouvida errada do produto/pagamento é
+   corrigida contra o cadastro. Ao soltar o botão, o
+   pedido é ENVIADO direto — sem confirmação, sem abrir o
+   Novo pedido e sem tocar em Enviar — e aparece no balão
+   da Atendente com nome, itens, preço e pagamento. Se
+   nenhum item do script for entendido, não envia nada e
+   avisa pra falar de novo na ordem. Sem pagamento falado
+   no fim, vai sem marcar. Nada fora do cadastro entra.
+   Número do jeito que sai falando rápido: "treis", "deis",
    "cincu", "seti"… vale igual ao número certo. */
 const NUMEROS_VOZ = {um:1, uma:1, dois:2, doiz:2, duas:2, tres:3, treis:3, quatro:4, quatr:4, cinco:5, cincu:5, seis:6, sete:7, seti:7, oito:8, oitu:8, nove:9, novi:9, dez:10, deis:10, onze:11, onzi:11, doze:12, dozi:12, treze:13, quatorze:14, catorze:14, quinze:15, dezesseis:16, dezessete:17, dezoito:18, dezenove:19, vinte:20, outro:1, outra:1, par:2};
+/* Número ouvido errado pelo reconhecimento, no lugar do
+   número do script: "adicione pois misto" é dois,
+   "coloque traz esfoliante" é três, "adicione quadro
+   misto" é quatro. Só vale colado num produto cadastrado
+   (e "traz"/"do"/"des", que também são palavra comum, só
+   logo depois do verbo do script), pra palavra solta da
+   fala não virar quantidade. */
+const NUMEROS_OUVIDOS_VOZ = {hum:1, umm:1, pois:2, do:2, traz:3, trez:3, teis:3, quadro:4, quato:4, catro:4, sinco:5, seiz:6, des:10};
+const VERBOS_SCRIPT_VOZ = new Set(['adicione','adiciona','adicionar','coloque','coloca','colocar','acrescente','acrescenta','acrescentar']);
 /* Jeitos de falar o pagamento, em qualquer lugar da frase.
    "Cartão" sozinho é Crédito; "cartão de débito" é Débito
    (a palavra débito/crédito perto do cartão é quem manda).
@@ -5666,15 +5671,42 @@ const NUMEROS_VOZ = {um:1, uma:1, dois:2, doiz:2, duas:2, tres:3, treis:3, quatr
    houver produto Pizza cadastrado e ela falar pizza como
    item (quantidade, sabor, sem contexto de pagamento),
    continua sendo o produto, não o pagamento. */
-const PAGAMENTOS_VOZ = {pix:'pix', picks:'pix', pizza:'pix', piza:'pix', pisa:'pix', pique:'pix', piques:'pix', piquis:'pix', pichis:'pix', pics:'pix', piks:'pix', piz:'pix', pissi:'pix', pisse:'pix', pixi:'pix', pik:'pix', piqui:'pix', piquisi:'pix', pikisi:'pix', debito:'debito', credito:'credito', dinheiro:'dinheiro', especie:'dinheiro', cartao:'credito'};
+const PAGAMENTOS_VOZ = {pix:'pix', picks:'pix', pigs:'pix', piguis:'pix', pizza:'pix', piza:'pix', pisa:'pix', pique:'pix', piques:'pix', piquis:'pix', pichis:'pix', pics:'pix', piks:'pix', piz:'pix', pissi:'pix', pisse:'pix', pixi:'pix', pik:'pix', piqui:'pix', piquisi:'pix', pikisi:'pix', fix:'pix', fics:'pix', debito:'debito', credito:'credito', dinheiro:'dinheiro', especie:'dinheiro', cartao:'credito'};
+/* "Pão com ovo" é onde o reconhecimento mais erra: falando
+   rápido o "com ovo" gruda e ele ouve "pão com novo",
+   "pão com ou", "pão com ouvo", "pão com vô"… Essas
+   ouvidas erradas valem por "ovo" — mas só coladas depois
+   do "com" do nome cadastrado, pra "ou", "o" e "novo"
+   soltos na fala não virarem item sozinhos. */
+const OVO_OUVIDO_ERRADO_VOZ = new Set(['o','ou','ov','ouv','ouvo','ouvos','ouvu','ovu','ovoo','uvo','no','nov','novo','novos','novu','vo','vovo','boi','bovo','nove']);
 /* Palavrinhas que podem aparecer no meio do nome do produto
    sem quebrar o reconhecimento: "misto bem quente",
-   "pão com bastante ovo". */
-const PULO_INTERNO_VOZ = new Set(['bem','bastante','muito','muita','um','uma','aquele','aquela','esse','essa','este','esta','ne','ai','la','so','mesmo','tambem','super']);
+   "pão com bastante ovo", "pão com o ovo". */
+const PULO_INTERNO_VOZ = new Set(['bem','bastante','muito','muita','um','uma','o','os','aquele','aquela','esse','essa','este','esta','ne','ai','la','so','mesmo','tambem','super']);
 /* Ligação dentro do nome cadastrado, que ela pode pular ou
    trocar falando: "pão queijo" vale por "Pão de queijo",
    "café leite" por "Café com leite". */
-const LIGACAO_VOZ = new Set(['de','do','da','dos','das','com','c','no','na']);
+const LIGACAO_VOZ = new Set(['de','do','da','dos','das','com','c','no','na','di','du','con','cum','como']);
+/* Ligação ouvida errada falando rápido: "pastel di
+   frango", "bolo du chocolate", "café con leite", "pão
+   cum ovo" — a ligação trocada não quebra o nome de
+   nenhum produto cadastrado, e o item marca na hora em
+   vez de contar as duas metades do nome como dois itens. */
+const LIGACAO_OUVIDA_VOZ = {
+  de:['de','di','du','da','do','das','dos'],
+  da:['da','de','di','du','do','das','dos'],
+  do:['do','de','di','du','da','das','dos'],
+  das:['das','de','di','du','da','do','dos'],
+  dos:['dos','de','di','du','da','do','das'],
+  com:['com','con','como','cum','c','co','no','na'],
+  c:['c','com','con','como','cum','co'],
+  no:['no','na','com','con','como','cum'],
+  na:['na','no','com','con','como','cum']
+};
+function igualLigacaoVoz(falada, doProduto){
+  const ouvidas = LIGACAO_OUVIDA_VOZ[doProduto];
+  return !!ouvidas && ouvidas.includes(falada);
+}
 /* Descrição genérica não identifica produto sozinha:
    "café gelado" não pode virar o "Suco gelado" cadastrado. */
 const DESCRICAO_VOZ = new Set(['gelado','gelada','quente','frio','fria','grande','pequeno','pequena','medio','media','natural','especial','tradicional','caseiro','caseira','fresco','fresca','duplo','dupla','simples','completo','completa','recheado','recheada','frito','frita','assado','assada','cozido','cozida','torrado','torrada','cremoso','cremosa','crocante','novo','nova','preto','preta','branco','branca','verde','vermelho','vermelha','amarelo','amarela','rosa','azul','marrom','dourado','dourada']);
@@ -5684,7 +5716,7 @@ const REMOVER_VOZ = new Set(['tira','tirar','tirou','retira','retirar','remove',
 /* Jeito dela falar não vira produto por semelhança: "manda"
    não é "Manga", "acredito" não é "Crédito". Palavra comum
    só casa se for exatamente a palavra do produto. */
-const FALA_COMUM_VOZ = new Set(['coloca','coloque','colocar','bota','bote','botar','manda','mande','mandar','traz','traga','trazer','quero','queria','quer','pode','podem','favor','obrigado','obrigada','vai','vou','vem','venha','faz','faca','fazer','acredito','acho','olha','entao','agora','depois','antes','tambem','porque','quando','onde','como','para','pra','pro','mais','menos','pronto','beleza','valeu','viu','ne','ta','ok','ai','la','aqui','esse','essa','isso','aquele','aquela']);
+const FALA_COMUM_VOZ = new Set(['adicione','adiciona','acrescente','acrescenta','coloca','coloque','colocar','bota','bote','botar','manda','mande','mandar','traz','traga','trazer','quero','queria','quer','pode','podem','favor','obrigado','obrigada','vai','vou','vem','venha','faz','faca','fazer','acredito','acho','olha','entao','agora','depois','antes','tambem','porque','quando','onde','como','para','pra','pro','mais','menos','pronto','beleza','valeu','viu','ne','ta','ok','ai','la','aqui','esse','essa','isso','aquele','aquela']);
 
 /* Nome do cliente na fala livre: ela cita o nome junto
    com os produtos e o pagamento — "Julia, pão com ovo e
@@ -5778,6 +5810,8 @@ function somVoz(palavra){
   const guardado = cacheSomVoz.get(palavra);
   if (guardado !== undefined) return guardado;
   let s = palavra
+    .replace(/ou/g, 'o')
+    .replace(/v/g, 'b')
     .replace(/ph/g, 'f')
     .replace(/ch/g, 'x')
     .replace(/lh/g, 'l')
@@ -5822,12 +5856,29 @@ function distanciaVoz(a, b){
 function igualPalavraVozSemCache(falada, doProduto){
   if (falada === doProduto) return true;
   if (singularVoz(falada) === singularVoz(doProduto)) return true;
+  /* "Ovo" ouvido errado depois do "com" ("pão com novo",
+     "pão com ou"): quem confere o contexto é quem casa o
+     produto; aqui só diz que a ouvida é o ovo. */
+  if (doProduto === 'ovo' && OVO_OUVIDO_ERRADO_VOZ.has(falada)) return true;
   const diminutivo = falada.match(/^(.*?)(zinho|zinha|inho|inha)$/);
   if (diminutivo && diminutivo[1].length >= 2){
     const raiz = diminutivo[1];
-    if ([raiz, raiz + 'o', raiz + 'a', raiz.replace(/qu$/, 'c') + 'o', raiz.replace(/gu$/, 'g') + 'o'].includes(doProduto)) return true;
+    if ([raiz, raiz + 'o', raiz + 'a', raiz + 'e', raiz.replace(/qu$/, 'c') + 'o', raiz.replace(/gu$/, 'g') + 'o'].includes(doProduto)) return true;
   }
   if (falada.length >= 3 && somVoz(falada) === somVoz(doProduto)) return true;
+  /* Som quase igual, uma letra de diferença no som:
+     "ouvi"/"obo"/"olho" por ovo, "assai" por açaí,
+     "folhante" por esfoliante. É a ouvida errada de
+     qualquer produto cadastrado, corrigida na hora —
+     palavra comum da fala dela continua barrada por quem
+     casa o produto, pra "manda" não virar manga. */
+  if (falada.length >= 3 && doProduto.length >= 3 &&
+      (falada.length >= 4 || doProduto.length >= 4)){
+    const somFalada = somVoz(falada), somProduto = somVoz(doProduto);
+    if (somFalada[0] === somProduto[0] &&
+        Math.abs(somFalada.length - somProduto.length) <= 1 &&
+        distanciaVoz(somFalada, somProduto) <= 1) return true;
+  }
   /* Falando rápido a primeira letra troca pelo par dela:
      "bão" por pão, "gafé" por café, "dorta" por torta,
      "bastel" por pastel. Resto da palavra igual, corrige. */
@@ -5835,9 +5886,26 @@ function igualPalavraVozSemCache(falada, doProduto){
       falada.slice(1) === doProduto.slice(1) &&
       ['pb', 'td', 'cg', 'fv', 'sz'].some(par =>
         par.includes(falada[0]) && par.includes(doProduto[0]))) return true;
-  if (falada.length >= 4 && falada.length < doProduto.length &&
+  /* Palavra ainda saindo ou abreviada do jeito dela:
+     "esfo"/"refri" por esfoliante/refrigerante, "mis"
+     por misto, "quei" por queijo — marca enquanto ela
+     ainda fala, sem esperar a palavra inteira. Começo de
+     três letras que é palavra dela ("que", "sal", "com")
+     não marca: só começo que não é palavra comum. */
+  if (falada.length < doProduto.length &&
       doProduto.startsWith(falada) &&
-      doProduto.length - falada.length <= (falada.length >= 5 ? 4 : 3)) return true;
+      (falada.length >= 4 ||
+       (falada.length === 3 && !NAO_NOME_VOZ.has(falada) &&
+        !FALA_COMUM_VOZ.has(falada)))) return true;
+  /* Começo comido falando rápido: "foliante" por
+     esfoliante, "xinha" por coxinha, "algado" por
+     salgado. Pedaço comprido do nome cadastrado, que não
+     é palavra comum, é o produto — marca na hora. */
+  if (falada.length >= 5 && falada.length < doProduto.length &&
+      doProduto.length - falada.length <= 4 &&
+      (doProduto.includes(falada) ||
+       somVoz(doProduto).includes(somVoz(falada))) &&
+      !NAO_NOME_VOZ.has(falada) && !FALA_COMUM_VOZ.has(falada)) return true;
   const menor = Math.min(falada.length, doProduto.length);
   const distancia = distanciaVoz(falada, doProduto);
   if (menor >= 6) return distancia <= 2 &&
@@ -5853,11 +5921,20 @@ function igualPalavraVozSemCache(falada, doProduto){
 }
 
 function igualPalavraVoz(falada, doProduto){
-  const chave = falada + '|' + doProduto;
-  const guardado = cacheIgualPalavraVoz.get(chave);
+  /* Cache em dois níveis (palavra falada → palavra do
+     produto): montar chave de texto a cada comparação,
+     dezenas de vezes por trecho ouvido, pesava à toa. */
+  let porProduto = cacheIgualPalavraVoz.get(falada);
+  if (!porProduto){
+    if (cacheIgualPalavraVoz.size > 6000) cacheIgualPalavraVoz.clear();
+    porProduto = new Map();
+    cacheIgualPalavraVoz.set(falada, porProduto);
+  }
+  const guardado = porProduto.get(doProduto);
   if (guardado !== undefined) return guardado;
-  return guardarCacheVoz(cacheIgualPalavraVoz, chave,
-    igualPalavraVozSemCache(falada, doProduto));
+  const valor = igualPalavraVozSemCache(falada, doProduto);
+  porProduto.set(doProduto, valor);
+  return valor;
 }
 
 /* A palavra ouvida é pagamento? Vale o nome certo, as
@@ -5887,6 +5964,32 @@ function pagamentoDaPalavraVoz(palavra){
   if (guardado !== undefined) return guardado;
   return guardarCacheVoz(cachePagamentoPalavraVoz, palavra,
     pagamentoDaPalavraVozSemCache(palavra));
+}
+
+/* Pagamento ainda saindo da boca dela, no fim da fala:
+   "deb", "debi", "cre", "din", "car", "esp" já marcam o
+   pagamento na hora, igual produto cortado já marcava —
+   sem isso ela falava o pagamento e nada acendia até a
+   palavra fechar, e ela repetia achando que não ouviu.
+   Só vale como começo de um pagamento só, e quem chama
+   confere o contexto (depois de item, no fim da fala ou
+   falando de pagamento), pra nome de cliente falado
+   primeiro continuar sendo nome. */
+function prefixoPagamentoVoz(palavra){
+  /* "Pi" no fim da fala, depois do item, já é o Pix
+     saindo: marca na hora, sem esperar a palavra fechar.
+     É o único começo de duas letras — "de" de débito é
+     palavra comum e continua esperando fechar. */
+  if (palavra === 'pi') return 'pix';
+  if (!palavra || palavra.length < 3) return null;
+  let achado = null;
+  for (const chave of ['pix', 'debito', 'credito', 'dinheiro', 'especie', 'cartao']){
+    if (palavra.length < chave.length && chave.startsWith(palavra)){
+      if (achado && achado !== PAGAMENTOS_VOZ[chave]) return null;
+      achado = PAGAMENTOS_VOZ[chave];
+    }
+  }
+  return achado;
 }
 
 /* Jeitos de falar um produto cadastrado: o nome inteiro,
@@ -5920,8 +6023,13 @@ function variantesVoz(produto, palavrasUnicas){
     base.forEach((palavra, i) => {
       if (LIGACAO_VOZ.has(palavra) || DESCRICAO_VOZ.has(palavra)) return;
       if (!/^[a-z]+$/.test(palavra)) return;
+      /* "Ovo" sozinho também vale por "Pão com ovo", igual
+         "queijo" vale por "Pão de queijo" e "leite" por
+         "Café com leite": ele só ficava de fora por ter
+         três letras, e aí o item não marcava quando o
+         reconhecimento comia o "pão com". */
       if (i === 0 ? palavra.length >= 3 && palavrasUnicas.has(singularVoz(palavra))
-                  : palavra.length >= 4 && palavrasUnicas.has(singularVoz(palavra)))
+                  : (palavra.length >= 4 || palavra === 'ovo') && palavrasUnicas.has(singularVoz(palavra)))
         por([palavra], true);
     });
   }
@@ -5933,19 +6041,46 @@ function variantesVoz(produto, palavrasUnicas){
    palavrinha no meio); se não casar, as palavras do nome
    fora de ordem com só ligação no meio ("ovo no pão" vale
    por "Pão com ovo", quando não há produto "Ovo" sozinho). */
+/* Na mesma leitura da fala, a mesma posição é testada
+   várias vezes (nome do cliente, produto, correção).
+   Guardar o resultado por posição evita refazer a busca
+   em todos os produtos a cada teste — a correção que ela
+   fala no fim da frase aparece na lista sem espera. */
+const cacheCasarProdutoVoz = new WeakMap();
 function casarProdutoVoz(tokens, inicio, buscadores){
+  let memoria = cacheCasarProdutoVoz.get(tokens);
+  if (!memoria || memoria.buscadores !== buscadores){
+    memoria = {buscadores, porPosicao: new Map()};
+    cacheCasarProdutoVoz.set(tokens, memoria);
+  }
+  if (memoria.porPosicao.has(inicio)) return memoria.porPosicao.get(inicio);
+  const casou = casarProdutoVozDireto(tokens, inicio, buscadores);
+  memoria.porPosicao.set(inicio, casou);
+  return casou;
+}
+function casarProdutoVozDireto(tokens, inicio, buscadores){
   if (inicio >= tokens.length) return null;
   /* Palavra comum da fala dela só casa exata; o resto pode
-     vir ouvido errado e é corrigido pela semelhança. */
-  const casaPalavra = (falada, doProduto) =>
-    falada === doProduto || (!FALA_COMUM_VOZ.has(falada) && igualPalavraVoz(falada, doProduto));
+     vir ouvido errado e é corrigido pela semelhança.
+     Ouvida errada do "ovo" ("novo", "ou", "ouvo"…) só vale
+     colada depois do "com" falado no nome inteiro — "pão
+     com novo" é pão com ovo, mas "pão novo", "pão ou
+     misto" e "novo" solto não são item nenhum. */
+  const casaPalavra = (falada, doProduto, aliasOvoVale) =>
+    falada === doProduto || igualLigacaoVoz(falada, doProduto) ||
+    (!FALA_COMUM_VOZ.has(falada) &&
+      igualPalavraVoz(falada, doProduto) &&
+      (aliasOvoVale || !(singularVoz(doProduto) === 'ovo' &&
+        OVO_OUVIDO_ERRADO_VOZ.has(falada))));
   let melhor = null;
   for (const b of buscadores){
     for (const variante of b.variantes){
       let p = inicio, v = 0, pulos = 0, ok = true, qualidade = 0;
       while (v < variante.tokens.length){
         if (p >= tokens.length) { ok = false; break; }
-        if (casaPalavra(tokens[p], variante.tokens[v])){
+        if (casaPalavra(tokens[p], variante.tokens[v],
+            variante.tokens[v - 1] === 'com' &&
+            ['com','como','con','cum','co'].includes(tokens[p - 1]))){
           qualidade += tokens[p] === variante.tokens[v] ? 2 : 1;
           p++; v++; continue;
         }
@@ -6007,6 +6142,70 @@ function casarProdutoVoz(tokens, inicio, buscadores){
   return melhor;
 }
 
+/* Item ainda saindo da boca dela, no fim da fala:
+   "pão com", "café com lei", "dois pão de" — se só um
+   produto cadastrado começa desse jeito, marca na hora,
+   sem esperar ela terminar a palavra nem o reconhecimento
+   fechar o trecho. Começo de dois produtos ("pão" com
+   pão com ovo e pão de queijo no cadastro) não marca:
+   espera a palavra seguinte decidir. */
+function casarProdutoParcialVoz(tokens, inicio, buscadores){
+  const resto = tokens.length - inicio;
+  if (resto < 1 || resto > 6) return null;
+  if (resto === 1){
+    /* Última palavra ainda cortada ("esfo", "mis",
+       "refri", "quei") ou começo de nome comprido: se só
+       um produto cadastrado pode ser ela, marca na hora.
+       Palavra comum dela, número e pagamento não marcam,
+       e começo de dois produtos espera ela decidir. */
+    const falada = tokens[inicio];
+    if (falada.length < 3 || NUMEROS_VOZ[falada] != null ||
+        pagamentoDaPalavraVoz(falada)) return null;
+    /* Começo cortado que é palavra dela ("que", "sal")
+       não marca; palavra inteira do nome marca mesmo
+       sendo comida comum ("mel" de "Bolo de mel"). */
+    const comum = FALA_COMUM_VOZ.has(falada) || NAO_NOME_VOZ.has(falada);
+    let unico = null;
+    for (const b of buscadores){
+      if (!b.conteudo.some(w => falada === w ||
+          (!comum && ((w.length > falada.length && w.startsWith(falada)) ||
+           igualPalavraVoz(falada, w))))) continue;
+      if (unico && unico.produto.id !== b.produto.id) return null;
+      unico = {produto: b.produto, tamanho: 1,
+        palavras: b.conteudo.length, parcial: true};
+    }
+    return unico;
+  }
+  let achado = null;
+  for (const b of buscadores){
+    for (const variante of b.variantes){
+      if (variante.curta || variante.tokens.length < resto) continue;
+      let ok = true;
+      for (let k = 0; k < resto; k++){
+        const falada = tokens[inicio + k], certa = variante.tokens[k];
+        /* Ouvida errada do "ovo" no fim da fala só marca
+           colada depois do "com": "pão com ou" marca na
+           hora, "pão ou" ainda é hesitação e espera. */
+        if (singularVoz(certa) === 'ovo' &&
+            OVO_OUVIDO_ERRADO_VOZ.has(falada) &&
+            !['com','como','con','cum','co'].includes(tokens[inicio + k - 1])) { ok = false; break; }
+        if (k < resto - 1){
+          if (falada !== certa && !igualLigacaoVoz(falada, certa) &&
+              !igualPalavraVoz(falada, certa)) { ok = false; break; }
+        } else if (falada !== certa && !igualLigacaoVoz(falada, certa) &&
+            !(falada.length >= 2 && certa.startsWith(falada)) &&
+            !igualPalavraVoz(falada, certa)) { ok = false; break; }
+      }
+      if (!ok) continue;
+      if (achado && achado.produto.id !== b.produto.id) return null;
+      achado = {produto: b.produto, tamanho: resto,
+        palavras: variante.tokens.length, parcial: true};
+      break;
+    }
+  }
+  return achado;
+}
+
 /* O que veio logo antes muda o sentido? "tira o salgado"
    remove, "sem salgado" e "não coloca salgado" não põem. */
 function negacaoVoz(tokens, inicio){
@@ -6023,6 +6222,17 @@ function negacaoVoz(tokens, inicio){
       (meio.includes(ultimo) || NUMEROS_VOZ[ultimo] != null || /^\d+$/.test(ultimo || ''))) return 'remover';
   if (REMOVER_VOZ.has(antepenultimo) && meio.includes(penultimo) &&
       (NUMEROS_VOZ[ultimo] != null || /^\d+$/.test(ultimo || ''))) return 'remover';
+  /* "diminui 1 misto" tira um; "diminui o misto" sem
+     quantidade tira um também — nunca soma. "Diminui pra
+     dois mistos" é quantidade nova e não cai aqui: quem
+     manda é a correção do número. */
+  const reduzirVoz = ['diminui','diminuir','reduz','reduzir','baixa','baixar'];
+  if (reduzirVoz.includes(penultimo) &&
+      (NUMEROS_VOZ[ultimo] != null || /^\d+$/.test(ultimo || ''))) return 'remover';
+  if (reduzirVoz.includes(antepenultimo) && meio.includes(penultimo) &&
+      (NUMEROS_VOZ[ultimo] != null || /^\d+$/.test(ultimo || ''))) return 'remover';
+  if (reduzirVoz.includes(ultimo)) return 'reduzir';
+  if (reduzirVoz.includes(penultimo) && meio.includes(ultimo)) return 'reduzir';
   if (ultimo === 'sem') return 'sem';
   if (penultimo === 'sem' && meio.includes(ultimo)) return 'sem';
   /* "não era pão de queijo, era misto": o item citado sai
@@ -6062,7 +6272,8 @@ function expandirFalaRapidaVoz(tokens, originais, buscadores){
       ...DESCRICAO_VOZ, ...LIGACAO_VOZ, ...Object.keys(NUMEROS_VOZ),
       ...Object.keys(PAGAMENTOS_VOZ),
       'e', 'a', 'o', 'pra', 'para', 'pro', 'no', 'na', 'em', 'sem', 'nome',
-      'cliente', 'pagamento', 'coloca', 'coloque', 'bota', 'bote', 'manda',
+      'cliente', 'pagamento', 'adicione', 'adiciona', 'adicionar',
+      'coloca', 'coloque', 'colocar', 'bota', 'bote', 'manda',
       'mande', 'traz', 'traga', 'anota', 'quero', 'queria', 'vai', 'ser',
       'paga', 'pagar', 'por', 'favor', 'ai', 'la', 'entao', 'agora',
       'rapidinho', 'bem', 'muito', 'mais', 'outro', 'outra', 'duzia',
@@ -6074,17 +6285,40 @@ function expandirFalaRapidaVoz(tokens, originais, buscadores){
         vocab.add(t); vocab.add(pluralVoz(t)); vocab.add(singularVoz(t));
       }));
     });
+    /* Ouvida errada do "ovo" colada falando rápido também
+       separa: "paocomouvo" e "paocomnovo" viram pão com
+       ovo, se o ovo está no cadastro. */
+    if (palavrasProduto.includes('ovo'))
+      OVO_OUVIDO_ERRADO_VOZ.forEach(t => vocab.add(t));
     /* Pedaço ouvido errado só corrige pra palavra do pedido:
        produto cadastrado, ligação, pagamento ou número. */
     const corrigiveis = Array.from(new Set([...palavrasProduto, ...LIGACAO_VOZ,
       'pix', 'debito', 'credito', 'dinheiro', 'especie', 'cartao',
       ...Object.keys(NUMEROS_VOZ)]));
-    cacheExpansaoVoz = {buscadores, vocab, palavrasProduto, corrigiveis};
+    cacheExpansaoVoz = {buscadores, vocab, palavrasProduto, corrigiveis,
+      segmentos: new Map(), produtoSolto: new Map()};
   }
-  const {vocab, palavrasProduto, corrigiveis} = cacheExpansaoVoz;
+  const {vocab, palavrasProduto, corrigiveis, segmentos, produtoSolto} = cacheExpansaoVoz;
   const conhecida = t => vocab.has(t) || NAO_NOME_VOZ.has(t) ||
     FALA_COMUM_VOZ.has(t) || /^\d/.test(t);
+  /* Palavra colada já separada uma vez não é separada de
+     novo a cada trecho ouvido: a fala inteira é relida
+     enquanto ela fala, e refazer essa conta era espera. */
   const segmentar = palavra => {
+    if (segmentos.has(palavra)) return segmentos.get(palavra);
+    const pecas = segmentarDireto(palavra);
+    if (segmentos.size > 2000) segmentos.clear();
+    segmentos.set(palavra, pecas);
+    return pecas;
+  };
+  const ehProdutoSolto = t => {
+    if (produtoSolto.has(t)) return produtoSolto.get(t);
+    const eh = palavrasProduto.some(w => igualPalavraVoz(t, w));
+    if (produtoSolto.size > 2000) produtoSolto.clear();
+    produtoSolto.set(t, eh);
+    return eh;
+  };
+  const segmentarDireto = palavra => {
     const n = palavra.length;
     const melhor = new Array(n + 1).fill(null);
     melhor[0] = {nota: 0, pecas: []};
@@ -6120,7 +6354,7 @@ function expandirFalaRapidaVoz(tokens, originais, buscadores){
   tokens.forEach((t, idx) => {
     let pecas = null;
     if (t.length >= 4 && t.length <= 40 && !conhecida(t) &&
-        !palavrasProduto.some(w => igualPalavraVoz(t, w)) &&
+        !ehProdutoSolto(t) &&
         !pagamentoDaPalavraVoz(t)){
       pecas = segmentar(t);
       if (!pecas && t.length >= 7){
@@ -6181,14 +6415,46 @@ function extrairClienteVoz(tokens, originais, buscadores){
   const palavrasProduto = cachePalavrasClienteVoz.palavras;
   const capitalizada = i => /^[A-ZÀ-ÖØ-Þ]/.test(originais[i] || '') &&
     (/[a-zà-öø-ÿ]/.test((originais[i] || '').slice(1)) || (originais[i] || '').length >= 3);
+  /* A mesma posição é testada em várias passadas da busca
+     do nome: guardar a resposta evita refazer o teste —
+     inclusive a busca de produto — a cada passada. */
+  const cacheCandidato = new Map();
   const candidato = i => {
+    if (cacheCandidato.has(i)) return cacheCandidato.get(i);
+    const vale = candidatoDireto(i);
+    cacheCandidato.set(i, vale);
+    return vale;
+  };
+  const candidatoDireto = i => {
     const t = tokens[i];
     if (!t || !/^[a-z]{2,}$/.test(t)) return false;
     if (NAO_NOME_VOZ.has(t) || FALA_COMUM_VOZ.has(t) || DESCRICAO_VOZ.has(t) ||
         LIGACAO_VOZ.has(t) || PULO_INTERNO_VOZ.has(t)) return false;
     if (NUMEROS_VOZ[t] != null || PAGAMENTOS_VOZ[t] || pagamentoDaPalavraVoz(t)) return false;
+    /* Ouvida errada do Pix ("pizza Mix") não é nome de
+       cliente: "Mix" com maiúscula ia pro balão como
+       cliente em vez de pagamento. */
+    if (typeof PAGAMENTO_OUVIDO_ESCRITA_VOZ !== 'undefined' &&
+        PAGAMENTO_OUVIDO_ESCRITA_VOZ[t]) return false;
+    /* "misto debi" é pagamento ainda falando, não cliente "Debi". */
+    if (i > 0 && prefixoPagamentoVoz(t)) return false;
     if (palavrasProduto.has(t) || palavrasProduto.has(singularVoz(t)) ||
         palavrasProduto.has(pluralVoz(t))) return false;
+    /* Palavra cortada ou ouvida errada do produto ("lei"
+       de leite, "ouvi" de ovo, "leitinho") é item ainda
+       falando, não nome de cliente no balão. */
+    /* Ligação do nome ("de", "des", "com") não barra nome:
+       "Deb, dois mistos, pix" é cliente, não pedaço do
+       "Pão de queijo" cadastrado. */
+    if (t.length >= 3 && Array.from(palavrasProduto).some(w =>
+        !LIGACAO_VOZ.has(w) && !LIGACAO_VOZ.has(w.replace(/s$/, '')) &&
+        ((w.length > t.length && w.startsWith(t)) ||
+        igualPalavraVoz(t, w)))) return false;
+    /* Ouvida errada do "ovo" depois do "com" não é nome de
+       cliente: "pão com ouvo" não pode ir pro balão com
+       cliente "Ouvo". */
+    if (palavrasProduto.has('ovo') && OVO_OUVIDO_ERRADO_VOZ.has(t) &&
+        ['com','como','con','cum','co'].includes(tokens[i - 1])) return false;
     if (casarProdutoVoz(tokens, i, buscadores)) return false;
     return true;
   };
@@ -6294,11 +6560,17 @@ function extrairClienteVoz(tokens, originais, buscadores){
 /* Jeitos de falar cada produto, montados uma vez por
    cadastro: remontar a cada trecho ouvido pesava no
    celular e travava a fala com três produtos. */
-let cacheBuscadoresVoz = {assinatura: '', buscadores: null};
+let cacheBuscadoresVoz = {assinatura: '', buscadores: null, produtos: null};
 function buscadoresVoz(){
-  const assinatura = products.map(p => p.id + ':' + p.nome + ':' + p.preco).join('|');
-  if (cacheBuscadoresVoz.assinatura === assinatura && cacheBuscadoresVoz.buscadores)
+  /* Cadastro trocado inteiro a cada atualização: se é a
+     mesma lista de antes, nem remontar a assinatura. */
+  if (cacheBuscadoresVoz.produtos === products && cacheBuscadoresVoz.buscadores)
     return cacheBuscadoresVoz.buscadores;
+  const assinatura = products.map(p => p.id + ':' + p.nome + ':' + p.preco).join('|');
+  if (cacheBuscadoresVoz.assinatura === assinatura && cacheBuscadoresVoz.buscadores){
+    cacheBuscadoresVoz.produtos = products;
+    return cacheBuscadoresVoz.buscadores;
+  }
   const contagemPalavras = {};
   products.forEach(p => {
     const vistas = new Set(normalizarVoz(p.nome).split(' ')
@@ -6312,448 +6584,894 @@ function buscadoresVoz(){
     conteudo: Array.from(new Set(normalizarVoz(p.nome).split(' ')
       .filter(t => t && !LIGACAO_VOZ.has(t) && /^[a-z]+$/.test(t))))
   }));
-  cacheBuscadoresVoz = {assinatura, buscadores};
+  cacheBuscadoresVoz = {assinatura, buscadores, produtos: products};
   return buscadores;
 }
 
-/* Lê a fala livre e pesca só o que importa: o nome do
-   cliente, os produtos cadastrados (com quantidade) e o
-   pagamento. Qualquer outra palavra — "coloque", "por
-   favor", "aí pra ela", "como pagamento", o que for — é
-   ignorada em silêncio, sem aviso. Nada fora do cadastro
+/* Lê a fala no script ordenado: número primeiro, depois
+   o produto cadastrado, pagamento sozinho por último.
+   Fora dessa ordem, não marca. Nada fora do cadastro
    entra no pedido. */
+/* Enquanto ela fala, o reconhecimento entrega a mesma
+   fala várias vezes (trecho repetido, fechamento igual ao
+   parcial, alternativas iguais): fala já lida devolve a
+   leitura guardada na hora, sem reler tudo de novo. */
+let cacheLeituraVoz = {buscadores: null, leituras: new Map()};
 function interpretarFala(texto){
+  const buscadores = buscadoresVoz();
+  if (cacheLeituraVoz.buscadores !== buscadores)
+    cacheLeituraVoz = {buscadores, leituras: new Map()};
+  const chave = String(texto || '');
+  const guardada = cacheLeituraVoz.leituras.get(chave);
+  if (guardada) return guardada;
+  const leitura = interpretarFalaDireta(texto);
+  if (cacheLeituraVoz.leituras.size > 120) cacheLeituraVoz.leituras.clear();
+  cacheLeituraVoz.leituras.set(chave, leitura);
+  return leitura;
+}
+function interpretarFalaDireta(texto){
+  /* Script ordenado, sempre na mesma ordem:
+       [adicione/coloque] NÚMERO PRODUTO, repete pra cada
+       item, e por último o PAGAMENTO sozinho.
+     Ex.: "adicione 2 misto, coloque 3 esfoliante, débito".
+     A fala segue essa ordem, mas uma palavra cortada ou
+     ouvida errada não pode zerar o pedido: número ouvido
+     errado ("pois", "traz", "quadro") é corrigido,
+     palavra no meio do número e do produto não cancela
+     o item, produto com o número cortado pelo microfone
+     marca com 1, e item falado depois do pagamento
+     ainda entra sem perder o pagamento. Pagamento só
+     marca depois de item, e outro pagamento sozinho
+     depois troca o anterior ("pix, débito" fica débito).
+     Ouvida errada do produto/pagamento continua corrigida
+     contra o cadastro ("2 pão com boi, pix" marca certo),
+     e item ainda saindo no fim da fala marca na hora. */
+  texto = String(texto || '').replace(/\d+[.,]\d+/g, ' ');
   let tokens = normalizarVoz(texto).split(' ').filter(Boolean);
-  /* Palavras como ela falou, com acento e maiúscula, na
-     mesma ordem: é daí que sai o nome do cliente escrito
-     do jeito certo no balão. */
   let originais = String(texto || '').replace(/&/g, ' e ')
     .split(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+/).filter(Boolean);
   if (originais.length !== tokens.length) originais = tokens;
   const buscadores = buscadoresVoz();
 
   /* Fala rápida e embolada: separa palavra colada
-     ("paocomovo", "nopix") antes de pescar nome, produto
-     e pagamento. */
+     ("paocomovo", "nopix") antes de ler o script. */
   const expandida = expandirFalaRapidaVoz(tokens, originais, buscadores);
   tokens = expandida.tokens;
   originais = expandida.originais;
 
-  /* Nome do cliente citado na fala, qualquer nome: as
-     palavras dele saem da leitura de produto/pagamento. */
-  const clienteVoz = extrairClienteVoz(tokens, originais, buscadores);
-  const nomeIndices = clienteVoz ? clienteVoz.indices : new Set();
-
-  const achados = new Map();
-  let pagamentoVoz = null; /* último pagamento falado manda (correção vale) */
-  let qtdPendente = null;
-  let qtdCorrecao = false; /* quantidade pendente troca a antiga, não soma */
-  let correcaoArmada = false; /* correção falada esperando o número seguinte */
-  let ultimoProduto = null; /* último produto citado: alvo da correção sem nome */
-  let ultimoItem = null; /* pra "café com leite, dois" valer 2 */
-  let trocaPendenteQtd = null; /* qtd do item trocado ("não era X, era Y") */
-
-  /* Produto logo adiante, com as palavras dela no meio:
-     "dois daquele pão com ovo", "meia dúzia de pão de
-     queijo". Se vier "e", outro número ou pagamento antes,
-     o número não era quantidade desse item. */
-  const produtoAdiante = de => {
-    for (let j = de; j < Math.min(tokens.length, de + 4); j++){
-      const t = tokens[j];
-      /* Produto antes do bloqueio de pagamento: "uma pizza"
-         é quantidade do item, mesmo "pizza" podendo ser o
-         Pix ouvido errado em outro contexto. */
-      if (casarProdutoVoz(tokens, j, buscadores)) return j;
-      if (t === 'e' || NUMEROS_VOZ[t] != null || /^\d/.test(t) || pagamentoDaPalavraVoz(t)) return -1;
+  /* Número colado no produto ("2misto") separa em
+     número + produto, na ordem do script. */
+  const tokensSep = [], originaisSep = [];
+  tokens.forEach((t, idx) => {
+    const colado = t.match(/^(\d+)([a-z]{2,})$/) ||
+      t.match(/^[a-z]+(\d+)([a-z]{2,})$/) ||
+      t.match(/^[a-z]+(\d+)$/);
+    if (colado){
+      tokensSep.push(colado[1]);
+      originaisSep.push(colado[1]);
+      if (colado[2]){
+        tokensSep.push(colado[2]);
+        originaisSep.push(originais[idx]);
+      }
+    } else {
+      tokensSep.push(t);
+      originaisSep.push(originais[idx]);
     }
-    return -1;
-  };
+  });
+  tokens = tokensSep;
+  originais = originaisSep;
+
   const numeroDaPalavra = t => {
+    if (!t) return null;
     const comX = t.match(/^(\d+)x$/);
     if (comX) return parseInt(comX[1], 10);
     if (/^\d+$/.test(t)) return parseInt(t, 10);
-    return NUMEROS_VOZ[t];
+    return NUMEROS_VOZ[t] != null ? NUMEROS_VOZ[t] : null;
   };
 
-  /* Jeitos de corrigir a quantidade falando, pra qualquer
-     produto: "só um", "um só", "somente/apenas dois", "só
-     quero um", "na verdade é um", "quer dizer um",
-     "corrige pra um", "deixa/fica/muda/troca um",
-     "diminui/baixa/aumenta pra um". Sem um desses jeitos,
-     número novo soma como sempre — corrigir é ela dizer
-     que é só aquilo. */
-  const gatilhoCorrecaoQtd = pos => {
-    const antes = tokens.slice(Math.max(0, pos - 3), pos);
-    const ultimo = antes[antes.length - 1];
-    const penultimo = antes[antes.length - 2];
-    if (['so', 'somente', 'apenas'].includes(ultimo)) return true;
-    if (['so', 'somente', 'apenas', 'mesmo', 'chega', 'basta'].includes(tokens[pos + 1])) return true;
-    if (tokens[pos + 1] === 'ta' && tokens[pos + 2] === 'bom') return true;
-    if (['espera', 'pera', 'perai', 'melhor', 'alias', 'ops', 'opa'].includes(ultimo)) return true;
-    /* "não é quatro, é um": o número depois do "não é
-       <outro número>" é a quantidade certa. */
-    for (let k = pos - 1; k >= Math.max(0, pos - 4); k--){
-      if (tokens[k] === 'nao') return true;
-      if (tokens[k] !== 'e' && tokens[k] !== 'eh' && numeroDaPalavra(tokens[k]) == null) break;
+  /* Nome do cliente do jeito que ela falar: antes dos
+     itens ("Julia, café com leite, Pix"), depois de
+     "pra/da/do" ("dois mistos pra Lana, débito") ou
+     colado no pedido. Sem número falado o nome também
+     entra — descartar nome sem número fazia o balão
+     sair sem o cliente que ela citou. */
+  const clienteVoz = extrairClienteVoz(tokens, originais, buscadores);
+  const nomeIndices = clienteVoz ? clienteVoz.indices : new Set();
+
+  /* Pagamento começando na posição dada: nome certo ou
+     ouvido errado, "cartão de débito/crédito", quebrado
+     em duas palavras ("de bito") e ainda saindo no fim
+     da fala ("deb" já marca, sem esperar fechar). */
+  const pagamentoNaPosicao = pos => {
+    const t = tokens[pos];
+    if (!t) return null;
+    if (t === 'cartao'){
+      if (tokens[pos + 1] === 'de' &&
+          (tokens[pos + 2] === 'debito' || tokens[pos + 2] === 'credito'))
+        return {pagamento: tokens[pos + 2], tamanho: 3};
+      return {pagamento: 'credito', tamanho: 1};
     }
-    /* "corrige o pão de queijo pra um", "deixa o misto em
-       dois": verbo de correção antes do produto e o número
-       depois do pra/em é a quantidade nova. */
-    if (['pra', 'para', 'pro', 'em'].includes(ultimo) &&
-        tokens.slice(Math.max(0, pos - 6), pos - 1)
-          .some(t => ['corrige','corrigindo','correcao','deixa','fica','muda','troca'].includes(t)))
-      return true;
-    for (let k = antes.length - 1; k >= 0; k--){
-      if (['so', 'somente', 'apenas'].includes(antes[k])) return true;
-      if (!['quero', 'queria', 'e', 'vai', 'ser', 'deixa', 'fica', 'coloca', 'bota', 'manda', 'poe', 'mesmo', 'ta'].includes(antes[k])) break;
+    const direto = pagamentoDaPalavraVoz(t);
+    if (direto) return {pagamento: direto, tamanho: 1};
+    if (t.length <= 3 && tokens[pos + 1]){
+      const junto = pagamentoDaPalavraVoz(t + tokens[pos + 1]);
+      if (junto) return {pagamento: junto, tamanho: 2};
     }
-    if (['deixa', 'fica', 'muda', 'troca', 'corrige', 'corrigindo'].includes(ultimo)) return true;
-    if (['pra', 'para', 'em', 'pro'].includes(ultimo) &&
-        ['deixa', 'fica', 'muda', 'troca', 'diminui', 'reduz', 'baixa', 'aumenta', 'sobe', 'corrige', 'corrigindo'].includes(penultimo)) return true;
-    const frase = antes.join(' ');
-    return /(^| )(na verdade|quer dizer|correcao)( e| pra| para| em| pro)?$/.test(frase);
+    if (pos === tokens.length - 1){
+      const prefixo = prefixoPagamentoVoz(t);
+      if (prefixo) return {pagamento: prefixo, tamanho: 1};
+    }
+    return null;
   };
 
-  /* O contexto diz que é pagamento, não item: "coloque
-     pizza como pagamento", "pagamento pizza", "vai ser
-     pizza", "paga no pizza", "aceita pizza?". Sem esse
-     contexto, pizza cadastrada continua sendo o produto. */
-  const contextoPagamentoVoz = pos => {
-    const antes = tokens.slice(Math.max(0, pos - 3), pos);
-    const depois = tokens.slice(pos + 1, pos + 4);
-    const falaPagamento = ['pagamento', 'paga', 'pagar', 'pago', 'pagando', 'pague', 'pagou'];
-    if (antes.some(t => falaPagamento.includes(t) || t === 'forma')) return true;
-    if (depois.some(t => falaPagamento.includes(t))) return true;
-    const colada = tokens[pos - 1];
-    if (['no', 'pelo', 'pela', 'via', 'ser', 'seria', 'foi', 'aceita', 'recebe'].includes(colada)) return true;
-    if ((colada === 'na' || colada === 'em') &&
-        (!depois.length || ['por', 'favor', 'ta', 'ok', 'viu', 'ne', 'ai', 'mesmo', 'so'].includes(depois[0])))
-      return true;
-    return false;
-  };
+  /* Palavrinha que pode vir entre o número e o produto
+     sem quebrar o script: "2 de misto", "2 daquele
+     pão com ovo". Qualquer outra palavra no meio cancela
+     o número — produto tem que vir logo depois dele. */
+  const ENTRE_NUMERO_PRODUTO_VOZ = new Set(['de','do','da','dos','das',
+    'o','a','os','as','esse','essa','este','esta','aquele','aquela',
+    'desse','dessa','deste','desta','daquele','daquela',
+    'e','ai','ne','ta','ok','uns','umas','tipo','assim','so','mesmo',
+    'bem','muito','por','favor', ...VERBOS_SCRIPT_VOZ]);
 
-  const registrarPagamento = (palavra, pagamento, pos) => {
-    /* Negação do pagamento é só colada nele ("sem pix",
-       "não coloca pix"): "sem salgado, dinheiro" e "tira o
-       misto, pix" o pagamento vale normal. */
-    const antes = tokens.slice(Math.max(0, pos - 2), pos);
-    /* "pix, não, débito" é correção do pagamento já falado,
-       não negação: o último pagamento manda. Negação de
-       verdade é "sem pix" / "não coloca pix". */
-    const correcaoPagamento = antes[antes.length - 1] === 'nao' && !!pagamentoVoz;
-    const negado = !correcaoPagamento &&
-      (antes[antes.length - 1] === 'sem' || antes[antes.length - 1] === 'nao' ||
-      (antes[antes.length - 2] === 'sem' && ['o', 'a', 'os', 'as', 'esse', 'essa'].includes(antes[antes.length - 1])) ||
-      (antes[antes.length - 2] === 'nao' &&
-        ['coloca', 'coloque', 'bota', 'bote', 'poe', 'quero', 'queria', 'manda', 'traz', 'e'].includes(antes[antes.length - 1])));
-    if (!negado){
-      if (palavra === 'cartao' || pagamento === 'credito' && quaseIgualVoz(palavra, 'cartao')){
-        /* "cartão de débito/crédito" ou "débito no cartão":
-           quem manda é a palavra débito/crédito perto —
-           mesmo ouvida errada ("debto no cartão"); cartão
-           sozinho ("no cartão", "passa o cartão") é Crédito. */
-        const perto = tokens.slice(Math.max(0, pos - 3), pos + 4);
-        const manda = perto.some(t => {
-          const pg = pagamentoDaPalavraVoz(t);
-          return pg === 'debito' || (pg === 'credito' && t !== 'cartao' && !quaseIgualVoz(t, 'cartao'));
-        });
-        if (!manda) pagamentoVoz = 'credito';
-      } else {
-        pagamentoVoz = pagamento;
+  /* Número ouvido errado na posição do número do script:
+     vale se o produto cadastrado vem logo depois (com no
+     máximo uma palavrinha no meio). "Traz", "do" e "des"
+     também são palavra comum, então só valem logo depois
+     do verbo do script: "coloque traz esfoliante" é três,
+     mas "traz um misto" continua sendo trazer um misto. */
+  const numeroOuvidoErradoVoz = pos => {
+    const ouvido = NUMEROS_OUVIDOS_VOZ[tokens[pos]];
+    if (ouvido == null) return null;
+    if (['traz','do','des'].includes(tokens[pos])){
+      let verboAntes = false;
+      for (let k = pos - 1; k >= Math.max(0, pos - 2); k--){
+        if (VERBOS_SCRIPT_VOZ.has(tokens[k])) { verboAntes = true; break; }
+        if (!['e','ai','ne','ta','ok'].includes(tokens[k])) break;
       }
+      if (!verboAntes) return null;
     }
-    qtdPendente = null;
-    qtdCorrecao = false;
-    correcaoArmada = false;
-    ultimoItem = null;
-    /* ultimoProduto fica: "pix, só um" ainda corrige o item. */
+    const produtoDepois = casarProdutoVoz(tokens, pos + 1, buscadores) ||
+      (ENTRE_NUMERO_PRODUTO_VOZ.has(tokens[pos + 1]) &&
+       casarProdutoVoz(tokens, pos + 2, buscadores));
+    return produtoDepois ? ouvido : null;
   };
 
-  /* Correção de quantidade sem repetir o produto depois do
-     número: o alvo é o produto nomeado colado antes dele
-     ("corrige o misto pra um" corrige o misto, mesmo com
-     café citado depois dele na fala); sem nome colado, é o
-     último produto citado ("só um" corrige o último). */
-  const alvoCorrecaoQtd = pos => {
-    for (let k = pos - 1; k >= Math.max(0, pos - 6); k--){
-      const casou = casarProdutoVoz(tokens, k, buscadores);
-      if (!casou || k + casou.tamanho > pos) continue;
-      const entre = tokens.slice(k + casou.tamanho, pos);
-      if (entre.every(t => ['pra','para','pro','em','e','so'].includes(t)))
-        return casou.produto.id;
-    }
-    return ultimoProduto;
+  const achados = new Map();
+  let pagamentoVoz = null;
+  let qtdPendente = null; /* número falado, esperando o produto logo depois */
+  let pulosNumero = 0; /* palavra embolada entre o número e o produto */
+  let scriptFechou = false; /* pagamento falado: só troca de pagamento ou item novo */
+  let ultimoItemVoz = null; /* último item citado, pra correção falada */
+  const somarItemVoz = (id, q) => {
+    achados.set(id, Math.min(99, (achados.get(id) || 0) + q));
+    ultimoItemVoz = id;
   };
+  const definirItemVoz = (id, q) => {
+    if (q > 0) achados.set(id, Math.min(99, q));
+    else achados.delete(id);
+    ultimoItemVoz = id;
+  };
+  /* Quantidade falada depois do produto, no fim da fala
+     ou antes do pagamento: "misto dois, Pix" é 2× Misto.
+     Com outro produto depois do número, o número é do
+     produto seguinte (script número+produto) e não vale
+     aqui. */
+  const qtdDepoisProdutoVoz = posFim => {
+    /* "Outro" depois do item é mais um, não quantidade 1:
+       quem soma é a correção falada acima. */
+    if (['outro','outra'].includes(tokens[posFim])) return null;
+    const n = numeroDaPalavra(tokens[posFim]);
+    if (n == null || n <= 0) return null;
+    const depois = posFim + 1;
+    if (depois >= tokens.length || pagamentoNaPosicao(depois) ||
+        ['e','ta','ok','viu','ne','por','favor'].includes(tokens[depois]))
+      return n;
+    return null;
+  };
+  const fimOuPagamentoVoz = pos =>
+    pos >= tokens.length || !!pagamentoNaPosicao(pos) ||
+    ['e','ta','ok','viu','ne','por','favor'].includes(tokens[pos]);
 
   let i = 0;
   while (i < tokens.length){
-    if (nomeIndices.has(i)) { i++; continue; } /* palavra do nome do cliente */
+    if (nomeIndices.has(i)) { i++; continue; }
     const t = tokens[i];
-    if (t === 'meia' && (tokens[i + 1] === 'duzia' || tokens[i + 1] === 'duzias')){
-      const j = produtoAdiante(i + 2);
-      if (j >= 0) { qtdPendente = 6; qtdCorrecao = correcaoArmada || gatilhoCorrecaoQtd(i); i = j; } else i += 2;
-      correcaoArmada = false;
-      continue;
-    }
-    const num = numeroDaPalavra(t);
-    if (num != null && num > 0){
-      /* Correção de quantidade falando, pra qualquer
-         produto: "2 esfoliante, eu quero só um" troca o 2
-         pelo 1, em vez de somar. Vale citando o produto de
-         novo ("só um esfoliante") ou sem citar, corrigindo
-         o último produto falado. "Outro" é soma, não correção. */
-      const corrige = t !== 'outro' && t !== 'outra' &&
-        (correcaoArmada || gatilhoCorrecaoQtd(i));
-      correcaoArmada = false;
-      if (tokens[i + 1] === 'duzia' || tokens[i + 1] === 'duzias'){
-        const j = produtoAdiante(i + 2);
-        if (j >= 0) { qtdPendente = Math.min(99, num * 12); qtdCorrecao = corrige; i = j; } else i += 2;
-        continue;
+
+    /* Correção falada na hora, pra qualquer produto:
+       "2 esfoliante, eu quero só um" deixa 1; "2 misto,
+       não, só um misto" deixa 1× Misto; "mais dois" e
+       "outro" no fim somam no último item citado. Sem
+       isso a correção virava item a mais no balão. */
+    if (achados.size && ultimoItemVoz && !qtdPendente){
+      if (['so','somente','apenas'].includes(t)){
+        const n = numeroDaPalavra(tokens[i + 1]);
+        if (n != null && n > 0){
+          const desloc = ['de','do','da'].includes(tokens[i + 2]) ? 3 : 2;
+          const casouDepois = casarProdutoVoz(tokens, i + desloc, buscadores);
+          if (casouDepois && achados.has(casouDepois.produto.id)){
+            definirItemVoz(casouDepois.produto.id, n);
+            i += desloc + casouDepois.tamanho;
+            continue;
+          }
+          if (!casouDepois && fimOuPagamentoVoz(i + 2)){
+            definirItemVoz(ultimoItemVoz, n);
+            i += 2;
+            continue;
+          }
+        }
       }
-      /* Número repetido colado é ela falando a mesma
-         quantidade de outro jeito ("só um 1", "dois 2"):
-         vale uma vez só, e a correção passa pro número
-         seguinte, que é quem acha o produto. */
-      if (tokens[i + 1] && numeroDaPalavra(tokens[i + 1]) != null &&
-          !(ultimoItem && i === ultimoItem.fim)){
-        correcaoArmada = corrige;
-        i++;
-        continue;
-      }
-      const j = produtoAdiante(i + 1);
-      if (j >= 0) { qtdPendente = Math.min(99, num); qtdCorrecao = corrige; i = j; continue; }
-      /* Número sem produto depois dele ainda corrige falando,
-         pra qualquer produto: "tira três" diminui, "mais um"
-         e "aumenta um" somam, "só um" troca a quantidade.
-         O alvo é o produto nomeado colado ou o último
-         citado. "Diminui pra dois" / "aumenta pra seis" é
-         quantidade nova (cai na correção), não soma. */
-      const alvo = alvoCorrecaoQtd(i);
-      const antesNum = tokens[i - 1];
-      const antesNum2 = tokens[i - 2];
-      if (alvo && achados.has(alvo)){
-        const atualAlvo = achados.get(alvo);
-        if (REMOVER_VOZ.has(antesNum) ||
-            (REMOVER_VOZ.has(antesNum2) && ['o','a','os','as','uns','umas'].includes(antesNum)) ||
-            ['diminui','reduz','baixa'].includes(antesNum)){
-          if (atualAlvo - num > 0) achados.set(alvo, atualAlvo - num);
-          else achados.delete(alvo);
-          if (!achados.has(alvo) && ultimoProduto === alvo) ultimoProduto = null;
-          ultimoItem = null;
-          i++;
+      if (t === 'mais'){
+        const n = numeroDaPalavra(tokens[i + 1]);
+        if (n != null && n > 0 &&
+            !casarProdutoVoz(tokens, i + 2, buscadores) &&
+            fimOuPagamentoVoz(i + 2)){
+          somarItemVoz(ultimoItemVoz, n);
+          i += 2;
           continue;
         }
-        if (antesNum === 'mais' || ['aumenta','sobe','acrescenta'].includes(antesNum)){
-          achados.set(alvo, Math.min(99, atualAlvo + num));
-          ultimoItem = null;
-          i++;
+        if (['outro','outra'].includes(tokens[i + 1]) &&
+            fimOuPagamentoVoz(i + 2)){
+          somarItemVoz(ultimoItemVoz, 1);
+          i += 2;
           continue;
         }
       }
-      /* Correção sem repetir o produto: "2 esfoliante, eu
-         quero só um" deixa 1 do produto corrigido. "Só um a
-         mais" é soma: entra mais um, não troca. */
-      const aMais = tokens[i + 1] === 'mais' ||
-        (tokens[i + 1] === 'a' && tokens[i + 2] === 'mais');
-      if (corrige && alvo && achados.has(alvo)){
-        achados.set(alvo, aMais
-          ? Math.min(99, achados.get(alvo) + num)
-          : Math.min(99, num));
-        ultimoItem = null;
+      if (['outro','outra'].includes(t) &&
+          !casarProdutoVoz(tokens, i + 1, buscadores) &&
+          fimOuPagamentoVoz(i + 1)){
+        somarItemVoz(ultimoItemVoz, 1);
         i++;
         continue;
       }
-      /* Número colado depois do produto é a quantidade dele:
-         "pão com ovo dois". "Outro" colado soma mais um. */
-      if (ultimoItem && i === ultimoItem.fim){
-        const atual = achados.get(ultimoItem.id) || 0;
-        if (t === 'outro' || t === 'outra') achados.set(ultimoItem.id, Math.min(99, atual + 1));
-        else if (ultimoItem.qtdPadrao) achados.set(ultimoItem.id, Math.min(99, atual - 1 + num));
-        ultimoItem = null;
-      }
-      i++; /* número sem produto perto é só jeito de falar */
-      continue;
     }
-    if (t === 'duzia' || t === 'duzias'){
-      const j = produtoAdiante(i + 1);
-      if (j >= 0) { qtdPendente = 12; qtdCorrecao = correcaoArmada || gatilhoCorrecaoQtd(i); i = j; } else i++;
-      correcaoArmada = false;
-      continue;
-    }
-    /* Troca de item falando, pra qualquer produto: "troca o
-       pão de queijo pelo misto", "muda o salgado pra
-       coxinha", "troca pelo misto" (troca o último citado).
-       A quantidade passa pro item certo. "Muda pra dois"
-       sem produto depois é correção de quantidade, não de
-       item, e segue o caminho normal. */
-    if (['troca','trocar','muda','mudar','substitui','substituir'].includes(t)){
-      let j = i + 1;
-      const pularArtigos = () => {
-        while (['o','a','os','as','esse','essa','um','uma'].includes(tokens[j])) j++;
-      };
-      pularArtigos();
-      let qtdTroca = null;
-      if (tokens[j] && numeroDaPalavra(tokens[j]) != null &&
-          casarProdutoVoz(tokens, j + 1, buscadores)){
-        qtdTroca = numeroDaPalavra(tokens[j]); j++;
-      }
-      let deProduto = casarProdutoVoz(tokens, j, buscadores);
-      if (deProduto) j += deProduto.tamanho;
-      let temConector = false;
-      if (['por','pelo','pela','pelos','pelas','pra','para','pro'].includes(tokens[j])){
-        temConector = true; j++;
-      }
-      pularArtigos();
-      let qtdNovo = null;
-      if (tokens[j] && numeroDaPalavra(tokens[j]) != null &&
-          casarProdutoVoz(tokens, j + 1, buscadores)){
-        qtdNovo = numeroDaPalavra(tokens[j]); j++;
-      }
-      const paraProduto = casarProdutoVoz(tokens, j, buscadores);
-      if (paraProduto && (deProduto || temConector)){
-        const deId = deProduto ? deProduto.produto.id : ultimoProduto;
-        const tinha = deId ? (achados.get(deId) || 0) : 0;
-        const sai = qtdTroca || tinha || qtdPendente || 1;
-        if (deId && tinha){
-          if (tinha - sai > 0) achados.set(deId, tinha - sai);
-          else achados.delete(deId);
-        }
-        const entra = qtdNovo || sai;
-        achados.set(paraProduto.produto.id,
-          Math.min(99, (achados.get(paraProduto.produto.id) || 0) + entra));
-        ultimoProduto = paraProduto.produto.id;
-        ultimoItem = null;
-        qtdPendente = null;
-        qtdCorrecao = false;
-        trocaPendenteQtd = null;
-        i = j + paraProduto.tamanho;
+
+    if (scriptFechou){
+      /* Depois do pagamento, outro pagamento sozinho troca
+         o anterior ("pix, débito" fica débito) e "cartão"
+         depois de débito/crédito é só o resto da frase
+         ("débito no cartão"), não troca. Item novo falado
+         depois do pagamento ainda entra, sem perder o
+         pagamento já marcado: ela falou uma vez só. */
+      const numDepois = numeroDaPalavra(t) != null
+        ? numeroDaPalavra(t) : numeroOuvidoErradoVoz(i);
+      if (numDepois != null && numDepois > 0){
+        scriptFechou = false;
+        qtdPendente = Math.min(99, numDepois);
+        pulosNumero = 0;
+        i++;
         continue;
       }
-      if (deProduto && temConector){
-        /* Ainda falando ("troca o pão de queijo pelo…"): o
-           item errado já sai da lista e a quantidade espera
-           o item certo. */
-        const tinha = achados.get(deProduto.produto.id) || 0;
-        if (tinha) achados.delete(deProduto.produto.id);
-        trocaPendenteQtd = qtdTroca || tinha || trocaPendenteQtd || 1;
-        if (ultimoProduto === deProduto.produto.id) ultimoProduto = null;
-        ultimoItem = null;
-        qtdPendente = null;
-        qtdCorrecao = false;
-        i = j;
+      const troca = pagamentoNaPosicao(i);
+      if (troca && t !== 'cartao'){
+        pagamentoVoz = troca.pagamento;
+        i += troca.tamanho;
         continue;
       }
-      i++; /* "muda pra dois": quem corrige é o número seguinte */
-      continue;
-    }
-    const casou = casarProdutoVoz(tokens, i, buscadores);
-    const pagamento = pagamentoDaPalavraVoz(t);
-    /* Pagamento ouvido errado é corrigido: se a palavra não
-       é produto nenhum, é pagamento; se é produto de uma
-       palavra só ("pizza") mas o contexto é de pagamento
-       e não veio quantidade, quem manda é o pagamento.
-       Também manda quando a palavra é só o apelido curto de
-       um produto comprido ("pizza" por "Pizza de
-       mussarela") e ela fecha a fala depois dos itens —
-       aí ela falou Pix e ouviu pizza. Com quantidade,
-       nome comprido ("pizza de calabresa") ou produto
-       chamado exatamente assim no meio da fala, é o item
-       de verdade. */
-    const fechaFala = tokens.slice(i + 1)
-      .every(t => ['por', 'favor', 'ta', 'ok', 'viu', 'ne', 'ai', 'mesmo', 'so'].includes(t));
-    if (pagamento && (!casou ||
-        (!qtdPendente && casou.tamanho === 1 &&
-          (contextoPagamentoVoz(i) || (casou.curta && achados.size && fechaFala))))){
-      registrarPagamento(t, pagamento, i);
+      /* Item falado depois do pagamento, sem número
+         ("misto, Pix, esfoliante"): entra com 1 e o
+         pagamento continua marcado. */
+      const casouDepoisPag = casarProdutoVoz(tokens, i, buscadores) ||
+        casarProdutoParcialVoz(tokens, i, buscadores);
+      if (casouDepoisPag){
+        if (!negacaoVoz(tokens, i)){
+          const qDepois = qtdDepoisProdutoVoz(i + casouDepoisPag.tamanho);
+          somarItemVoz(casouDepoisPag.produto.id, qDepois || 1);
+          i += casouDepoisPag.tamanho + (qDepois ? 1 : 0);
+        } else i += casouDepoisPag.tamanho;
+        continue;
+      }
       i++;
       continue;
     }
-    if (casou){
-      let negacao = negacaoVoz(tokens, i);
-      /* "dois mistos, não misto": negar item já citado tira
-         ele todo, não é só "não põe". */
-      if (negacao === 'sem' && tokens[i - 1] === 'nao' && achados.has(casou.produto.id))
-        negacao = 'remover';
-      const q = qtdPendente || 1;
-      if (negacao === 'trocar'){
-        /* "não era pão de queijo, era misto": sai todo e a
-           quantidade espera o item certo. */
-        const tinha = achados.get(casou.produto.id) || 0;
-        if (tinha) achados.delete(casou.produto.id);
-        trocaPendenteQtd = tinha || trocaPendenteQtd || q;
-        if (ultimoProduto === casou.produto.id) ultimoProduto = null;
-        ultimoItem = null;
-      } else if (negacao === 'remover'){
-        /* "tira dois mistos" tira dois; "tira o misto" sem
-           quantidade tira o item todo. */
-        const atual = qtdPendente
-          ? (achados.get(casou.produto.id) || 0) - q
-          : 0;
-        if (atual > 0) achados.set(casou.produto.id, atual);
-        else achados.delete(casou.produto.id);
-        if (achados.has(casou.produto.id)) ultimoProduto = casou.produto.id;
-        else if (ultimoProduto === casou.produto.id) ultimoProduto = null;
-        ultimoItem = null;
-      } else if (negacao === 'sem'){
-        ultimoItem = null;
-      } else {
-        /* Correção citada com o produto ("só um
-           esfoliante", "um esfoliante só"): a quantidade
-           nova troca a antiga, não soma. "Só um esfoliante
-           a mais" soma, como antes. Item certo depois de
-           "não era X" entra com a quantidade do X; "era
-           misto" depois de outro item troca o item. */
-        const depoisProduto = i + casou.tamanho;
-        const aMais = tokens[depoisProduto] === 'mais' ||
-          (tokens[depoisProduto] === 'a' && tokens[depoisProduto + 1] === 'mais');
-        const soDepois = qtdPendente &&
-          ['so','somente','apenas'].includes(tokens[depoisProduto]);
-        let qEntra = q;
-        let transferiu = false;
-        if (!qtdPendente && trocaPendenteQtd){
-          qEntra = trocaPendenteQtd;
-          transferiu = true;
-        } else if (!qtdPendente && tokens[i - 1] === 'era' &&
-            ultimoProduto && ultimoProduto !== casou.produto.id &&
-            achados.has(ultimoProduto)){
-          qEntra = achados.get(ultimoProduto);
-          achados.delete(ultimoProduto);
-          transferiu = true;
-        }
-        if ((qtdCorrecao || soDepois) && !aMais && !transferiu)
-          achados.set(casou.produto.id, qEntra);
-        else
-          achados.set(casou.produto.id, Math.min(99, (achados.get(casou.produto.id) || 0) + qEntra));
-        ultimoItem = {id: casou.produto.id, fim: i + casou.tamanho, qtdPadrao: !qtdPendente && !transferiu};
-        ultimoProduto = casou.produto.id;
-      }
-      if (negacao !== 'trocar') trocaPendenteQtd = null;
-      qtdPendente = null;
-      qtdCorrecao = false;
-      i += casou.tamanho;
+
+    /* 1) Número primeiro: abre a quantidade do item. Vale
+       o número certo e o ouvido errado ("pois", "traz",
+       "quadro") colado no produto. */
+    const num = numeroDaPalavra(t) != null
+      ? numeroDaPalavra(t) : numeroOuvidoErradoVoz(i);
+    if (num != null && num > 0){
+      qtdPendente = Math.min(99, num);
+      pulosNumero = 0;
+      i++;
       continue;
     }
-    /* Pagamento quebrado em duas palavras pelo
-       reconhecimento ("de bito", "cre dito", "din heiro",
-       "car tao"): junta e corrige igual. */
-    if (t.length <= 3 && tokens[i + 1]){
-      const junto = t + tokens[i + 1];
-      const pagamentoJunto = pagamentoDaPalavraVoz(junto);
-      if (pagamentoJunto){
-        registrarPagamento(junto, pagamentoJunto, i);
-        i += 2;
+    if ((t === 'duzia' || t === 'duzias') && qtdPendente){
+      qtdPendente = Math.min(99, qtdPendente * 12);
+      i++;
+      continue;
+    }
+
+    /* 2) Produto logo depois do número: marca com a
+       quantidade falada. Palavrinha no meio ("2 aí
+       misto", "2 é misto") ou palavra embolada com o
+       produto logo em seguida não cancela o número —
+       cancelar era o que zerava o item e o pagamento. */
+    if (qtdPendente){
+      if (ENTRE_NUMERO_PRODUTO_VOZ.has(t)) { i++; continue; }
+      const casou = casarProdutoVoz(tokens, i, buscadores) ||
+        casarProdutoParcialVoz(tokens, i, buscadores);
+      if (casou){
+        somarItemVoz(casou.produto.id, qtdPendente);
+        qtdPendente = null;
+        pulosNumero = 0;
+        i += casou.tamanho;
         continue;
       }
+      /* Número solto antes do pagamento ("…só um,
+         débito") não engole o pagamento: cancela o
+         número e o pagamento marca no fim, como manda
+         o script. */
+      if (achados.size && pagamentoNaPosicao(i)){
+        qtdPendente = null;
+        pulosNumero = 0;
+        continue;
+      }
+      if (pulosNumero < 2 &&
+          (casarProdutoVoz(tokens, i + 1, buscadores) ||
+           casarProdutoVoz(tokens, i + 2, buscadores))){
+        pulosNumero++;
+        i++;
+        continue;
+      }
+      /* Número sem produto por perto não era quantidade
+         de item nenhum: cancela e volta a esperar número. */
+      qtdPendente = null;
+      pulosNumero = 0;
+      i++;
+      continue;
     }
-    i++; /* palavra dela, do jeito dela: ignora e segue */
+
+    /* 3) Pagamento sozinho depois dos itens fecha o
+       script. Pagamento certo falado antes dos itens
+       ("Pix, café com leite e misto") fica guardado e
+       os itens entram depois, sem ela repetir; ouvida
+       errada ("pizza") antes de item não vira pagamento. */
+    const pg = pagamentoNaPosicao(i);
+    if (pg && achados.size){
+      pagamentoVoz = pg.pagamento;
+      scriptFechou = true;
+      i += pg.tamanho;
+      continue;
+    }
+    if (pg && !achados.size &&
+        ['pix','debito','credito','dinheiro','especie','cartao'].includes(t)){
+      pagamentoVoz = pg.pagamento;
+      i += pg.tamanho;
+      continue;
+    }
+
+    /* 4) Produto com o número cortado: o microfone corta
+       o começo ao ligar e ao religar entre um item e
+       outro, então "…misto, débito" pode ser o "adicione
+       2 misto, débito" que ela falou. Marca com 1 em vez
+       de sumir com o item e com o pagamento — ela vê a
+       quantidade na lista e corrige falando se for outra.
+       Produto negado ("sem misto", "tira o misto") não
+       entra. */
+    const casouSemNumero = casarProdutoVoz(tokens, i, buscadores) ||
+      casarProdutoParcialVoz(tokens, i, buscadores);
+    if (casouSemNumero){
+      if (!negacaoVoz(tokens, i)){
+        const qDepois = qtdDepoisProdutoVoz(i + casouSemNumero.tamanho);
+        somarItemVoz(casouSemNumero.produto.id, qDepois || 1);
+        i += casouSemNumero.tamanho + (qDepois ? 1 : 0);
+      } else i += casouSemNumero.tamanho;
+      continue;
+    }
+
+    /* Verbo do script ("adicione", "coloque"), "e" entre
+       itens e qualquer outra palavra: ignora e segue. */
+    i++;
   }
+
   return {
     cliente: clienteVoz ? clienteVoz.nome : '',
     itens: Array.from(achados.entries())
       .map(([id, q]) => ({produto: products.find(p => p.id === id), q}))
       .filter(x => x.produto && x.q > 0),
-    pagamento: pagamentoVoz
+    pagamento: pagamentoVoz,
+    confirmacoes: []
   };
+}
+/* O reconhecimento entrega vários jeitos de ter ouvido o
+   mesmo trecho: o primeiro nem sempre é o que ela falou
+   ("pão com boi" no primeiro, "pão com ovo" no segundo;
+   "esse foliante" num, "esfoliante" no outro). Aqui cada
+   jeito é lido contra os produtos cadastrados e vale o
+   que entende mais item/pagamento — na hora, ainda
+   falando, sem ela repetir. Só troca o primeiro jeito se
+   o outro entende claramente mais: mesmo item ouvido de
+   outro jeito não troca (quantidade, correção e nome
+   ficam como ela falou), correção falada ("não", "tira",
+   "mais", "só"…) não some na troca, e número diferente
+   não troca a quantidade dela. */
+const SINAIS_CORRECAO_VOZ = new Set(['nao','sem','tira','tirar','retira','retirar','remove','remover','cancela','cancelar','esquece','esquecer','corrigindo','corrige','troca','trocar','muda','mudar','mais','menos','outro','outra','diminui','aumenta','reduz','so','somente','apenas','era']);
+let cachePalavrasPontosVoz = {buscadores: null, palavras: null};
+function palavrasExatasVoz(texto){
+  const buscadores = buscadoresVoz();
+  if (cachePalavrasPontosVoz.buscadores !== buscadores){
+    const palavras = new Set();
+    buscadores.forEach(b => b.conteudo.forEach(t => {
+      palavras.add(t); palavras.add(singularVoz(t)); palavras.add(pluralVoz(t));
+    }));
+    cachePalavrasPontosVoz = {buscadores, palavras};
+  }
+  const tokens = normalizarVoz(texto).split(' ').filter(Boolean);
+  return {
+    tokens,
+    exatas: tokens.filter(t => cachePalavrasPontosVoz.palavras.has(t)).length,
+    pagamentoExato: tokens.some(t => PAGAMENTOS_VOZ[t]) ? 1 : 0
+  };
+}
+function pontuarAlternativaVoz(texto){
+  const leitura = interpretarFala(texto);
+  const {tokens, exatas, pagamentoExato} = palavrasExatasVoz(texto);
+  const entendimento = leitura.itens.length + (leitura.pagamento ? 1 : 0);
+  return {
+    texto, tokens, exatas, entendimento, pagamentoExato, leitura,
+    pontos: entendimento * 4 + Math.min(4, exatas) + pagamentoExato
+  };
+}
+
+/* Quanto da fala já foi entendido (itens + pagamento):
+   é a medida pra nunca desentender o que já entendeu. */
+function entendimentoTextoVoz(texto){
+  if (!texto || !texto.trim()) return 0;
+  const leitura = interpretarFala(texto);
+  return leitura.itens.length + (leitura.pagamento ? 1 : 0);
+}
+function escolherAlternativaVoz(resultado, aoVivo){
+  if (!resultado || !resultado.length) return '';
+  const principalTexto = resultado[0].transcript || '';
+  if (resultado.length < 2) return principalTexto;
+  const principal = pontuarAlternativaVoz(principalTexto);
+  const sinaisPrincipal = principal.tokens.filter(t => SINAIS_CORRECAO_VOZ.has(t));
+  const numerosPrincipal = new Set(principal.tokens
+    .map(t => NUMEROS_VOZ[t] != null ? NUMEROS_VOZ[t]
+      : (/^\d+$/.test(t) ? Number(t) : null))
+    .filter(n => n != null));
+  const vistos = new Set([normalizarVoz(principalTexto)]);
+  /* Falta item ou pagamento no jeito principal: os outros
+     jeitos são lidos mesmo ao vivo, porque um deles pode
+     ter ouvido justamente a peça que falta ("pão com ovo"
+     num, "pão com ovo pix" no outro). */
+  const faltaPecaPrincipal = !principal.leitura.pagamento ||
+    !principal.leitura.itens.length;
+  const candidatos = [principal];
+  let melhor = principal;
+  for (let k = 1; k < resultado.length; k++){
+    const texto = (resultado[k] && resultado[k].transcript) || '';
+    const chave = normalizarVoz(texto);
+    if (!chave || vistos.has(chave)) continue;
+    vistos.add(chave);
+    const tokens = chave.split(' ');
+    /* Enquanto ela ainda fala, o trecho chega muitas vezes
+       por segundo: se o jeito principal já entendeu item e
+       pagamento e o outro jeito não traz palavra certa a
+       mais, não relê à toa. No fechamento do trecho a
+       leitura é completa, sem esse atalho. Era o atalho
+       valendo também no fechamento — e travas de tamanho
+       e de pontos — que rejeitava a ouvida certa ("café
+       com leite pix por favor" perdia pra "cafe com leite"
+       só por ser mais comprida) e fazia ela repetir. */
+    if (aoVivo && principal.entendimento >= 2 && !faltaPecaPrincipal){
+      const previa = palavrasExatasVoz(texto);
+      if (previa.exatas + previa.pagamentoExato <=
+          principal.exatas + principal.pagamentoExato)
+        continue;
+    }
+    /* Correção de tirar não pode sumir na troca ("tira o
+       misto" virando só "misto" somaria o item de volta).
+       Os outros sinais ("não", "só", "mais") não barram
+       mais: se o outro jeito entende item ou pagamento a
+       mais, é ele que ela falou — barrar era o que fazia
+       "pix" ouvido "não" nunca marcar o pagamento. */
+    const sinaisTirar = ['tira','tirar','retira','retirar','remove','remover','cancela','cancelar','esquece','esquecer'];
+    if (sinaisPrincipal.some(s => sinaisTirar.includes(s) && !tokens.includes(s))) continue;
+    const alternativa = pontuarAlternativaVoz(texto);
+    candidatos.push(alternativa);
+    const numeros = new Set(tokens
+      .map(t => NUMEROS_VOZ[t] != null ? NUMEROS_VOZ[t]
+        : (/^\d+$/.test(t) ? Number(t) : null))
+      .filter(n => n != null));
+    /* Quantidade que ela falou não troca na alternativa
+       que entende o mesmo ou menos, mas alternativa que
+       entende item ou pagamento a mais não é barrada por
+       número diferente: o jeito principal pode ter ouvido
+       o número errado justamente no trecho que perdeu o
+       pagamento, e barrar fazia ela repetir. */
+    if (alternativa.entendimento <= principal.entendimento &&
+        numerosPrincipal.size &&
+        Array.from(numerosPrincipal).some(n => !numeros.has(n))) continue;
+    /* Entende mais, troca. Entende o mesmo mas com a
+       palavra certa ("pão com ovo" contra "pao com ou"),
+       troca também: é a fala dela escrita direito, e a
+       quantidade continua protegida pela trava de número. */
+    if (alternativa.entendimento > melhor.entendimento ||
+        (alternativa.entendimento === melhor.entendimento &&
+         alternativa.entendimento > 0 &&
+         alternativa.pontos > melhor.pontos))
+      melhor = alternativa;
+  }
+  /* Cada jeito ouvido pegou uma metade da mesma fala: um
+     entendeu o item e perdeu o pagamento ("pão com ovo e
+     não"), outro entendeu o pagamento e embolou o item
+     ("pão com boi débito"), ou o jeito que ganhou nos
+     pontos perdeu o pagamento que o principal tinha.
+     Escolher um jeito só jogava a outra metade fora e ela
+     tinha que repetir. Aqui a peça que falta no jeito
+     escolhido entra do jeito que a ouviu, na mesma fala:
+     ela falou uma vez só e marca item e pagamento de
+     primeira. Negação de verdade não é atropelada: com
+     "sem" ou nome de pagamento já no jeito escolhido, o
+     pagamento não entra por cima; com "não"/"tira" nele,
+     item não entra por cima. */
+  if (!melhor.leitura.pagamento || !melhor.leitura.itens.length){
+    let pedacoPagamento = null;
+    const pedacos = [];
+    if (!melhor.leitura.pagamento &&
+        !melhor.tokens.includes('sem') &&
+        !melhor.tokens.some(t => pagamentoDaPalavraVoz(t))){
+      const comPagamento = candidatos.find(c => c.leitura.pagamento);
+      if (comPagamento) pedacoPagamento = comPagamento.leitura.pagamento;
+    }
+    if (!melhor.leitura.itens.length &&
+        !melhor.tokens.some(t => ['nao','sem','tira','tirar','retira','retirar','remove','remover','cancela','cancelar','esquece','esquecer'].includes(t))){
+      const comItem = candidatos.find(c => c.leitura.itens.length);
+      if (comItem)
+        comItem.leitura.itens.forEach(({produto, q}) =>
+          pedacos.push('adicione ' + q + ' ' + produto.nome));
+    }
+    /* Script ordenado: item recuperado entra antes do
+       pagamento, e pagamento recuperado vai sozinho no
+       fim — nunca item depois do pagamento. */
+    let texto = melhor.texto;
+    if (pedacos.length)
+      texto = melhor.leitura.pagamento
+        ? inserirAntesPagamentoVoz(texto, pedacos)
+        : texto + ' ' + pedacos.join(' ');
+    if (pedacoPagamento) texto += ' ' + pedacoPagamento;
+    if (pedacos.length || pedacoPagamento) return texto;
+  }
+  return melhor.texto;
+}
+
+/* Item recuperado de outra ouvida entra no script antes
+   do pagamento final, pra ordem número+produto e
+   pagamento por último continuar valendo. */
+function inserirAntesPagamentoVoz(texto, pedacos){
+  const palavras = String(texto || '').trim().split(/\s+/).filter(Boolean);
+  let corte = palavras.length;
+  for (let k = palavras.length - 1; k >= Math.max(0, palavras.length - 4); k--){
+    const norm = normalizarVoz(palavras[k]);
+    if (pagamentoDaPalavraVoz(norm)){
+      corte = k;
+      if (k >= 2 && normalizarVoz(palavras[k - 1]) === 'de' &&
+          normalizarVoz(palavras[k - 2]) === 'cartao') corte = k - 2;
+      else if (k >= 1 && ['no','na','em'].includes(normalizarVoz(palavras[k - 1])))
+        corte = k - 1;
+      break;
+    }
+    if (!['por','favor','ta','ok','viu','ne','ai','mesmo','so'].includes(norm)) break;
+  }
+  return palavras.slice(0, corte).concat(pedacos, palavras.slice(corte)).join(' ');
+}
+
+/* Item já marcado não desmarca porque ela pediu outro:
+   falando "dois pão com ovo" e depois "um misto", o
+   reconhecimento às vezes reescreve o trecho e entrega
+   só "um misto" — ou "pão com ovo um misto", com o 2
+   virando 1. A revisão nova apagava o item anterior da
+   lista e ele tinha que repetir. Aqui o que a versão
+   anterior do trecho já tinha entendido e a nova perdeu
+   (item sumido ou quantidade menor) volta no fim do
+   trecho, e os dois ficam marcados com a quantidade
+   certa. Correção falada de verdade ("não, misto",
+   "tira o misto", "só um") não é atropelada: com sinal
+   de correção na revisão, vale ela do jeito que veio. */
+function preservarItensVoz(anterior, novo){
+  if (!anterior || !novo || anterior === novo) return novo;
+  const antes = interpretarFala(anterior);
+  if (!antes.itens.length) return novo;
+  const depois = interpretarFala(novo);
+  const corrigindo = normalizarVoz(novo).split(' ').some(t =>
+    ['nao','sem','tira','tirar','retira','retirar','remove','remover',
+     'cancela','cancelar','esquece','esquecer','so','somente','apenas',
+     'corrigindo','corrige','correcao','troca','trocar','muda','mudar',
+     'era','diminui','reduz','baixa','menos','verdade'].includes(t));
+  if (corrigindo) return novo;
+  const qDepois = new Map(depois.itens.map(({produto, q}) => [produto.id, q]));
+  const pedacos = [];
+  antes.itens.forEach(({produto, q}) => {
+    /* Só a diferença volta: item que caiu de 2 pra 1 na
+       revisão volta com 1 a mais e fica 2 — voltar com os
+       2 inteiros somava em cima do 1 e virava 3. */
+    const faltando = q - (qDepois.get(produto.id) || 0);
+    if (faltando > 0)
+      pedacos.push('adicione ' + faltando + ' ' + produto.nome);
+  });
+  return pedacos.length ? inserirAntesPagamentoVoz(novo, pedacos) : novo;
+}
+
+/* Escrita corrigida de primeira, antes de ir pro balão:
+   o que ela falou continua sendo o texto do balão (sem
+   marcar produto nem pagamento na lista), mas palavra
+   ouvida errada é escrita certa na hora — pagamento
+   ("pizza"/"Mix" é Pix, "de bito"/"debitu" é débito,
+   "credto" é crédito, "dinhero" é dinheiro) e produto
+   cadastrado ("pão com novo/boi" é pão com ovo,
+   "cafecomleiti" é café com leite, "mizto" é misto,
+   "esfolhante" é esfoliante, com acento do cadastro).
+   O resto da fala fica do jeito que ela falou: nome,
+   "quero", quantidade e palavra comum não são trocados
+   nem expandidos ("leite" sozinho continua "leite",
+   não vira o nome inteiro do produto). */
+const PAGAMENTO_ESCRITA_VOZ = {pix:'Pix', debito:'débito', credito:'crédito',
+  dinheiro:'dinheiro', especie:'espécie', cartao:'cartão'};
+const PAGAMENTO_OUVIDO_ESCRITA_VOZ = {mix:'pix', mics:'pix', mikis:'pix',
+  miquis:'pix', pits:'pix', pich:'pix', pixs:'pix'};
+let cacheEscritaVoz = {buscadores: null, textos: new Map()};
+function corrigirEscritaVoz(textoBruto){
+  const bruto = String(textoBruto || '').trim();
+  if (!bruto) return '';
+  const buscadores = buscadoresVoz();
+  if (cacheEscritaVoz.buscadores !== buscadores)
+    cacheEscritaVoz = {buscadores, textos: new Map()};
+  const guardada = cacheEscritaVoz.textos.get(bruto);
+  if (guardada !== undefined) return guardada;
+  let tokens = normalizarVoz(bruto).split(' ').filter(Boolean);
+  let originais = bruto.replace(/&/g, ' e ')
+    .split(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+/).filter(Boolean);
+  if (originais.length !== tokens.length) originais = tokens.slice();
+  const expandida = expandirFalaRapidaVoz(tokens, originais, buscadores);
+  tokens = expandida.tokens;
+  originais = expandida.originais;
+  const saida = [];
+  let jaTeveProduto = false;
+  let ultimoPagamento = null; /* {chave, ouvidoErrado} da última palavra posta */
+  const capitalizada = i => /^[A-ZÀ-ÖØ-Þ]/.test(originais[i] || '');
+  const comCaixa = (palavra, i) => (i === 0 || capitalizada(i))
+    ? palavra.charAt(0).toUpperCase() + palavra.slice(1)
+    : palavra.charAt(0).toLowerCase() + palavra.slice(1);
+  /* Nome cadastrado com a caixa e o plural do jeito que
+     ela falou: "dois salgados" continua plural, produto
+     no meio da frase não ganha maiúscula à toa. */
+  const nomeProdutoEscrita = (produto, inicio, fim) => {
+    const partes = produto.nome.trim().split(/\s+/);
+    const ultimaFalada = tokens[fim - 1] || '';
+    const ultimaCerta = normalizarVoz(partes[partes.length - 1]);
+    if (ultimaFalada.endsWith('s') && !ultimaCerta.endsWith('s') &&
+        singularVoz(ultimaFalada) === singularVoz(ultimaCerta) ||
+        (ultimaFalada.endsWith('s') && !ultimaCerta.endsWith('s') &&
+         igualPalavraVoz(singularVoz(ultimaFalada), ultimaCerta)))
+      partes[partes.length - 1] = pluralVoz(partes[partes.length - 1]);
+    return comCaixa(partes.join(' '), inicio);
+  };
+  /* Palavra solta do produto ("leiti", "quejo", "ouvo"):
+     corrige só a ortografia dela, sem expandir pro nome
+     inteiro que ela não falou. */
+  const palavraProdutoEscrita = (produto, i) => {
+    const falada = tokens[i];
+    const certa = produto.nome.trim().split(/\s+/)
+      .find(p => {
+        const norm = normalizarVoz(p);
+        return !LIGACAO_VOZ.has(norm) &&
+          (igualPalavraVoz(falada, norm) ||
+           igualPalavraVoz(singularVoz(falada), singularVoz(norm)));
+      });
+    if (!certa) return null;
+    const norm = normalizarVoz(certa);
+    const plural = falada.endsWith('s') && !norm.endsWith('s') &&
+      singularVoz(falada) !== falada;
+    return comCaixa(plural ? pluralVoz(certa) : certa, i);
+  };
+  const porPagamento = (chave, ouvidoErrado) => {
+    /* Um Pix só ouvido em duas palavras ("pizza Mix")
+       não vira "Pix Pix" no balão: a segunda metade do
+       mesmo pagamento ouvido errado não entra de novo.
+       Pagamento certo repetido por ela fica como falou. */
+    if (ultimoPagamento && ultimoPagamento.chave === chave &&
+        (ouvidoErrado || ultimoPagamento.ouvidoErrado) &&
+        saida.length && normalizarVoz(saida[saida.length - 1]) ===
+          normalizarVoz(PAGAMENTO_ESCRITA_VOZ[chave]))
+      return;
+    saida.push(PAGAMENTO_ESCRITA_VOZ[chave]);
+    ultimoPagamento = {chave, ouvidoErrado: !!ouvidoErrado};
+  };
+  let i = 0;
+  while (i < tokens.length){
+    const t = tokens[i];
+    /* "Cartão de debito" é uma unidade só: escreve
+       "cartão de débito" do jeito que ela falou, só com
+       o acento — o "cartão" não vira "crédito" pelo
+       sentido, e quem manda é a palavra depois do "de"
+       ("cartão de credito" continua "cartão de crédito"). */
+    if (t === 'cartao' && tokens[i + 1] === 'de' &&
+        (tokens[i + 2] === 'debito' || tokens[i + 2] === 'credito')){
+      saida.push('cartão de ' + PAGAMENTO_ESCRITA_VOZ[tokens[i + 2]]);
+      ultimoPagamento = {chave: tokens[i + 2], ouvidoErrado: false};
+      i += 3;
+      continue;
+    }
+    /* Pagamento quebrado em duas palavras falando rápido:
+       "de bito", "cre dito", "din heiro", "pi quis". */
+    if (tokens[i + 1] && t.length <= 3 &&
+        !pagamentoDaPalavraVoz(tokens[i + 1]) &&
+        !casarProdutoVoz(tokens, i, buscadores)){
+      const palavraJunta = t + tokens[i + 1];
+      const junto = (igualPalavraVoz(palavraJunta, 'cartao') ? 'cartao'
+        : igualPalavraVoz(palavraJunta, 'especie') ? 'especie'
+        : pagamentoDaPalavraVoz(palavraJunta) ||
+          PAGAMENTO_OUVIDO_ESCRITA_VOZ[palavraJunta]);
+      if (junto){
+        porPagamento(junto, true);
+        i += 2;
+        continue;
+      }
+    }
+    const casou = casarProdutoVoz(tokens, i, buscadores);
+    /* Produto falado certo (nome inteiro ou palavra dele)
+       ganha de qualquer correção: "pizza" cadastrada é
+       produto, "misto" certo é misto. */
+    const produtoExato = casou && casou.qualidade >= casou.tamanho * 2;
+    if (!produtoExato){
+      /* Pagamento ouvido errado antes do produto parecido:
+         "Mix" depois dos itens é Pix, não é "misto" cortado.
+         "Pizza"/"Mix" só viram Pix depois de item falado —
+         "quero pizza" sem cadastro continua pizza. */
+      /* "Cartão"/"espécie" escritos como ela falou, não
+         trocados pelo sentido (crédito/dinheiro). */
+      const chavePagamento = PAGAMENTO_OUVIDO_ESCRITA_VOZ[t] ||
+        (igualPalavraVoz(t, 'cartao') ? 'cartao'
+        : igualPalavraVoz(t, 'especie') ? 'especie'
+        : pagamentoDaPalavraVoz(t));
+      const precisaItemAntes = ['pizza','piza','pisa','mix','mics'].includes(t);
+      const palavraComum = (FALA_COMUM_VOZ.has(t) || NAO_NOME_VOZ.has(t)) &&
+        !PAGAMENTOS_VOZ[t] && !PAGAMENTO_OUVIDO_ESCRITA_VOZ[t];
+      if (chavePagamento && !palavraComum &&
+          (!precisaItemAntes || jaTeveProduto)){
+        porPagamento(chavePagamento, t !== chavePagamento);
+        i++;
+        continue;
+      }
+      /* Pagamento ainda saindo no fim da fala, depois do
+         item ("…misto deb", "…salgado pi"): já escreve o
+         pagamento certo, sem esperar a palavra fechar. */
+      if (i === tokens.length - 1 && jaTeveProduto){
+        const prefixo = prefixoPagamentoVoz(t);
+        if (prefixo){
+          porPagamento(prefixo, true);
+          i++;
+          continue;
+        }
+      }
+    }
+    if (casou){
+      /* Span com palavrinha no meio ("misto bem quente")
+         não é trocado inteiro pra não apagar o que ela
+         falou: corrige palavra por palavra dentro dele. */
+      const conteudo = normalizarVoz(casou.produto.nome).split(' ')
+        .filter(w => w && !LIGACAO_VOZ.has(w));
+      const spanLimpo = tokens.slice(i, i + casou.tamanho).every((w, k) =>
+        LIGACAO_VOZ.has(w) || conteudo.some(c => igualPalavraVoz(w, c)) ||
+        (conteudo.includes('ovo') && OVO_OUVIDO_ERRADO_VOZ.has(w) &&
+         ['com','como','con','cum','co'].includes(tokens[i + k - 1])));
+      if (spanLimpo && !casou.curta){
+        saida.push(nomeProdutoEscrita(casou.produto, i, i + casou.tamanho));
+        jaTeveProduto = true;
+        ultimoPagamento = null;
+        i += casou.tamanho;
+        continue;
+      }
+      if (casou.tamanho === 1){
+        const palavra = palavraProdutoEscrita(casou.produto, i);
+        if (palavra){
+          saida.push(palavra);
+          jaTeveProduto = true;
+          ultimoPagamento = null;
+          i++;
+          continue;
+        }
+      }
+    }
+    /* Número ouvido errado colado no produto ("pois
+       misto" é dois, "quadro salgado" é quatro) e número
+       sem acento ("tres misto" é três). */
+    const numeroErrado = NUMEROS_OUVIDOS_VOZ[t];
+    if (numeroErrado != null && tokens[i + 1] &&
+        casarProdutoVoz(tokens, i + 1, buscadores)){
+      saida.push({1:'um',2:'dois',3:'três',4:'quatro',5:'cinco',
+        6:'seis',10:'dez'}[numeroErrado] || originais[i]);
+      ultimoPagamento = null;
+      i++;
+      continue;
+    }
+    if (t === 'tres' && tokens[i + 1] &&
+        casarProdutoVoz(tokens, i + 1, buscadores)){
+      saida.push('três');
+      ultimoPagamento = null;
+      i++;
+      continue;
+    }
+    /* "Para de honrar" no meio do pedido é "para de
+       errar" ouvido errado — honrar não é palavra de
+       pedido, e a escrita certa é a que ela falou. */
+    if ((t === 'honrar' || t === 'honra') &&
+        tokens[i - 1] === 'de' && tokens[i - 2] === 'para'){
+      saida.push('errar');
+      ultimoPagamento = null;
+      i++;
+      continue;
+    }
+    saida.push(originais[i]);
+    if (!['e','a','o','de','do','da','com','no','na','em','por','pra','para']
+        .includes(t))
+      ultimoPagamento = null;
+    i++;
+  }
+  const corrigida = saida.join(' ').replace(/\s+/g, ' ').trim();
+  if (cacheEscritaVoz.textos.size > 200) cacheEscritaVoz.textos.clear();
+  cacheEscritaVoz.textos.set(bruto, corrigida);
+  return corrigida;
+}
+
+/* O celular entrega vários jeitos de ter ouvido o mesmo
+   trecho: o primeiro é o que mais erra ("pizza Mix para
+   de Honrar"), outro jeito pode ter ouvido certo ("pix
+   débito para de errar"). Vale o jeito que entende mais
+   produto/pagamento cadastrado e tem mais palavra certa
+   da fala dela — na hora, ainda falando, sem ela repetir.
+   Quantidade falada e correção de tirar não trocam na
+   escolha, e a escrita escolhida ainda passa pela
+   correção acima antes de aparecer e de ir pro balão. */
+const PALAVRAS_CERTAS_ESCRITA_VOZ = new Set(['errar','errando','erra',
+  'para','parar','cara','gente','segura','solta','fala','falando',
+  'ouvindo','gravando','pedido','cliente','pagamento','obrigado',
+  'obrigada','favor','quero','queria','coloca','coloque','adicione']);
+function escolherEscritaVoz(resultado){
+  if (!resultado || !resultado.length) return '';
+  const principalTexto = (resultado[0] && resultado[0].transcript) || '';
+  if (resultado.length < 2) return principalTexto;
+  const pontuar = texto => {
+    const p = pontuarAlternativaVoz(texto);
+    const conhecidas = p.tokens.filter(t =>
+      NAO_NOME_VOZ.has(t) || FALA_COMUM_VOZ.has(t) || NOMES_VOZ.has(t) ||
+      PALAVRAS_CERTAS_ESCRITA_VOZ.has(t) || NUMEROS_VOZ[t] != null ||
+      PAGAMENTOS_VOZ[t] || /^\d+$/.test(t)).length;
+    return {...p, pontosEscrita: p.entendimento * 10 + p.exatas * 2 +
+      p.pagamentoExato * 2 + conhecidas * 0.6 -
+      (p.tokens.length - conhecidas - p.exatas) * 0.3};
+  };
+  const principal = pontuar(principalTexto);
+  const numerosDe = tokens => new Set(tokens
+    .map(t => NUMEROS_VOZ[t] != null ? NUMEROS_VOZ[t]
+      : (/^\d+$/.test(t) ? Number(t) : null))
+    .filter(n => n != null));
+  const numerosPrincipal = numerosDe(principal.tokens);
+  const tirar = ['tira','tirar','retira','retirar','remove','remover',
+    'cancela','cancelar','esquece','esquecer'];
+  let melhorTexto = principalTexto;
+  let melhorPontos = principal.pontosEscrita;
+  const vistos = new Set([normalizarVoz(principalTexto)]);
+  for (let k = 1; k < resultado.length; k++){
+    const texto = (resultado[k] && resultado[k].transcript) || '';
+    const chave = normalizarVoz(texto);
+    if (!chave || vistos.has(chave)) continue;
+    vistos.add(chave);
+    const alternativa = pontuar(texto);
+    if (tirar.some(s => principal.tokens.includes(s) &&
+        !alternativa.tokens.includes(s))) continue;
+    if (alternativa.entendimento <= principal.entendimento &&
+        numerosPrincipal.size &&
+        Array.from(numerosPrincipal).some(n =>
+          !numerosDe(alternativa.tokens).has(n))) continue;
+    if (alternativa.pontosEscrita > melhorPontos + 1.2){
+      melhorTexto = texto;
+      melhorPontos = alternativa.pontosEscrita;
+    }
+  }
+  return melhorTexto;
 }
 
 let reconhecimentoVoz = null;
@@ -6777,14 +7495,28 @@ let toqueVozId = null; /* dedo que está segurando o microfone (toque) */
 let ponteiroCanceladoVoz = false; /* sistema cancelou o ponteiro, mas o dedo continua segurando */
 let rolandoListaVoz = false; /* outro dedo rolando a lista de produtos */
 let ultimoScrollManualVoz = 0; /* última rolagem dela na lista (a lista não briga com o dedo) */
-let timerPreviaVoz = null; /* marcação ao vivo agendada (não a cada trecho ouvido) */
-let previaPendenteVoz = ''; /* fala mais recente esperando marcar na lista */
-let ultimaPreviaVozEm = 0;
+let ultimaPreviaTextoVoz = ''; /* última fala já marcada na lista (não marca a mesma de novo) */
+let rolagemListaVozAgendada = null; /* rolagem automática da lista, depois da marcação aparecer */
+const reduzMovimentoVoz = !!(window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let elementosListaVoz = []; /* itens já desenhados, pra não procurar na tela toda hora */
 let elementosPagVoz = null;
 let escutaComecouVoz = false; /* escuta ligou nesta segurada (soltar só envia se ligou) */
 let vigiaVoz = null; /* vigia: segurando, a escuta nunca fica desligada */
 let ultimoEventoVoz = 0; /* último sinal do reconhecimento (resultado, início) */
+/* Igual mensagem de voz: uma segurada é uma gravação só.
+   Cada trecho do reconhecimento ocupa o lugar dele e o
+   parcial é SUBSTITUÍDO pelo trecho fechado, nunca somado
+   em cima — somar parcial + final + religada era o que
+   duplicava item e quantidade. Se a escuta fechar sozinha
+   com ela ainda segurando, os trechos congelam e a escuta
+   nova continua do próximo trecho, sem repetir o anterior. */
+let segmentosVoz = []; /* trechos já congelados de escutas anteriores nesta segurada */
+let segmentosSessaoVoz = new Map(); /* trecho atual por posição: parcial troca pelo final */
+let timerFimVoz = null; /* soltou e o reconhecimento não fechou: envia com o que ouviu */
+let timerCaudaVoz = null; /* soltou: cauda curta de escuta pra última palavra não cortar */
+let aguardandoFimVoz = false;
+let resultadoFinalVoz = null; /* leitura da fala aguardando a confirmação pra enviar */
 
 /* Lista da Atendente: os produtos cadastrados e os 4
    pagamentos, só pra ela ver — sem teclado e sem toque.
@@ -6817,6 +7549,19 @@ function renderListaVoz(){
   atualizarMarcasListaVoz(false);
 }
 function apertarNaLista(el){
+  if (reduzMovimentoVoz) return;
+  if (el.animate){
+    /* Aperto direto, sem forçar a tela a recalcular a
+       lista inteira pra reiniciar a animação. */
+    if (el._apertoVoz) el._apertoVoz.cancel();
+    el._apertoVoz = el.animate([
+      {transform: 'scale(1)'},
+      {transform: 'scale(.93)', offset: .35},
+      {transform: 'scale(1.04)', offset: .7},
+      {transform: 'scale(1)'}
+    ], {duration: 240, easing: 'ease'});
+    return;
+  }
   el.classList.remove('apertou');
   void el.offsetWidth; /* reinicia o aperto se citar de novo */
   el.classList.add('apertou');
@@ -6834,7 +7579,8 @@ function atualizarMarcasListaVoz(animar){
     if (q === antes) return;
     el.dataset.qtd = q;
     el.classList.toggle('marcado', q > 0);
-    el.querySelector('.lv-qtd').textContent = q > 0 ? q + '×' : '';
+    if (!el._lvQtd) el._lvQtd = el.querySelector('.lv-qtd');
+    el._lvQtd.textContent = q > 0 ? q + '×' : '';
     /* Correção pra menos também aperta: ela vê o celular
        trocar a quantidade na lista na hora. */
     if (animar && q > 0){
@@ -6846,10 +7592,19 @@ function atualizarMarcasListaVoz(animar){
      nunca enquanto ela está rolando com o outro dedo, nem
      logo depois: quem manda na lista é o dedo dela. */
   if (rolarAte && !rolandoListaVoz && Date.now() - ultimoScrollManualVoz > 2000){
-    const box = $('#lista-voz-produtos');
-    if (box && (rolarAte.offsetTop < box.scrollTop ||
-        rolarAte.offsetTop + rolarAte.offsetHeight > box.scrollTop + box.clientHeight))
-      box.scrollTop = Math.max(0, rolarAte.offsetTop - 8);
+    /* A marcação aparece primeiro; medir e rolar a lista
+       fica pro quadro seguinte, sem segurar a marca. */
+    if (rolagemListaVozAgendada) cancelAnimationFrame(rolagemListaVozAgendada);
+    const alvo = rolarAte;
+    rolagemListaVozAgendada = requestAnimationFrame(() => {
+      rolagemListaVozAgendada = null;
+      if (!segurandoVoz || rolandoListaVoz ||
+          Date.now() - ultimoScrollManualVoz <= 2000) return;
+      const box = $('#lista-voz-produtos');
+      if (box && (alvo.offsetTop < box.scrollTop ||
+          alvo.offsetTop + alvo.offsetHeight > box.scrollTop + box.clientHeight))
+        box.scrollTop = Math.max(0, alvo.offsetTop - 8);
+    });
   }
   if (!elementosPagVoz)
     elementosPagVoz = Array.from(document.querySelectorAll('[data-pag-voz]'));
@@ -6882,6 +7637,7 @@ function marcarPreviaVoz(resultado){
 function limparMarcasListaVoz(){
   vozPreviaItens = {};
   vozPreviaPagamento = null;
+  ultimaPreviaTextoVoz = '';
   atualizarMarcasListaVoz(false);
 }
 
@@ -6891,7 +7647,7 @@ function statusVoz(texto){
   el.textContent = texto || '';
   el.hidden = !texto;
   /* Aviso parado não fica cobrindo os balões: some sozinho.
-     Gravando, ele fica até ela soltar o botão. */
+     Gravando, a caixa de escrita fica até ela soltar. */
   if (timerStatusVoz) { clearTimeout(timerStatusVoz); timerStatusVoz = null; }
   if (texto && !ouvindoVoz) timerStatusVoz = setTimeout(() => statusVoz(''), 8000);
 }
@@ -6899,6 +7655,7 @@ function statusVoz(texto){
 function botaoVozOuvindo(ouvindo){
   ouvindoVoz = ouvindo;
   const btn = $('#btn-voz');
+  if (!btn) return;
   btn.classList.toggle('ouvindo', ouvindo);
   btn.setAttribute('aria-pressed', String(ouvindo));
   const rotulo = ouvindo ? 'Gravando… continue falando' : 'Segurar para pedir por voz';
@@ -6906,32 +7663,44 @@ function botaoVozOuvindo(ouvindo){
   btn.title = rotulo;
 }
 
-/* Marcação ao vivo com respiro: o reconhecimento manda
-   trecho novo muitas vezes por segundo e reler a fala
-   inteira em cada um travava o celular com três produtos.
-   Marca no máximo a cada 200ms, sempre com a fala mais
-   recente — continua apertando na hora que ela cita. */
-function agendarPreviaVoz(texto){
-  previaPendenteVoz = texto;
-  const espera = 200 - (Date.now() - ultimaPreviaVozEm);
-  if (espera <= 0) { executarPreviaVoz(); return; }
-  if (timerPreviaVoz) return;
-  timerPreviaVoz = setTimeout(() => {
-    timerPreviaVoz = null;
-    executarPreviaVoz();
-  }, espera);
+/* Escrita ao vivo igual mensagem de voz: ela segura e
+   fala o que quiser; a caixa de escrita em cima da lista
+   mostra o que ela está falando já corrigido (Pix,
+   débito e produto cadastrado escritos certos de
+   primeira), no instante em que cada trecho chega, e
+   embaixo a leitura já organizada do mesmo jeito que
+   vai pro balão: quantidade × produto, Total e
+   pagamento. Nada é marcado nos produtos nem nos
+   pagamentos da lista: soltou, o pedido organizado vai
+   direto pro balão, só nesse formato. */
+function resumoInterpretadoVoz(leitura){
+  if (!leitura || !leitura.itens.length) return '';
+  const partes = leitura.itens.map(({produto, q}) => q + '\u00d7 ' + produto.nome);
+  const total = Math.round(leitura.itens.reduce(
+    (s, {produto, q}) => s + q * (Number(produto.preco) || 0), 0) * 100) / 100;
+  partes.push('Total: ' + brl(total));
+  if (leitura.pagamento && PAGAMENTOS[leitura.pagamento])
+    partes.push(PAGAMENTOS[leitura.pagamento].label);
+  return (leitura.cliente ? leitura.cliente + ' \u2022 ' : '') + partes.join(' \u2022 ');
 }
-function executarPreviaVoz(){
-  if (!previaPendenteVoz || !segurandoVoz) { previaPendenteVoz = ''; return; }
-  const texto = previaPendenteVoz;
-  previaPendenteVoz = '';
-  ultimaPreviaVozEm = Date.now();
-  marcarPreviaVoz(interpretarFala(texto));
-  statusVoz('Gravando… ouvindo: “' + texto + '”');
+function mostrarEscritaVoz(texto, leitura){
+  if (!texto) { statusVoz('Gravando... ouvindo\u2026'); return; }
+  const resumo = resumoInterpretadoVoz(leitura);
+  statusVoz('Gravando... ouvindo: \u201c' + texto + '\u201d' +
+    (resumo ? '\n' + resumo : ''));
+}
+function agendarPreviaVoz(texto){
+  if (!texto || texto === ultimaPreviaTextoVoz) return;
+  ultimaPreviaTextoVoz = texto;
+  const corrigida = corrigirEscritaVoz(texto);
+  mostrarEscritaVoz(corrigida, interpretarFala(corrigida));
 }
 function cancelarPreviaVoz(){
-  previaPendenteVoz = '';
-  if (timerPreviaVoz) { clearTimeout(timerPreviaVoz); timerPreviaVoz = null; }
+  ultimaPreviaTextoVoz = '';
+  if (rolagemListaVozAgendada){
+    cancelAnimationFrame(rolagemListaVozAgendada);
+    rolagemListaVozAgendada = null;
+  }
 }
 
 function pararVigiaVoz(){
@@ -6958,12 +7727,12 @@ function ligarVigiaVoz(){
          que já foi ouvido. */
       const travada = reconhecimentoVoz;
       reconhecimentoVoz = null;
-      juntarParcialVoz();
+      congelarSegmentosVoz();
       try { travada.stop(); } catch (e) {}
       ultimoEventoVoz = Date.now();
       if (!ligarReconhecimentoVoz()) agendarReligarVoz();
     }
-  }, 300);
+  }, 120);
 }
 
 function limparVozPedido(){
@@ -6982,63 +7751,19 @@ function limparVozPedido(){
   botaoVozOuvindo(false);
   vozAplicada = {};
   parcialVoz = '';
+  transcricaoVoz = '';
+  segmentosVoz = [];
+  segmentosSessaoVoz.clear();
+  if (timerFimVoz) { clearTimeout(timerFimVoz); timerFimVoz = null; }
+  if (timerCaudaVoz) { clearTimeout(timerCaudaVoz); timerCaudaVoz = null; }
+  aguardandoFimVoz = false;
+  resultadoFinalVoz = null;
+  const caixaConfirmacao = $('#voz-confirmacao');
+  if (caixaConfirmacao) caixaConfirmacao.hidden = true;
   limparMarcasListaVoz();
   statusVoz('');
 }
 
-/* Falou, entrou: cada trecho que o reconhecimento fecha já
-   cai direto no pedido. Reinterpreta a fala inteira e acerta
-   a diferença do que já entrou — soma o que aumentou e
-   diminui ou tira o que ela corrigiu falando ("2
-   esfoliante, eu quero só um" deixa 1), então nenhum item
-   entra duas vezes e o balão fica igual à lista. Devolve o
-   resultado pra o fim da fala avisar o que entrou e o que
-   não achou. */
-function adicionarVozDireto(textoFalado){
-  const resultado = interpretarFala(textoFalado);
-  /* Nome falado vai pro campo cliente do Novo pedido, o
-     mesmo que ela digitaria: sai salvo no pedido e aparece
-     no balão. Sem falar nome, fica sem nome. */
-  if (resultado.cliente && $('#cliente').value !== resultado.cliente)
-    $('#cliente').value = resultado.cliente;
-  /* Pagamento falado marca igual tocar no Novo pedido: vai
-     salvo no pedido e aparece no balão. Sem falar, fica sem
-     marcar, como já era. */
-  if (resultado.pagamento && resultado.pagamento !== draftPagamento){
-    draftPagamento = resultado.pagamento;
-    atualizarPagamentoNovo();
-  }
-  let mudou = false;
-  const idsNaFala = new Set();
-  resultado.itens.forEach(({produto, q}) => {
-    idsNaFala.add(produto.id);
-    const jaEntrou = vozAplicada[produto.id] || 0;
-    if (q !== jaEntrou){
-      draft[produto.id] = Math.max(0, Math.min(99, (draft[produto.id] || 0) + (q - jaEntrou)));
-      vozAplicada[produto.id] = q;
-      mudou = true;
-    }
-  });
-  /* Produto que saiu da leitura (corrigiu pra tirar): sai
-     do pedido também, pra o balão não ficar com item que a
-     lista já desmarcou. */
-  Object.keys(vozAplicada).forEach(id => {
-    if (idsNaFala.has(id)) return;
-    const jaEntrou = vozAplicada[id] || 0;
-    if (jaEntrou){
-      draft[id] = Math.max(0, (draft[id] || 0) - jaEntrou);
-      mudou = true;
-    }
-    delete vozAplicada[id];
-  });
-  /* Segurando, a tela do Novo pedido está escondida:
-     redesenhar ela a cada produto só pesava e travava.
-     Ao soltar, finalizarVoz chama de novo e redesenha. */
-  if (mudou && !segurandoVoz) { renderMenu(); renderSummary(); }
-  /* O que entrou no pedido aperta e marca na lista de baixo. */
-  marcarPreviaVoz(resultado);
-  return resultado;
-}
 function pararDeOuvirVoz(){
   if (reconhecimentoVoz) { try { reconhecimentoVoz.stop(); } catch (e) {} }
 }
@@ -7057,25 +7782,28 @@ function iniciarVoz(){
     statusVoz(erroVoz);
     return;
   }
-  if (!productsReady) { erroVoz = 'Carregando os produtos… espere um instante e segure de novo.'; statusVoz(erroVoz); return; }
-  if (!products.length) { erroVoz = 'Nenhum produto cadastrado ainda. Cadastre na tela Produtos para pedir por voz.'; statusVoz(erroVoz); return; }
-  /* Pedido por voz começa limpo: sem item, cliente, observação
-     ou pagamento sobrando de um pedido anterior. */
-  resetDraft();
-  $('#cliente').value = '';
-  $('#obs').value = '';
-  $('#msg').textContent = '';
-  renderMenu(); renderSummary();
   limparMarcasListaVoz(); /* lista de baixo começa desmarcada */
   vozAplicada = {};
   transcricaoVoz = '';
   parcialVoz = '';
+  segmentosVoz = [];
+  segmentosSessaoVoz.clear();
+  if (timerFimVoz) { clearTimeout(timerFimVoz); timerFimVoz = null; }
+  if (timerCaudaVoz) { clearTimeout(timerCaudaVoz); timerCaudaVoz = null; }
+  aguardandoFimVoz = false;
+  resultadoFinalVoz = null;
+  $('#voz-confirmacao').hidden = true;
   erroVoz = '';
   erroFatalVoz = false;
   falhasSeguidasVoz = 0;
   descartarVoz = false;
   escutaComecouVoz = true;
-  ultimaPreviaVozEm = 0;
+  ultimaPreviaTextoVoz = '';
+  /* Microfone abre primeiro, antes de limpar e redesenhar
+     a tela: ela aperta e já fala, e a primeira palavra
+     não espera a tela nem sai cortada. A limpeza abaixo
+     roda no mesmo instante, antes de qualquer trecho
+     ouvido chegar. */
   ligarVigiaVoz();
   if (!ligarReconhecimentoVoz()){
     /* Não ligou de primeira, mas ela continua segurando:
@@ -7083,7 +7811,9 @@ function iniciarVoz(){
     falhasSeguidasVoz = 1;
     agendarReligarVoz();
   }
-  statusVoz('Gravando… fale o que quiser e corrija falando. Só para quando você soltar.');
+  /* Caixa de escrita aberta em cima da lista desde o
+     começo da gravação, esperando ela falar. */
+  mostrarEscritaVoz('');
 }
 
 /* Ela continua segurando: religa quantas vezes precisar,
@@ -7092,8 +7822,11 @@ function iniciarVoz(){
    nem desiste — só termina quando ela solta. */
 function agendarReligarVoz(){
   if (religandoVoz || !segurandoVoz || descartarVoz || erroFatalVoz) return;
-  const espera = falhasSeguidasVoz
-    ? Math.min(400, 100 * falhasSeguidasVoz) : 30;
+  /* Religa na hora: a correção que ela fala logo depois
+     de uma pausa não pode cair numa espera com a escuta
+     desligada. Pausa só cresce se fechar rápido demais
+     seguidas vezes, e mesmo assim é curta. */
+  const espera = falhasSeguidasVoz > 3 ? 120 : 0;
   religandoVoz = setTimeout(() => {
     religandoVoz = null;
     if (!segurandoVoz || descartarVoz) return;
@@ -7110,66 +7843,60 @@ function ligarReconhecimentoVoz(){
   const rec = new Reconhecimento();
   reconhecimentoVoz = rec;
   rec.lang = 'pt-BR';
-  rec.continuous = true;
+  /* Escuta por frase, não contínua: no Chrome do Android
+     a escuta contínua segura o resultado parcial e só
+     entrega segundos depois, na pausa — ela falava "pão
+     com ovo" ou "pix" e nada marcava por uns 5 segundos.
+     Por frase, o parcial chega palavra por palavra,
+     enquanto ela ainda está falando, e marca na hora.
+     A frase fecha sozinha na pausa, os trechos congelam
+     e a escuta religa na hora com ela ainda segurando
+     (onend e vigia abaixo): a gravação continua livre,
+     pelo tempo que ela segurar, e só soltar envia. */
+  rec.continuous = false;
   rec.interimResults = true;
-  rec.maxAlternatives = 5;
+  rec.maxAlternatives = 5; /* vários jeitos de ouvir o trecho: vale o que acerta produto/pagamento, não o primeiro que erra */
   rec.onstart = () => { if (reconhecimentoVoz === rec) ultimoEventoVoz = Date.now(); };
-  rec.onaudiostart = rec.onstart;
+  rec.onaudiostart = () => {
+    if (reconhecimentoVoz !== rec) return;
+    ultimoEventoVoz = Date.now();
+  };
   rec.onspeechstart = rec.onstart;
   rec.onresult = e => {
     if (reconhecimentoVoz !== rec) return; /* trecho de uma escuta já trocada */
     ultimoEventoVoz = Date.now();
     erroVoz = '';
     falhasSeguidasVoz = 0;
-    let parcial = '';
-    let fechouTrecho = false;
-    for (let k = e.resultIndex; k < e.results.length; k++){
-      if (e.results[k].isFinal){
-        /* O reconhecimento às vezes ouve uma palavra errada:
-           entre os jeitos que ele entendeu, fica o que casa
-           mais produto cadastrado e pagamento. */
-        let trecho = e.results[k][0].transcript, melhorNota = -1;
-        const candidatosVistos = new Set();
-        for (let a = 0; a < e.results[k].length; a++){
-          const candidato = e.results[k][a].transcript;
-          if (candidatosVistos.has(candidato)) continue;
-          candidatosVistos.add(candidato);
-          const leitura = interpretarFala(candidato);
-          /* Nome, produto e pagamento pesam igual: o jeito
-             certo de ouvir é o que pesca os três, não o que
-             inventa item a mais. */
-          const nota = leitura.itens.length * 3 +
-            Math.min(2, leitura.itens.reduce((soma, x) => soma + x.q, 0) - leitura.itens.length) +
-            (leitura.pagamento ? 3 : 0) + (leitura.cliente ? 2 : 0);
-          if (nota > melhorNota) { melhorNota = nota; trecho = candidato; }
-        }
-        transcricaoVoz += (transcricaoVoz ? ' ' : '') + trecho.trim();
-        fechouTrecho = true;
-      }
-      else parcial += e.results[k][0].transcript;
+    /* Cada trecho fica no lugar dele, nunca somado em
+       cima do anterior. Trecho ainda parcial entra na
+       hora pelo primeiro jeito ouvido, sem esperar
+       pontuar todas as alternativas — era essa espera
+       que segurava a escrita enquanto ela falava. No
+       fechamento do trecho, entre os jeitos que o
+       celular ouviu, entra o que acerta produto e
+       pagamento cadastrados; a escrita dele ainda é
+       corrigida ao aparecer e ao ir pro balão. A revisão
+       do trecho troca a escrita dele, igual digitar
+       corrigindo. */
+    for (let k = e.resultIndex || 0; k < e.results.length; k++){
+      const resultado = e.results[k];
+      const atual = segmentosSessaoVoz.get(k);
+      if (atual && atual.final) continue;
+      const principal = ((resultado[0] && resultado[0].transcript) || '').trim();
+      const texto = resultado.isFinal || !principal
+        ? escolherEscritaVoz(resultado).trim()
+        : principal;
+      segmentosSessaoVoz.set(k, {texto, final: !!resultado.isFinal});
     }
-    parcialVoz = parcial.trim();
-    /* Entendeu um trecho: já entra direto no pedido, sem
-       esperar ela parar de falar nem pedir confirmação. */
-    if (fechouTrecho && transcricaoVoz.trim()) adicionarVozDireto(transcricaoVoz);
-    const ouvindo = (transcricaoVoz + ' ' + parcial).trim();
-    if (parcial.trim()){
-      /* Ainda falando: o celular aperta na lista cada item
-         e pagamento citado, sem esperar o trecho fechar —
-         com respiro entre uma leitura e outra, pra não
-         travar falando três produtos nem travar a rolagem
-         da lista com o outro dedo. */
-      agendarPreviaVoz(ouvindo);
-    } else if (ouvindo){
-      /* Trecho fechado já marcou na lista em
-         adicionarVozDireto: não relê a fala à toa. */
-      cancelarPreviaVoz();
-      ultimaPreviaVozEm = Date.now();
-      statusVoz('Gravando… ouvindo: “' + ouvindo + '”');
-    } else {
-      statusVoz('Gravando… pode falar o que quiser.');
-    }
-    /* Sem parada por silêncio: enquanto ela segurar, grava. */
+    transcricaoVoz = montarTextoVoz();
+    parcialVoz = Array.from(segmentosSessaoVoz.keys())
+      .sort((a, b) => a - b)
+      .filter(k => !segmentosSessaoVoz.get(k).final)
+      .map(k => segmentosSessaoVoz.get(k).texto).join(' ').trim();
+    if (transcricaoVoz) agendarPreviaVoz(transcricaoVoz);
+    /* Sem parada por silêncio: enquanto ela segurar, grava
+       e a escrita vai aparecendo. Soltar é que envia o que
+       está na escrita direto pro balão. */
   };
   rec.onerror = e => {
     if (reconhecimentoVoz !== rec) return;
@@ -7193,7 +7920,7 @@ function ligarReconhecimentoVoz(){
     if (reconhecimentoVoz !== rec) return; /* uma escuta nova já assumiu */
     reconhecimentoVoz = null;
     if (descartarVoz) { descartarVoz = false; botaoVozOuvindo(false); return; }
-    juntarParcialVoz();
+    congelarSegmentosVoz();
     /* O reconhecimento fecha sozinho no silêncio e entre um
        produto e outro, mas ela ainda está segurando: religa
        e continua gravando, sem enviar nada e sem desistir,
@@ -7208,8 +7935,6 @@ function ligarReconhecimentoVoz(){
       }
       const durou = Date.now() - ligouReconhecimentoEm;
       falhasSeguidasVoz = durou < 700 ? falhasSeguidasVoz + 1 : 0;
-      if (!transcricaoVoz.trim())
-        statusVoz('Gravando… pode falar o que quiser.');
       agendarReligarVoz();
       return;
     }
@@ -7227,37 +7952,77 @@ function ligarReconhecimentoVoz(){
   return true;
 }
 
-/* Ela falou rápido e soltou antes do reconhecimento fechar o
-   último trecho: o que já foi ouvido entra também, sem
-   repetir o que já fechou. */
-function juntarParcialVoz(){
-  if (!parcialVoz) return;
-  const jaFechou = normalizarVoz(transcricaoVoz);
-  const trecho = normalizarVoz(parcialVoz);
-  if (!jaFechou) transcricaoVoz = parcialVoz;
-  else if (trecho && !jaFechou.endsWith(trecho) && !jaFechou.includes(trecho)){
-    const fechadas = jaFechou.split(' ');
-    const novas = trecho.split(' ');
-    let repetidas = 0;
-    for (let k = Math.min(fechadas.length, novas.length); k > 0; k--){
-      if (fechadas.slice(-k).join(' ') === novas.slice(0, k).join(' ')) { repetidas = k; break; }
-    }
-    if (repetidas < novas.length){
-      const originaisTrecho = parcialVoz.split(/\s+/).filter(Boolean);
-      transcricaoVoz += ' ' + (originaisTrecho.length === novas.length
-        ? originaisTrecho.slice(repetidas).join(' ')
-        : novas.slice(repetidas).join(' '));
+/* Junta o trecho novo no fim da fala sem repetir o que o
+   reconhecimento já entregou: se o trecho inteiro já é o
+   fim da fala, não entra de novo; se só o começo dele
+   repete o fim da fala, entra só o resto. Uma palavra
+   igual solta pode ser fala dela ("…misto" + "misto" é
+   repetição; "…café com leite" + "leite pix" só repete
+   uma palavra e entra inteiro). */
+function juntarSemRepetirVoz(base, trecho){
+  const b = String(base || '').trim(), t = String(trecho || '').trim();
+  if (!t) return b;
+  if (!b) return t;
+  const bNorm = normalizarVoz(b).split(' ').filter(Boolean);
+  const tNorm = normalizarVoz(t).split(' ').filter(Boolean);
+  if (!tNorm.length) return b;
+  let repetidas = 0;
+  for (let k = Math.min(bNorm.length, tNorm.length); k > 0; k--){
+    if (bNorm.slice(-k).join(' ') === tNorm.slice(0, k).join(' ')){
+      repetidas = k; break;
     }
   }
+  if (repetidas === tNorm.length) return b;
+  if (repetidas < 2) return b + ' ' + t;
+  const originais = t.split(/\s+/).filter(Boolean);
+  const resto = originais.length === tNorm.length
+    ? originais.slice(repetidas).join(' ')
+    : tNorm.slice(repetidas).join(' ');
+  return resto ? b + ' ' + resto : b;
+}
+
+/* A fala da gravação inteira, montada dos trechos na
+   ordem: trecho repetido pela religada da escuta não entra
+   de novo, e começo de trecho que repete o fim do anterior
+   entra só com o que é novo. É essa fala única que é lida
+   ao vivo e, ao soltar, vira o pedido corrigido. */
+function montarTextoVoz(){
+  let texto = '';
+  const juntar = trecho => {
+    if (trecho && trecho.trim())
+      texto = juntarSemRepetirVoz(texto, trecho.trim());
+  };
+  segmentosVoz.forEach(juntar);
+  Array.from(segmentosSessaoVoz.keys()).sort((a, b) => a - b)
+    .forEach(k => juntar(segmentosSessaoVoz.get(k).texto));
+  return texto;
+}
+/* Escuta fechou (sozinha ou porque ela soltou): os trechos
+   dela congelam do jeito que estão, inclusive o parcial
+   que ainda não fechou — soltou falando, o que já foi
+   ouvido entra no pedido. */
+function congelarSegmentosVoz(){
+  Array.from(segmentosSessaoVoz.keys()).sort((a, b) => a - b)
+    .forEach(k => {
+      const trecho = segmentosSessaoVoz.get(k).texto;
+      if (trecho && trecho.trim()) segmentosVoz.push(trecho.trim());
+    });
+  segmentosSessaoVoz.clear();
+  transcricaoVoz = montarTextoVoz();
   parcialVoz = '';
 }
 
-/* Soltou o botão: envia direto, sem confirmação, sem abrir o
-   Novo pedido e sem tocar em Enviar. É o mesmo envio do botão
-   Enviar pedido, então o pedido aparece no balão da Atendente
-   com nome, itens, pagamento e preço. */
+/* Soltou o botão: a fala é lida contra os produtos
+   cadastrados e vai direto pro balão da Atendente só
+   no formato organizado — quantidade × produto, Total
+   e pagamento — sem confirmação, sem abrir o Novo
+   pedido e sem marcar produto nenhum na lista. Texto
+   corrido não vai pro balão. */
 function finalizarVoz(){
   pararVigiaVoz();
+  if (timerFimVoz) { clearTimeout(timerFimVoz); timerFimVoz = null; }
+  if (timerCaudaVoz) { clearTimeout(timerCaudaVoz); timerCaudaVoz = null; }
+  aguardandoFimVoz = false;
   escutaComecouVoz = false;
   cancelarPreviaVoz();
   botaoVozOuvindo(false);
@@ -7266,22 +8031,67 @@ function finalizarVoz(){
   toqueVozId = null;
   ponteiroCanceladoVoz = false;
   mostrarListaVoz(false); /* lista some: o balão aparece livre */
-  const falado = transcricaoVoz.trim();
-  if (!falado) { limparMarcasListaVoz(); statusVoz(erroVoz || 'Não ouvi nada. Segure o botão, fale e solte quando terminar.'); return; }
-  const resultado = adicionarVozDireto(falado);
-  if (!resultado.itens.length){
-    /* Nenhum produto cadastrado na fala: não envia nada,
-       desmarca a lista e avisa no balãozinho acima dela,
-       pra ela segurar e falar de novo do jeito dela. */
-    limparMarcasListaVoz();
-    statusVoz('Não achei nenhum produto cadastrado nessa fala. Não enviei nada — segure o botão e fale de novo, do seu jeito.');
+  congelarSegmentosVoz();
+  const falado = corrigirEscritaVoz(transcricaoVoz);
+  limparMarcasListaVoz();
+  if (!falado) { statusVoz(erroVoz || 'Não ouvi nada. Segure o botão, fale e solte quando terminar.'); return; }
+  /* Leitura da escrita corrigida e da fala como veio:
+     vale a que entende mais item, pagamento e cliente.
+     Sem item cadastrado entendido, não inventa balão
+     de texto corrido: avisa o que ouviu e ela repete. */
+  const leituraCorrigida = interpretarFala(falado);
+  const leituraBruta = interpretarFala(transcricaoVoz);
+  const pontosLeitura = l => l.itens.length * 2 +
+    (l.pagamento ? 1 : 0) + (l.cliente ? 0.5 : 0);
+  const leitura = pontosLeitura(leituraBruta) > pontosLeitura(leituraCorrigida)
+    ? leituraBruta : leituraCorrigida;
+  if (!leitura.itens.length){
+    statusVoz('Não entendi o produto na fala: \u201c' + falado +
+      '\u201d. Segure o microfone e fale de novo.');
     return;
   }
-  statusVoz('Enviando o pedido…' + (resultado.cliente ? ' Cliente: ' + resultado.cliente + '.' : '') + (resultado.pagamento ? ' Pagamento: ' + PAGAMENTOS[resultado.pagamento].label + '.' : ''));
-  $('#form').requestSubmit();
+  enviarPedidoVozBalao(leitura);
+}
+
+async function enviarPedidoVozBalao(leitura){
+  if (sending) { statusVoz('Enviando o pedido…'); return; }
+  if (!db) { statusVoz('Sem conexão para enviar o pedido.'); return; }
+  if (atingiuLimite()) { mostrarUpgrade(); return; }
+  sending = true;
+  statusVoz('Enviando o pedido…');
+  const num = await nextNumber(limiteDoPlano());
+  if (!num){
+    sending = false;
+    if (atingiuLimite()) { statusVoz(''); mostrarUpgrade(); }
+    else statusVoz('Não foi possível pegar o número do pedido. Tente de novo.');
+    return;
+  }
+  const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const itens = leitura.itens.map(({produto, q}) =>
+    ({n: produto.nome, q, p: Number(produto.preco) || 0}));
+  const body = {
+    num,
+    data: todayKey(),
+    cliente: leitura.cliente || '',
+    itens,
+    total: Math.round(itens.reduce((s, i) => s + i.q * i.p, 0) * 100) / 100,
+    obs: '',
+    pagamento: leitura.pagamento || null,
+    st: 'novo',
+    hora: nowHora(),
+    atualizadoEm: new Date().toISOString(),
+    criadoPorFuncao: 'atendente'
+  };
+  const ok = await write(() => colOf('pedidos').doc(id).set(body));
+  sending = false;
+  if (ok) { activeTab = 'novo'; statusVoz(''); renderAll(); }
+  else statusVoz('Não foi possível enviar o pedido. Tente de novo.');
 }
 
 function soltarVoz(){
+  /* Soltar repetido (pointerup + touchend do mesmo dedo)
+     não reinicia o fechamento. */
+  if (aguardandoFimVoz) return;
   /* Só soltar o microfone termina a escuta. */
   segurandoVoz = false;
   ponteiroVoz = null;
@@ -7300,121 +8110,38 @@ function soltarVoz(){
     finalizarVoz();
     return;
   }
-  if (reconhecimentoVoz) { pararDeOuvirVoz(); return; }
+  if (reconhecimentoVoz){
+    /* Soltou logo depois de falar o pagamento: parar na
+       hora cortava a última palavra e o pagamento sumia,
+       obrigando a repetir. A escuta fica mais uma cauda
+       curta (0,35s) pra fechar a última palavra e só então
+       pede o fechamento; se o reconhecimento fechar
+       sozinho antes, envia na hora com o que ouviu. Se
+       demorar a fechar, envia mesmo assim — igual soltar
+       uma mensagem de voz, nunca fica gravando preso. */
+    aguardandoFimVoz = true;
+    if (timerCaudaVoz) clearTimeout(timerCaudaVoz);
+    timerCaudaVoz = setTimeout(() => {
+      timerCaudaVoz = null;
+      if (!aguardandoFimVoz) return;
+      pararDeOuvirVoz();
+      if (timerFimVoz) clearTimeout(timerFimVoz);
+      timerFimVoz = setTimeout(() => {
+        timerFimVoz = null;
+        if (!aguardandoFimVoz) return;
+        aguardandoFimVoz = false;
+        reconhecimentoVoz = null; /* fechamento atrasado é ignorado */
+        finalizarVoz();
+      }, 500);
+    }, 350);
+    return;
+  }
   /* Escuta nem ligou nesta segurada (sem produto, limite,
      enviando): o aviso já está na tela, soltar só fecha. */
   if (escutaComecouVoz) finalizarVoz();
 }
 
-const btnVoz = $('#btn-voz');
-btnVoz.addEventListener('pointerdown', e => {
-  e.preventDefault();
-  if (segurandoVoz){
-    /* O sistema cancelou o toque dela e o dedo saiu sem
-       avisar: apertar o microfone de novo solta e envia,
-       em vez de ficar gravando pra sempre. */
-    if (ponteiroCanceladoVoz && e.pointerId !== ponteiroVoz) soltarVoz();
-    return;
-  }
-  segurandoVoz = true;
-  ponteiroVoz = e.pointerId;
-  ponteiroCanceladoVoz = false;
-  escutaComecouVoz = false;
-  /* Mesmo se o dedo escorregar um pouco, soltar continua
-     valendo neste botão. */
-  try { btnVoz.setPointerCapture(e.pointerId); } catch (err) {}
-  /* Tocou e segurou: a lista toda aparece acima do botão. */
-  mostrarListaVoz(true);
-  iniciarVoz();
-});
-function soltarBotaoVoz(e){
-  if (ponteiroVoz === null || e.pointerId !== ponteiroVoz) return;
-  e.preventDefault();
-  soltarVoz();
-}
-btnVoz.addEventListener('pointerup', soltarBotaoVoz);
-/* Rolar a lista com o outro dedo (ou um gesto do sistema)
-   pode cancelar o ponteiro do microfone no Android — isso
-   NÃO é ela soltando, então não envia nem para a voz. Quem
-   termina é o dedo do microfone saindo da tela, ouvido no
-   touchend abaixo. Mouse/caneta cancelados são saída de
-   verdade e soltam normal. */
-btnVoz.addEventListener('pointercancel', e => {
-  if (ponteiroVoz === null || e.pointerId !== ponteiroVoz) return;
-  if (e.pointerType !== 'touch') { soltarVoz(); return; }
-  ponteiroCanceladoVoz = true;
-});
-/* Soltar fora do botão também termina: rede de segurança
-   se a captura do ponteiro se perder no meio da rolagem. */
-window.addEventListener('pointerup', e => {
-  if (segurandoVoz && ponteiroVoz !== null && ponteiroVoz !== 'teclado' &&
-      e.pointerId === ponteiroVoz) soltarVoz();
-});
-/* O dedo do microfone, pelo toque: guardar qual é ele pra
-   saber a hora exata que ele sai da tela — o outro dedo
-   rolando a lista e saindo não termina a escuta. */
-btnVoz.addEventListener('touchstart', e => {
-  if (toqueVozId === null && e.changedTouches.length)
-    toqueVozId = e.changedTouches[0].identifier;
-}, {passive: true});
-function fimDoToqueVoz(e){
-  if (!segurandoVoz || toqueVozId === null) return;
-  for (let k = 0; k < e.changedTouches.length; k++)
-    if (e.changedTouches[k].identifier === toqueVozId) { soltarVoz(); return; }
-}
-window.addEventListener('touchend', fimDoToqueVoz, {passive: true});
-/* Toque cancelado pelo sistema (rolar a lista com o outro
-   dedo, gesto do aparelho) NÃO é ela soltando: a gravação
-   continua até o dedo do microfone sair da tela. */
-window.addEventListener('touchcancel', e => {
-  if (!segurandoVoz || toqueVozId === null) return;
-  for (let k = 0; k < e.changedTouches.length; k++)
-    if (e.changedTouches[k].identifier === toqueVozId)
-      ponteiroCanceladoVoz = true;
-}, {passive: true});
-btnVoz.addEventListener('contextmenu', e => e.preventDefault());
-/* Lista de produtos: o outro dedo rola enquanto ela segura
-   o microfone e fala. Nada aqui para a voz; a rolagem dela
-   só avisa a lista pra não rolar sozinha por cima do dedo. */
-const listaProdutosVozEl = $('#lista-voz-produtos');
-listaProdutosVozEl.addEventListener('pointerdown', e => {
-  if (e.pointerId === ponteiroVoz) return;
-  rolandoListaVoz = true;
-  ultimoScrollManualVoz = Date.now();
-});
-function fimDaRolagemListaVoz(e){
-  if (e.pointerId === ponteiroVoz) return;
-  rolandoListaVoz = false;
-  ultimoScrollManualVoz = Date.now();
-}
-listaProdutosVozEl.addEventListener('pointerup', fimDaRolagemListaVoz);
-listaProdutosVozEl.addEventListener('pointercancel', fimDaRolagemListaVoz);
-listaProdutosVozEl.addEventListener('scroll', () => {
-  /* Rolagem dela (inclusive o embalo depois de tirar o
-     dedo) renova o aviso; a rolagem automática da lista,
-     sozinha, não. */
-  if (rolandoListaVoz || Date.now() - ultimoScrollManualVoz < 2000)
-    ultimoScrollManualVoz = Date.now();
-}, {passive: true});
-document.querySelector('.lista-voz')
-  .addEventListener('contextmenu', e => e.preventDefault());
-/* Teclado igual ao dedo: segura Espaço ou Enter, solta pra enviar. */
-btnVoz.addEventListener('keydown', e => {
-  if ((e.key !== ' ' && e.key !== 'Enter') || e.repeat) return;
-  e.preventDefault();
-  if (segurandoVoz) return;
-  segurandoVoz = true;
-  ponteiroVoz = 'teclado';
-  ponteiroCanceladoVoz = false;
-  escutaComecouVoz = false;
-  mostrarListaVoz(true);
-  iniciarVoz();
-});
-btnVoz.addEventListener('keyup', e => {
-  if ((e.key !== ' ' && e.key !== 'Enter') || ponteiroVoz !== 'teclado') return;
-  e.preventDefault();
-  soltarVoz();
-});
+/* Sem microfone na Atendente: só o teclado abre o Novo pedido digitado. */
 
 document.querySelectorAll('[data-pag-novo]').forEach(b => {
   b.addEventListener('click', () => {
