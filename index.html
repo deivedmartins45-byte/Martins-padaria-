@@ -225,6 +225,8 @@ textarea{min-height:72px;resize:vertical}
    (5 toques no desenho) continuam os mesmos. Só o visual mudou. */
 #login{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;background:#000;font-family:inherit;overflow-y:auto;overflow-x:hidden}
 #login[hidden]{display:none}
+#loginForm[hidden]{display:none}
+#login.so-visual .brand-hero{padding-bottom:0}
 #login .brand-hero{background:transparent;box-shadow:none;margin:0;padding:0 0 34px;border-radius:0;text-align:center}
 #login .login-p-circulo{width:112px;height:112px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#e879f9 0%,#c026d3 38%,#7c3aed 100%);box-shadow:0 0 34px rgba(192,38,211,.85),0 0 72px rgba(124,58,237,.55)}
 #login .login-p-circulo .brand-p{width:74px;height:60px;margin:0;filter:none}
@@ -2343,7 +2345,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
     <h1 class="brand-title">Ped<span>dio</span></h1>
     <p class="brand-slogan">Sabor e praticidade todo dia!</p>
   </div>
-  <form class="lcard" id="loginForm" autocomplete="on">
+  <form class="lcard" id="loginForm" autocomplete="on" hidden>
     <label for="lEmail">E-mail</label>
     <input id="lEmail" type="email" placeholder="seu@email.com" autocomplete="username" required>
     <label for="lPass">Senha</label>
@@ -8384,23 +8386,34 @@ applyView();
   }
   var started = false;
   if (!window.firebase || !firebase.auth) {
+    form.hidden = false;
     err.textContent = "Não foi possível carregar o login. Verifique a internet.";
     return;
   }
   if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
   var auth = firebase.auth();
-  /* v3.4: funções do dono ESCONDIDAS por padrão — só aparecem no
-     celular do dono. Na tela de login, toca 5 vezes no desenho/título
-     "Peddio" para mostrar a caixinha. O botão "Sair" só
-     aparece dentro do app se este celular já estiver no modo do dono.
-     Nos outros celulares não aparece nada disso: só o login normal. */
+  /* Login e senha só no celular administrador (modo dono).
+     Nos outros celulares aparece só o visual: símbolo, Peddio e
+     "Sabor e praticidade todo dia!", sem e-mail, senha ou botão.
+     Se já estiver logado, entra direto nas funções. Num celular
+     novo ainda sem login, tocar 5 vezes no símbolo mostra o login
+     escondido só para configurar, sem a caixinha de administrador.
+     O botão "Sair" só aparece dentro do app no modo do dono. */
   var LOGIN_SEMPRE_KEY = 'martins-login-sempre-v3';
   var pedirSempre = false;
   try { pedirSempre = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
   var chkSempre = document.getElementById('lSempreLogin');
   var labelDono = document.getElementById('lcheck-dono');
-  if (chkSempre) chkSempre.checked = pedirSempre;
-  if (labelDono) labelDono.hidden = !pedirSempre;
+  var loginRevelado = false;
+  function aplicarVisualEntrada(){
+    var dono = false;
+    try { dono = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
+    if (form) form.hidden = !dono && !loginRevelado;
+    if (box) box.classList.toggle('so-visual', !!(form && form.hidden));
+    if (chkSempre) chkSempre.checked = dono;
+    if (labelDono) labelDono.hidden = !dono;
+  }
+  aplicarVisualEntrada();
   var btnSair = document.getElementById('btn-sair');
   function mostrarSairSeDono(){
     var dono = false;
@@ -8417,7 +8430,8 @@ applyView();
     toquesLogo++;
     if (toquesLogo >= 5) {
       toquesLogo = 0;
-      if (labelDono) labelDono.hidden = false;
+      loginRevelado = true;
+      aplicarVisualEntrada();
     }
   });
   /* v3.5: você já está logado, então não vê a tela de login para
@@ -8461,12 +8475,7 @@ applyView();
       if (!started) { started = true; connect(); }
     } else {
       box.hidden = false;
-      if (labelDono) {
-        var donoAgora = false;
-        try { donoAgora = localStorage.getItem(LOGIN_SEMPRE_KEY) === '1'; } catch (e) {}
-        labelDono.hidden = !donoAgora;
-        if (chkSempre) chkSempre.checked = donoAgora;
-      }
+      aplicarVisualEntrada();
       document.getElementById('rolePicker').hidden = true;
       document.getElementById('rolebar').hidden = true;
       var navInferior = document.getElementById('barra-inferior');
