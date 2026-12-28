@@ -5,14 +5,12 @@
  * SOMENTE os aparelhos da MESMA padaria (mesmo uid) cuja função é a
  * destinatária, e envia um push para esses aparelhos pelo FCM.
  *
- * Mapeamento (documentado — preparo não notifica ninguém):
- *   novo    -> chapa      (a atendente criou o pedido, a chapa precisa saber)
- *   preparo -> ninguém    (a chapa já está com o pedido na mão)
- *   pronto  -> balcao + atendente (v3.1: o Pronto voltou a aparecer no quadro,
- *              mas vai sozinho ao balcão em 3 segundos; o Balcão já precisa
- *              saber quando fica pronto, e a Atendente também)
- *   balcao  -> balcao + atendente (o pedido chegou ao balcão para entregar)
- *   entregue -> ninguém   (o ciclo acabou)
+ * Mapeamento em etapas (uma etapa avisa só quem recebe o pedido):
+ *   novo     -> ninguém  (a atendente acabou de lançar o pedido)
+ *   preparo  -> chapa    (a atendente enviou o pedido para a chapa)
+ *   pronto   -> atendente (a chapa devolveu o pedido para a atendente)
+ *   balcao   -> balcao   (a atendente encaminhou o pedido ao balcão)
+ *   entregue -> ninguém  (o ciclo acabou)
  *
  * Separação entre padarias: o gatilho é lojas/{uid}/pedidos/{pedidoId} e
  * os tokens são lidos só em lojas/{uid}/dispositivos. Não existe coleção
@@ -27,16 +25,14 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 const DESTINO_POR_STATUS = {
-  novo: ['chapa'],
-  // v3.1: o Pronto voltou a aparecer no quadro e vai sozinho ao balcão
-  // em 3 segundos — avisa o Balcão E a Atendente quando fica pronto.
-  pronto: ['balcao', 'atendente'],
-  balcao: ['balcao', 'atendente'],
-  // preparo e entregue: sem notificação (ver comentário acima).
+  preparo: ['chapa'],
+  pronto: ['atendente'],
+  balcao: ['balcao'],
+  // novo e entregue: sem notificação (ver comentário acima).
 };
 
 const TITULO_POR_STATUS = {
-  novo: 'Novo pedido na chapa',
+  preparo: 'Novo pedido na chapa',
   pronto: 'Pedido pronto',
   balcao: 'Pedido no balcão',
 };
@@ -66,10 +62,10 @@ exports.notificarMudancaDePedido = onDocumentWritten(
     const cliente = depois.cliente ? ' (' + depois.cliente + ')' : '';
     const titulo = TITULO_POR_STATUS[statusNovo] || 'Martins Padaria';
     const corpo =
-      statusNovo === 'novo'
+      statusNovo === 'preparo'
         ? 'Pedido ' + numero + cliente + ' chegou na chapa.'
         : statusNovo === 'pronto'
-          ? 'Pedido ' + numero + cliente + ' está pronto. Vai ao balcão sozinho.'
+          ? 'Pedido ' + numero + cliente + ' está pronto para a atendente encaminhar ao balcão.'
           : 'Pedido ' + numero + cliente + ' está no balcão para entregar.';
 
     // Lê SÓ os aparelhos desta padaria (mesmo uid) com a função de destino.
