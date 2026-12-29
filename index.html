@@ -548,6 +548,24 @@ textarea{min-height:72px}
 .resumo-busca::placeholder{color:#c9a5f2}
 .resumo-clientes-titulo{margin:20px 0 2px;font-size:18px;font-weight:900;color:#fff}
 .resumo-clientes-sub{margin:0;font-size:13.5px;color:#c9a5f2}
+.resumo-frase{border:1px solid rgba(192,132,252,.45);border-radius:20px;padding:18px;background:rgba(59,20,112,.35);font-size:19px}
+.resumo-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.resumo-card{border:1px solid rgba(192,132,252,.45);border-radius:20px;padding:16px;background:rgba(59,20,112,.35)}
+.resumo-card small{display:block;font-size:14px;line-height:1.35;color:#d8b4fe}
+.resumo-card strong{display:block;margin-top:6px;font-size:30px;line-height:1.1;color:#fff;white-space:nowrap}
+.resumo-secao-titulo{margin:24px 0 12px;font-size:19px;font-weight:900;color:#fff}
+.resumo-pico-linha{display:grid;grid-template-columns:38px 1fr 86px;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:#e9d5ff}
+.resumo-pico-barra{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.resumo-pico-barra span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#a855f7,#c084fc)}
+.resumo-pico-qtd{text-align:right;color:#d8b4fe;white-space:nowrap}
+.resumo-ranking{list-style:none;margin:0;padding:6px 16px;border:1px solid rgba(192,132,252,.45);border-radius:20px;background:rgba(59,20,112,.35)}
+.resumo-ranking li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(192,132,252,.25);font-size:16px;color:#f3edff}
+.resumo-ranking li:first-child{border-top:0}
+.resumo-ranking strong{color:#fff}
+.resumo-clientes-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.resumo-clientes-topo .resumo-clientes-titulo{margin:0}
+.resumo-inverter{flex:0 0 auto;border:1px solid rgba(216,180,254,.65);border-radius:999px;padding:9px 13px;background:rgba(59,20,112,.55);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+@media (max-width:400px){.resumo-card strong{font-size:25px}.resumo-pico-linha{grid-template-columns:34px 1fr 76px}}
 .vendas-acoes{margin-top:22px;display:flex;flex-direction:column;gap:12px}
 .btn-enviar-resumo{width:100%;border:0;border-radius:16px;min-height:58px;padding:14px 18px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:18px;font-weight:900;box-shadow:0 8px 22px rgba(147,51,234,.45);cursor:pointer}
 .btn-enviar-resumo:active{transform:scale(.99)}
@@ -3272,6 +3290,7 @@ function renderResumo(){
    aparece pelo número do pedido. */
 let historicoDia = 'hoje';        // 'hoje' ou 'ontem'
 let resumoBusca = '';             // busca pelo nome do cliente
+let resumoUltimoPrimeiro = false;  // ordem da lista de clientes
 /* Data certinha da venda, só do registro salvo, sem inventar:
    usa o campo data (AAAA-MM-DD) gravado no Pagamento do Balcão,
    mostrado como DD/MM/AAAA ao lado da hora guardada. Registro
@@ -3326,12 +3345,11 @@ function renderDetalheVendas(){
   const media = r.pedidosPagos ? r.totalVendido / r.pedidosPagos : 0;
   const maisSaiu = r.produtos.length ? r.produtos[0] : null;
   const topo = cabecalho + `
-    <div class="vendas-total">
-      <small>Vendeu ${diaTexto}</small>
-      <strong>${brl(r.totalVendido)}</strong>
-      <span>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'pedido entregue' : 'pedidos entregues'}</span>
-    </div>
-    <p class="resumo-frase">${ontem ? 'Ontem foram' : 'Hoje já foram'} <strong>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'pedido' : 'pedidos'}</strong> e a padaria vendeu <strong>${brl(r.totalVendido)}</strong>. Cada cliente gastou, em média, <strong>${brl(media)}</strong>.${maisSaiu ? ` O que mais saiu foi <strong>${esc(maisSaiu.nome)}</strong>.` : ''}</p>`;
+    <p class="resumo-frase">${ontem ? 'Ontem passaram' : 'Hoje passaram'} <strong>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'cliente' : 'clientes'}</strong> e a padaria vendeu <strong>${brl(r.totalVendido)}</strong>.</p>
+    <div class="resumo-cards">
+      <div class="resumo-card"><small>Vendeu ${diaTexto}</small><strong>${brl(r.totalVendido)}</strong></div>
+      <div class="resumo-card"><small>Cada cliente gastou, em média</small><strong>${brl(media)}</strong></div>
+    </div>`;
   if (!lista.length) {
     box.innerHTML = topo +
       (ontem
@@ -3345,12 +3363,47 @@ function renderDetalheVendas(){
   const ordenadas = lista.slice().sort((x, y) =>
     String(x.registradoEm || x.hora || '').localeCompare(String(y.registradoEm || y.hora || '')));
   const busca = resumoBusca.trim().toLowerCase();
+  const naOrdem = resumoUltimoPrimeiro ? ordenadas.slice().reverse() : ordenadas;
   const visiveis = busca
-    ? ordenadas.filter(v => String(v.cliente || '').toLowerCase().includes(busca))
-    : ordenadas;
+    ? naOrdem.filter(v => String(v.cliente || '').toLowerCase().includes(busca))
+    : naOrdem;
+  /* Horário de pico: conta os pedidos entregues por hora, com
+     a hora guardada em cada venda. Mostra as 5 horas mais
+     movimentadas, na ordem do relógio; a barra compara com a
+     hora mais cheia, que vale 100%. */
+  const porHora = {};
+  lista.forEach(v => {
+    let hora = null;
+    const mHora = /^(\d{1,2})/.exec(String((v && v.hora) || '').trim());
+    if (mHora) hora = Number(mHora[1]);
+    else if (v && v.registradoEm) {
+      const d = new Date(v.registradoEm);
+      if (!isNaN(d)) hora = d.getHours();
+    }
+    if (hora != null && hora >= 0 && hora <= 23) porHora[hora] = (porHora[hora] || 0) + 1;
+  });
+  const horasPico = Object.keys(porHora)
+    .map(h => ({hora: Number(h), qtd: porHora[h]}))
+    .sort((a, b) => b.qtd - a.qtd || a.hora - b.hora)
+    .slice(0, 5)
+    .sort((a, b) => a.hora - b.hora);
+  const maiorHora = horasPico.length ? Math.max.apply(null, horasPico.map(x => x.qtd)) : 0;
+  const pico = horasPico.length ? `
+    <h4 class="resumo-secao-titulo">Horário de pico</h4>
+    ${horasPico.map(x => {
+      const pct = maiorHora ? Math.round(x.qtd / maiorHora * 100) : 0;
+      return `<div class="resumo-pico-linha"><span>${x.hora}h</span><div class="resumo-pico-barra"><span style="width:${pct}%"></span></div><span class="resumo-pico-qtd">${x.qtd} ${x.qtd === 1 ? 'pedido' : 'pedidos'} · ${pct}%</span></div>`;
+    }).join('')}` : '';
+  const ranking = r.produtos.length ? `
+    <h4 class="resumo-secao-titulo">O que mais sai</h4>
+    <ol class="resumo-ranking">${r.produtos.slice(0, 5).map((x, idx) =>
+      `<li><span>${idx + 1}. ${esc(x.nome)}</span><strong>${Number.isInteger(x.qtd) ? x.qtd : x.qtd.toLocaleString('pt-BR')}</strong></li>`).join('')}</ol>` : '';
   const clientes = `
-    <h4 class="resumo-clientes-titulo">Clientes de ${diaTexto}</h4>
-    <p class="resumo-clientes-sub">Em ordem de chegada: o primeiro em cima, o último embaixo.</p>
+    <div class="resumo-clientes-topo">
+      <h4 class="resumo-clientes-titulo">Clientes de ${diaTexto}</h4>
+      <button type="button" class="resumo-inverter" data-acao="inverter-ordem">${resumoUltimoPrimeiro ? 'Ver o primeiro primeiro' : 'Ver o último primeiro'}</button>
+    </div>
+    <p class="resumo-clientes-sub">${resumoUltimoPrimeiro ? 'Do último cliente para o primeiro.' : 'Em ordem de chegada: o primeiro em cima, o último embaixo.'}</p>
     <input class="resumo-busca" id="resumo-busca" type="search" placeholder="Buscar pelo nome do cliente" value="${esc(resumoBusca)}" aria-label="Buscar pelo nome do cliente">` +
     (visiveis.length
       ? `<ul class="vendas-lista">${visiveis.map(v => {
@@ -3371,7 +3424,7 @@ function renderDetalheVendas(){
            </li>`;
          }).join('')}</ul>`
       : '<p class="resumo-vazio">Nenhum cliente com esse nome ' + diaTexto + '.</p>');
-  box.innerHTML = topo + clientes;
+  box.innerHTML = topo + pico + ranking + clientes;
 }
 /* Tocar no botão Histórico (só existe no Balcão): Plus e Pro
    abrem a tela separada do histórico; no Básico, o botão com
@@ -3384,6 +3437,7 @@ function mostrarDetalheVendas(viaConfig){
   historicoViaConfig = !!viaConfig;
   historicoDia = 'hoje';
   resumoBusca = '';
+  resumoUltimoPrimeiro = false;
   const msgEnviar = document.getElementById('enviar-resumo-msg');
   if (msgEnviar) msgEnviar.textContent = '';
   renderResumo();
@@ -7065,6 +7119,11 @@ document.getElementById('vendas-detalhe').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-acao]');
   if (!btn) return;
   const acao = btn.getAttribute('data-acao');
+  if (acao === 'inverter-ordem') {
+    resumoUltimoPrimeiro = !resumoUltimoPrimeiro;
+    renderDetalheVendas();
+    return;
+  }
   if (acao !== 'dia-hoje' && acao !== 'dia-ontem') return;
   historicoDia = acao === 'dia-ontem' ? 'ontem' : 'hoje';
   resumoBusca = '';
