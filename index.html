@@ -542,6 +542,12 @@ textarea{min-height:72px}
 .vendas-modelo .venda-pag.sem-forma{color:#c9a5f2}
 .vendas-modelo .venda-valor{font-size:18px;color:#fff}
 .vendas-modelo .resumo-lista{margin-top:14px}
+.resumo-frase{margin:14px 0 0;font-size:17px;line-height:1.5;color:#f3edff}
+.resumo-frase strong{color:#fff}
+.resumo-busca{width:100%;margin-top:14px;border:1px solid rgba(192,132,252,.55);border-radius:14px;background:rgba(21,2,39,.65);color:#fff;padding:13px 14px;font:inherit;font-size:15px}
+.resumo-busca::placeholder{color:#c9a5f2}
+.resumo-clientes-titulo{margin:20px 0 2px;font-size:18px;font-weight:900;color:#fff}
+.resumo-clientes-sub{margin:0;font-size:13.5px;color:#c9a5f2}
 .vendas-acoes{margin-top:22px;display:flex;flex-direction:column;gap:12px}
 .btn-enviar-resumo{width:100%;border:0;border-radius:16px;min-height:58px;padding:14px 18px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-size:18px;font-weight:900;box-shadow:0 8px 22px rgba(147,51,234,.45);cursor:pointer}
 .btn-enviar-resumo:active{transform:scale(.99)}
@@ -2374,7 +2380,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
     <button type="button" class="small-btn btn-planos" id="btn-planos">✦ Ver planos</button>
     <!-- Histórico só na área do Balcão: começa escondido e o
          renderResumo só mostra na função Balcão, na tela #balcao. -->
-    <button type="button" class="small-btn btn-historico trancado" id="btn-historico" aria-label="Histórico de vendas, liberado no Plus" hidden>🔒 Histórico</button>
+    <button type="button" class="small-btn btn-historico" id="btn-historico" aria-label="Abrir o Resumo do dia" hidden>🧾 Resumo do dia</button>
   </div>
 </div>
 <div class="alert-banner" id="alert-banner" role="alert" hidden>
@@ -2551,27 +2557,17 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
     <div class="config-plano-box">
       <span class="config-plano-rotulo">Plano atual</span>
       <span class="config-plano-nome" id="config-plano">Plano Básico</span>
-      <span class="config-plano-desc" id="config-plano-desc">O Histórico fica liberado no Plano Plus e no Pro.</span>
+      <span class="config-plano-desc" id="config-plano-desc">Resumo do dia liberado só para o dono, por enquanto.</span>
     </div>
     <div class="config-divisor" aria-hidden="true"></div>
     <div class="config-lista">
-      <button type="button" class="config-item bloqueado" id="btn-config-central" aria-label="Central do Negócio, liberada só no Pro">
-        <span class="config-ico" id="config-central-ico" aria-hidden="true">🔒</span>
+      <button type="button" class="config-item" id="btn-config-resumo" aria-label="Abrir o Resumo do dia" hidden>
+        <span class="config-ico" aria-hidden="true">🧾</span>
         <span class="config-texto">
-          <span class="config-nome">Central do Negócio</span>
-          <span class="config-desc" id="config-central-desc">Bloqueada no Básico e no Plus · liberada só no Pro</span>
+          <span class="config-nome">Resumo do dia</span>
+          <span class="config-desc">Quanto vendeu e cada cliente do dia, em ordem</span>
         </span>
-        <span class="config-cadeado" id="config-central-cadeado" aria-hidden="true">🔒</span>
-        <span class="config-seta" id="config-central-seta" aria-hidden="true" hidden>›</span>
-      </button>
-      <button type="button" class="config-item bloqueado" id="btn-config-lista" aria-label="Lista Inteligente, liberada só no Pro">
-        <span class="config-ico" id="config-lista-ico" aria-hidden="true">🔒</span>
-        <span class="config-texto">
-          <span class="config-nome">Lista Inteligente</span>
-          <span class="config-desc" id="config-lista-desc">Bloqueada no Básico e no Plus · liberada só no Pro</span>
-        </span>
-        <span class="config-cadeado" id="config-lista-cadeado" aria-hidden="true">🔒</span>
-        <span class="config-seta" id="config-lista-seta" aria-hidden="true" hidden>›</span>
+        <span class="config-seta" aria-hidden="true">›</span>
       </button>
       <button type="button" class="config-item" id="btn-config-notify">
         <span class="config-ico" aria-hidden="true">🔔</span>
@@ -2581,183 +2577,8 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         </span>
         <span class="config-seta" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="config-item bloqueado" id="btn-config-historico" aria-label="Histórico de vendas, liberado no Plus">
-        <span class="config-ico" id="config-historico-ico" aria-hidden="true">🔒</span>
-        <span class="config-texto">
-          <span class="config-nome">Histórico</span>
-          <span class="config-desc" id="config-historico-desc">Bloqueado no Básico · liberado no Plus e no Pro</span>
-        </span>
-        <span class="config-cadeado" id="config-historico-cadeado" aria-hidden="true">🔒</span>
-        <span class="config-seta" id="config-historico-seta" aria-hidden="true" hidden>›</span>
-      </button>
-      <button type="button" class="config-item bloqueado" id="btn-config-calc" aria-label="Calculadora do comércio, liberada no Plus">
-        <span class="config-ico" id="config-calc-ico" aria-hidden="true">🔒</span>
-        <span class="config-texto">
-          <span class="config-nome">Calculadora do comércio</span>
-          <span class="config-desc" id="config-calc-desc">Bloqueada no Básico · liberada no Plus e no Pro</span>
-        </span>
-        <span class="config-cadeado" id="config-calc-cadeado" aria-hidden="true">🔒</span>
-        <span class="config-seta" id="config-calc-seta" aria-hidden="true" hidden>›</span>
-      </button>
     </div>
     <button type="button" class="config-fechar" id="btn-voltar-config-avancados">← Voltar</button>
-    </div>
-  </div>
-</div>
-
-<!-- Central do Negócio (só no Pro; no Básico e no Plus o item
-     nas Configurações tem cadeado e leva a assinar o Pro):
-     área do proprietário, dentro das Configurações. Visual da
-     imagem de referência: fundo roxo escuro, selo Automático,
-     maço de dinheiro grande em holograma com feixe de luz e
-     base circular brilhante, maços menores flutuando nos
-     cantos, frase curta e dois hexágonos luminosos com Hoje e
-     Ontem até agora — tudo desenhado no celular (SVG/CSS), sem
-     imagem externa e sem gastar Firebase. Bem diferente da
-     Lista Inteligente Jarvis. As 5 partes (o que foi
-     identificado, qual dado comprova, por que merece atenção,
-     qual decisão considerar e os dados da oportunidade) só
-     aparecem ao tocar em Explorar — tudo calculado das vendas
-     reais de hoje contra ontem até esta hora (gaveta de
-     vendas). Abaixo, até 2 outras discretas. Sem dados
-     suficientes: frase curta e os hexágonos, sem inventar. -->
-<div id="central-overlay" hidden>
-  <div class="central-wrap" role="dialog" aria-modal="true" aria-labelledby="central-titulo">
-    <div class="central-topo">
-      <h2 class="central-titulo" id="central-titulo">Central do <span>Negócio</span></h2>
-      <span class="central-auto"><i aria-hidden="true"></i>Automático</span>
-    </div>
-    <!-- Holograma do dinheiro: desenho só no celular. O maço é
-         definido uma vez e reusado grande no centro e menor
-         nos quatro cantos, flutuando sobre o feixe e a base. -->
-    <svg class="central-cena" viewBox="0 0 360 336" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="central-topo-nota" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#dbe77e"/><stop offset="1" stop-color="#a9bd4b"/>
-        </linearGradient>
-        <linearGradient id="central-frente-nota" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#8fa03f"/><stop offset="1" stop-color="#66742c"/>
-        </linearGradient>
-        <linearGradient id="central-lado-nota" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#a3b44c"/><stop offset="1" stop-color="#77863a"/>
-        </linearGradient>
-        <linearGradient id="central-feixe" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#c084fc" stop-opacity=".08"/>
-          <stop offset="1" stop-color="#a855f7" stop-opacity=".5"/>
-        </linearGradient>
-        <radialGradient id="central-base-brilho" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#d8b4fe" stop-opacity=".75"/>
-          <stop offset=".62" stop-color="#a855f7" stop-opacity=".35"/>
-          <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="central-halo" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#a855f7" stop-opacity=".45"/>
-          <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-        </radialGradient>
-        <!-- Maço de dinheiro: topo, frente e lado, com a faixa
-             laranja no meio e as linhas das notas empilhadas. -->
-        <g id="central-maco">
-          <polygon points="15,62 165,112 165,160 15,110" fill="url(#central-frente-nota)" stroke="#55631f" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="165,112 205,78 205,126 165,160" fill="url(#central-lado-nota)" stroke="#55631f" stroke-width="2" stroke-linejoin="round"/>
-          <g stroke="rgba(52,64,18,.55)" stroke-width="2">
-            <path d="M15 70L165 120M15 79L165 129M15 88L165 138M15 97L165 147M15 105L165 155"/>
-            <path d="M165 120L205 86M165 129L205 95M165 138L205 104M165 147L205 113M165 155L205 121"/>
-          </g>
-          <polygon points="75,82 99,90 99,138 75,130" fill="#f2b04a" stroke="#c96a1e" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="55,28 205,78 165,112 15,62" fill="url(#central-topo-nota)" stroke="#66742c" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="63,38 194,81 162,103 33,60" fill="none" stroke="rgba(85,99,31,.75)" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="115,48 139,56 99,90 75,82" fill="#f6bd5c" stroke="#c96a1e" stroke-width="2" stroke-linejoin="round"/>
-          <g fill="none" stroke="#66742c" stroke-width="2">
-            <ellipse cx="70" cy="56" rx="15" ry="9" transform="rotate(18 70 56)"/>
-            <ellipse cx="153" cy="84" rx="15" ry="9" transform="rotate(18 153 84)"/>
-          </g>
-          <g fill="#55631f" font-size="15" font-weight="900" text-anchor="middle">
-            <text x="70" y="61" transform="rotate(18 70 56)">$</text>
-            <text x="153" y="89" transform="rotate(18 153 84)">$</text>
-          </g>
-        </g>
-      </defs>
-      <ellipse cx="180" cy="150" rx="165" ry="128" fill="url(#central-halo)"/>
-      <!-- Feixe de luz do holograma até a base circular. -->
-      <polygon points="118,196 242,196 294,294 66,294" fill="url(#central-feixe)"/>
-      <g class="central-base-pulso">
-        <ellipse cx="180" cy="296" rx="112" ry="25" fill="url(#central-base-brilho)"/>
-        <ellipse cx="180" cy="296" rx="104" ry="22" fill="none" stroke="#d8b4fe" stroke-width="2.5"/>
-        <ellipse cx="180" cy="296" rx="76" ry="15" fill="none" stroke="rgba(216,180,254,.65)" stroke-width="1.5"/>
-        <!-- Rodinha girando: anéis tracejados correndo pela base. -->
-        <ellipse class="central-rodinha" cx="180" cy="296" rx="104" ry="22" fill="none" stroke="#f3e8ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="16 12"/>
-        <ellipse class="central-rodinha-rev" cx="180" cy="296" rx="76" ry="15" fill="none" stroke="rgba(243,232,255,.9)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 9"/>
-      </g>
-      <!-- Maços menores flutuando nos cantos. -->
-      <g transform="translate(-6 16) scale(.36)"><g class="central-flutua" style="animation-delay:-.6s"><use href="#central-maco" transform="rotate(-7 110 95)"/></g></g>
-      <g transform="translate(274 4) scale(.4)"><g class="central-flutua" style="animation-delay:-1.7s"><use href="#central-maco" transform="rotate(5 110 95)"/></g></g>
-      <g transform="translate(-14 172) scale(.38)"><g class="central-flutua" style="animation-delay:-2.4s"><use href="#central-maco" transform="rotate(6 110 95)"/></g></g>
-      <g transform="translate(278 178) scale(.42)"><g class="central-flutua" style="animation-delay:-1.1s"><use href="#central-maco" transform="rotate(-5 110 95)"/></g></g>
-      <!-- Maço grande no centro do holograma, girando em 3D
-           suave e flutuando sobre a rodinha. -->
-      <g transform="translate(52 42) scale(1.08)"><g class="central-gira"><use href="#central-maco"/></g></g>
-    </svg>
-    <div id="central-corpo" aria-live="polite"></div>
-    <button type="button" class="central-voltar" id="btn-fechar-central">← Voltar</button>
-  </div>
-</div>
-
-<!-- Lista Inteligente (só do chefe, só no Pro; no Básico e no
-     Plus o item nas Configurações tem cadeado e leva a assinar
-     o Pro): monta sozinha a lista de amanhã das vendas reais
-     de hoje e de ontem já registradas — o que ter mais, o que
-     ter menos e o que manter, com quantidade sugerida e
-     leitura de relance. Enviar lista abre o compartilhamento
-     do celular ou copia o texto. Sem vendas suficientes dos
-     dois dias, avisa curto, sem inventar quantidade. -->
-<div id="lista-overlay" hidden>
-  <div class="lista-wrap" role="dialog" aria-modal="true" aria-labelledby="lista-titulo">
-    <span class="hud-canto tl" aria-hidden="true"></span>
-    <span class="hud-canto tr" aria-hidden="true"></span>
-    <span class="hud-canto bl" aria-hidden="true"></span>
-    <span class="hud-canto br" aria-hidden="true"></span>
-    <div class="lista-topo">
-      <div>
-        <span class="lista-eyebrow" aria-hidden="true">Peddio // Amanhã</span>
-        <h2 class="lista-titulo" id="lista-titulo">Lista <span>Inteligente</span></h2>
-      </div>
-      <span class="lista-live"><i aria-hidden="true"></i>Automático</span>
-    </div>
-    <div id="lista-corpo" aria-live="polite"></div>
-    <button type="button" class="lista-enviar" id="btn-enviar-lista" hidden>Enviar lista ▸</button>
-    <p class="lista-enviar-msg" id="enviar-lista-msg" aria-live="polite"></p>
-    <button type="button" class="lista-voltar" id="btn-fechar-lista">← Voltar</button>
-  </div>
-</div>
-
-<!-- Calculadora do comércio: troco com as notas para entregar,
-     desconto, lucro/margem, dividir a conta, preço por peso ou
-     quantidade e a conta normal — tudo sem sair do Peddio. -->
-<div id="calc-overlay" hidden>
-  <div class="calc-wrap" role="dialog" aria-modal="true" aria-labelledby="calc-titulo">
-    <div class="calc-topo">
-      <button type="button" class="calc-voltar" id="btn-fechar-calc">← Voltar</button>
-      <h2 class="calc-titulo" id="calc-titulo">Calculadora <span>do comércio</span></h2>
-      <button type="button" class="calc-limpar-topo" id="btn-calc-limpar-topo">Limpar</button>
-    </div>
-    <p class="calc-sub">Troco, desconto, lucro e mais — direto, sem sair do Peddio.</p>
-    <div class="calc-modos" id="calc-modos" role="group" aria-label="Modo da calculadora"></div>
-    <div id="calc-corpo"></div>
-    <div class="calc-resultado" aria-live="polite">
-      <p class="calc-resultado-rotulo" id="calc-resultado-rotulo">Resultado</p>
-      <p class="calc-resultado-valor" id="calc-resultado-valor">—</p>
-      <p class="calc-resultado-detalhe" id="calc-resultado-detalhe"></p>
-    </div>
-    <div class="calc-acoes">
-      <button type="button" class="calc-acao calc-copiar" id="btn-calc-copiar">Copiar resultado</button>
-      <button type="button" class="calc-acao calc-limpar-tudo" id="btn-calc-limpar">Limpar tudo</button>
-    </div>
-    <div class="calc-historico" id="calc-historico" hidden>
-      <h3>Últimas contas</h3>
-      <ul id="calc-historico-lista"></ul>
-    </div>
-    <div class="calc-teclado">
-      <div class="calc-teclas" id="calc-teclas" role="group" aria-label="Teclado da calculadora"></div>
     </div>
   </div>
 </div>
@@ -3235,21 +3056,10 @@ function ehDono(){
   try { return localStorage.getItem('martins-login-sempre-v3') === '1'; } catch (e) { return false; }
 }
 function limiteDoPlano(){ return (PLANOS[planoAtual] || PLANOS.basico).limite; }
-function temResumo(){ return planoAtual === 'plus' || planoAtual === 'pro'; }
-/* Central do Negócio: fechada, só no Pro. No Básico e no Plus
-   o item fica com cadeado nas Configurações, sem oportunidade
-   nem contagem, e tocar leva a assinar o Pro. */
-function temCentral(){ return planoAtual === 'pro'; }
-/* Lista Inteligente: função só do chefe, fechada, só no Pro.
-   No Básico e no Plus o item fica com cadeado nas
-   Configurações, sem lista nem contagem, e tocar leva a
-   assinar o Pro. */
-function temLista(){ return planoAtual === 'pro'; }
-/* Calculadora do comércio: fechada no Básico, liberada no
-   Plus e no Pro (pacote inteiro no Pro). No Básico o item
-   fica com cadeado nas Configurações e tocar leva a assinar
-   o Plus, igual ao Histórico. */
-function temCalculadora(){ return planoAtual === 'plus' || planoAtual === 'pro'; }
+/* Resumo do dia: liberado por enquanto, independente do plano,
+   mas só o dono vê — é teste, até o dono aprovar o jeito final.
+   Quem não é dono nem vê o botão, e a tela não abre. */
+function temResumo(){ return ehDono(); }
 /* Tela limpa em TODOS os planos: tira o quadrado grande do
    Peddio e deixa no topo só Função, Trocar função, Ver planos
    e Configurações. Antes ela só ligava no Básico, e como a
@@ -3270,102 +3080,12 @@ function aplicarVisualLimpo(){
   const sub = document.getElementById('config-plano');
   if (sub) sub.textContent = 'Plano ' + (PLANOS[planoAtual] || PLANOS.basico).nome;
   const planoDesc = document.getElementById('config-plano-desc');
-  if (planoDesc) planoDesc.textContent = temResumo()
-    ? 'Histórico de vendas liberado neste plano.'
-    : 'O Histórico fica liberado no Plano Plus e no Pro.';
-  const ico = document.getElementById('config-historico-ico');
-  const desc = document.getElementById('config-historico-desc');
-  const item = document.getElementById('btn-config-historico');
-  const cadeado = document.getElementById('config-historico-cadeado');
-  const seta = document.getElementById('config-historico-seta');
-  if (item) item.classList.toggle('bloqueado', !temResumo());
-  if (cadeado) cadeado.hidden = temResumo();
-  if (seta) seta.hidden = !temResumo();
-  if (temResumo()) {
-    if (ico) ico.textContent = '🧾';
-    if (desc) desc.textContent = 'Vendas de hoje e de ontem';
-    if (item) item.setAttribute('aria-label', 'Abrir o histórico de vendas');
-  } else {
-    if (ico) ico.textContent = '🔒';
-    if (desc) desc.textContent = 'Bloqueado no Básico · liberado no Plus e no Pro';
-    if (item) item.setAttribute('aria-label', 'Histórico de vendas, liberado no Plus');
-  }
-  /* Central do Negócio só no Pro: no Básico e no Plus fica com
-     cadeado dos dois lados, sem oportunidade nem contagem; só
-     no Pro o cadeado some e volta a seta. Se o plano sair do
-     Pro com a Central aberta, fecha e limpa na hora, para
-     nenhuma oportunidade continuar aparecendo. */
-  const centralIco = document.getElementById('config-central-ico');
-  const centralDesc = document.getElementById('config-central-desc');
-  const centralItem = document.getElementById('btn-config-central');
-  const centralCadeado = document.getElementById('config-central-cadeado');
-  const centralSeta = document.getElementById('config-central-seta');
-  if (centralItem) centralItem.classList.toggle('bloqueado', !temCentral());
-  if (centralCadeado) centralCadeado.hidden = temCentral();
-  if (centralSeta) centralSeta.hidden = !temCentral();
-  if (temCentral()) {
-    if (centralIco) centralIco.textContent = '💡';
-    if (centralDesc) centralDesc.textContent = 'Área do proprietário · oportunidade do dia';
-    if (centralItem) centralItem.setAttribute('aria-label', 'Abrir a Central do Negócio, área do proprietário');
-  } else {
-    if (centralIco) centralIco.textContent = '🔒';
-    if (centralDesc) centralDesc.textContent = 'Bloqueada no Básico e no Plus · liberada só no Pro';
-    if (centralItem) centralItem.setAttribute('aria-label', 'Central do Negócio, liberada só no Pro');
-    const ovCentral = document.getElementById('central-overlay');
-    if (ovCentral && !ovCentral.hidden) ovCentral.hidden = true;
-    const corpoCentral = document.getElementById('central-corpo');
-    if (corpoCentral) corpoCentral.innerHTML = '';
-  }
-  /* Lista Inteligente só no Pro: no Básico e no Plus fica com
-     cadeado dos dois lados, sem lista nem contagem; só no Pro
-     o cadeado some e volta a seta. Se o plano sair do Pro com
-     a lista aberta, fecha e limpa na hora, para nenhuma
-     quantidade continuar aparecendo. */
-  const listaIco = document.getElementById('config-lista-ico');
-  const listaDesc = document.getElementById('config-lista-desc');
-  const listaItem = document.getElementById('btn-config-lista');
-  const listaCadeado = document.getElementById('config-lista-cadeado');
-  const listaSeta = document.getElementById('config-lista-seta');
-  if (listaItem) listaItem.classList.toggle('bloqueado', !temLista());
-  if (listaCadeado) listaCadeado.hidden = temLista();
-  if (listaSeta) listaSeta.hidden = !temLista();
-  if (temLista()) {
-    if (listaIco) listaIco.textContent = '📋';
-    if (listaDesc) listaDesc.textContent = 'Só pro chefe · lista de amanhã pronta';
-    if (listaItem) listaItem.setAttribute('aria-label', 'Abrir a Lista Inteligente, só do chefe');
-  } else {
-    if (listaIco) listaIco.textContent = '🔒';
-    if (listaDesc) listaDesc.textContent = 'Bloqueada no Básico e no Plus · liberada só no Pro';
-    if (listaItem) listaItem.setAttribute('aria-label', 'Lista Inteligente, liberada só no Pro');
-    const ovLista = document.getElementById('lista-overlay');
-    if (ovLista && !ovLista.hidden) ovLista.hidden = true;
-    const corpoLista = document.getElementById('lista-corpo');
-    if (corpoLista) corpoLista.innerHTML = '';
-    const btnEnviarLista = document.getElementById('btn-enviar-lista');
-    if (btnEnviarLista) btnEnviarLista.hidden = true;
-  }
-  /* Calculadora só no Plus e no Pro: no Básico fica com
-     cadeado dos dois lados; liberada, o cadeado some e volta
-     a seta. Se o plano voltar para o Básico com a calculadora
-     aberta, fecha na hora. */
-  const calcIco = document.getElementById('config-calc-ico');
-  const calcDesc = document.getElementById('config-calc-desc');
-  const calcItem = document.getElementById('btn-config-calc');
-  const calcCadeado = document.getElementById('config-calc-cadeado');
-  const calcSeta = document.getElementById('config-calc-seta');
-  if (calcItem) calcItem.classList.toggle('bloqueado', !temCalculadora());
-  if (calcCadeado) calcCadeado.hidden = temCalculadora();
-  if (calcSeta) calcSeta.hidden = !temCalculadora();
-  if (temCalculadora()) {
-    if (calcIco) calcIco.textContent = '🧮';
-    if (calcDesc) calcDesc.textContent = 'Troco, desconto, lucro, dividir conta e peso';
-    if (calcItem) calcItem.setAttribute('aria-label', 'Abrir a calculadora do comércio');
-  } else {
-    if (calcIco) calcIco.textContent = '🔒';
-    if (calcDesc) calcDesc.textContent = 'Bloqueada no Básico · liberada no Plus e no Pro';
-    if (calcItem) calcItem.setAttribute('aria-label', 'Calculadora do comércio, liberada no Plus');
-    const ovCalc = document.getElementById('calc-overlay');
-    if (ovCalc && !ovCalc.hidden) ovCalc.hidden = true;
+  if (planoDesc) planoDesc.textContent = 'Resumo do dia liberado só para o dono, por enquanto.';
+  const btnResumo = document.getElementById('btn-config-resumo');
+  if (btnResumo) btnResumo.hidden = !ehDono();
+  if (!ehDono()) {
+    const ovResumo = document.getElementById('historico-overlay');
+    if (ovResumo && !ovResumo.hidden) ovResumo.hidden = true;
   }
 }
 /* Cor das telas, por opção: Rosa ou Preto, só na Atendente,
@@ -3521,33 +3241,19 @@ function noBalcao(){
 function renderResumo(){
   const btn = document.getElementById('btn-historico');
   const caixa = document.getElementById('planos-historico');
-  const mostrarHistorico = noBalcao();
-  if (btn) btn.hidden = !mostrarHistorico;
-  if (caixa) caixa.classList.toggle('com-historico', mostrarHistorico);
-  if (!mostrarHistorico && !historicoViaConfig) {
-    /* Fora do Balcão a tela do histórico só fica aberta se foi
-       aberta pelas Configurações (Plus e Pro). */
-    const ovHist = document.getElementById('historico-overlay');
-    if (ovHist && !ovHist.hidden) ovHist.hidden = true;
+  const mostrarResumo = noBalcao() && ehDono();
+  if (btn) btn.hidden = !mostrarResumo;
+  if (caixa) caixa.classList.toggle('com-historico', mostrarResumo);
+  if (!ehDono()) {
+    const ovResumo = document.getElementById('historico-overlay');
+    if (ovResumo && !ovResumo.hidden) ovResumo.hidden = true;
   }
   if (btn) {
-    if (!temResumo()) {
-      btn.classList.add('trancado');
-      btn.textContent = '🔒 Histórico';
-      btn.setAttribute('aria-label', 'Histórico de vendas, liberado no Plus');
-      /* Se o plano voltar para o Básico com o histórico aberto,
-         fecha a tela para nenhum número continuar aparecendo. */
-      const ov = document.getElementById('historico-overlay');
-      if (ov && !ov.hidden) ov.hidden = true;
-    } else {
-      btn.classList.remove('trancado');
-      btn.textContent = '🧾 Histórico';
-      btn.setAttribute('aria-label', 'Abrir o histórico de vendas');
-    }
+    btn.classList.remove('trancado');
+    btn.textContent = '🧾 Resumo do dia';
+    btn.setAttribute('aria-label', 'Abrir o Resumo do dia');
   }
   renderDetalheVendas();
-  renderCentral();
-  renderLista();
 }
 /* Histórico no modelo da foto, no roxo do Peddio (só Plus e Pro):
    "Peddio" pequeno, "Vendas de hoje" grande, botões Hoje e Ontem,
@@ -3565,11 +3271,7 @@ function renderResumo(){
    guardada em cada venda. Venda antiga, sem nome guardado,
    aparece pelo número do pedido. */
 let historicoDia = 'hoje';        // 'hoje' ou 'ontem'
-let vendasAba = 'registros';      // 'registros' ou 'produtos'
-let produtosTodos = false;        // true = mostrar além dos 5 primeiros
-let registrosTodos = false;       // true = mostrar além das 10 recentes
-const PRODUTOS_VISIVEIS = 5;
-const REGISTROS_VISIVEIS = 10;
+let resumoBusca = '';             // busca pelo nome do cliente
 /* Data certinha da venda, só do registro salvo, sem inventar:
    usa o campo data (AAAA-MM-DD) gravado no Pagamento do Balcão,
    mostrado como DD/MM/AAAA ao lado da hora guardada. Registro
@@ -3602,8 +3304,8 @@ function renderDetalheVendas(){
   const diaErro = ontem ? vendasOntemErro : vendasErro;
   const cabecalho = `
     <p class="vendas-marca">Peddio</p>
-    <h3 class="vendas-titulo">Vendas de ${diaTexto}</h3>
-    <div class="vendas-abas historico-dias" role="tablist" aria-label="Vendas de hoje ou de ontem">
+    <h3 class="vendas-titulo">Resumo do dia</h3>
+    <div class="vendas-abas historico-dias" role="tablist" aria-label="Resumo de hoje ou de ontem">
       <button type="button" class="vendas-aba" role="tab" data-acao="dia-hoje" aria-selected="${!ontem}">Hoje</button>
       <button type="button" class="vendas-aba" role="tab" data-acao="dia-ontem" aria-selected="${ontem}">Ontem</button>
     </div>`;
@@ -3616,74 +3318,60 @@ function renderDetalheVendas(){
   if (diaErro) {
     if (btnEnviar) btnEnviar.disabled = true;
     box.innerHTML = cabecalho +
-      '<p class="resumo-vazio">Não foi possível carregar as vendas agora. Confira a internet e abra o histórico de novo.</p>';
+      '<p class="resumo-vazio">Não foi possível carregar as vendas agora. Confira a internet e abra o Resumo do dia de novo.</p>';
     return;
   }
-  if (btnEnviar) btnEnviar.disabled = false;
+  if (btnEnviar) btnEnviar.disabled = !lista.length;
   const r = calcularResumo(lista);
+  const media = r.pedidosPagos ? r.totalVendido / r.pedidosPagos : 0;
+  const maisSaiu = r.produtos.length ? r.produtos[0] : null;
   const topo = cabecalho + `
     <div class="vendas-total">
-      <small>Total vendido</small>
+      <small>Vendeu ${diaTexto}</small>
       <strong>${brl(r.totalVendido)}</strong>
-      <span>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'pedido pago' : 'pedidos pagos'}</span>
+      <span>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'pedido entregue' : 'pedidos entregues'}</span>
     </div>
-    <div class="vendas-formas">
-      <h4>Por forma de pagamento</h4>
-      <div class="vendas-forma"><span>Pix</span><strong>${brl(r.porForma.pix)}</strong></div>
-      <div class="vendas-forma"><span>Dinheiro</span><strong>${brl(r.porForma.dinheiro)}</strong></div>
-      <div class="vendas-forma"><span>Cartão</span><strong>${brl(r.porForma.cartao)}</strong></div>
-    </div>`;
+    <p class="resumo-frase">${ontem ? 'Ontem foram' : 'Hoje já foram'} <strong>${r.pedidosPagos} ${r.pedidosPagos === 1 ? 'pedido' : 'pedidos'}</strong> e a padaria vendeu <strong>${brl(r.totalVendido)}</strong>. Cada cliente gastou, em média, <strong>${brl(media)}</strong>.${maisSaiu ? ` O que mais saiu foi <strong>${esc(maisSaiu.nome)}</strong>.` : ''}</p>`;
   if (!lista.length) {
     box.innerHTML = topo +
       (ontem
-        ? '<p class="resumo-vazio">Nenhuma venda registrada ontem.</p>'
-        : '<p class="resumo-vazio">Nenhuma venda registrada hoje ainda. Quando apertar Pagamento no Balcão, a venda entra aqui.</p>');
+        ? '<p class="resumo-vazio">Nenhum cliente registrado ontem.</p>'
+        : '<p class="resumo-vazio">Nenhum cliente registrado hoje ainda. Quando o Balcão confirmar a entrega, o cliente entra aqui.</p>');
     return;
   }
-  const abas = `
-    <div class="vendas-abas" role="tablist" aria-label="Vendas de ${diaTexto} ou produtos mais vendidos">
-      <button type="button" class="vendas-aba" role="tab" data-acao="aba-registros" aria-selected="${vendasAba === 'registros'}">Vendas de ${diaTexto} <span class="aba-qtd">(${r.pedidosPagos})</span></button>
-      <button type="button" class="vendas-aba" role="tab" data-acao="aba-produtos" aria-selected="${vendasAba === 'produtos'}">Mais vendidos</button>
-    </div>`;
-  let corpo;
-  if (vendasAba === 'registros') {
-    const ordenadas = lista.slice().sort((x, y) =>
-      String(y.registradoEm || y.hora || '').localeCompare(String(x.registradoEm || x.hora || '')));
-    const visiveis = registrosTodos ? ordenadas : ordenadas.slice(0, REGISTROS_VISIVEIS);
-    corpo = `<ul class="vendas-lista">${visiveis.map(v => {
-         const nome = String(v.cliente || '').trim()
-           || (v.num != null ? 'Pedido Nº ' + String(v.num).padStart(2, '0') : 'Cliente sem nome');
-         const itens = (Array.isArray(v.itens) ? v.itens : [])
-           .filter(i => i && String(i.n || '').trim())
-           .map(i => `${Number(i.q) || 0}× ${esc(i.n)}`).join(', ');
-         const forma = pagamentoDe(v);
-         const pag = forma ? PAGAMENTOS[forma] : null;
-         const pagTexto = pag
-           ? 'Pago ' + (forma === 'dinheiro' ? 'em ' : 'no ') + pag.label
-           : 'Pago';
-         return `<li class="venda-item">
-           <div class="venda-topo"><span class="venda-cliente">${esc(nome)}</span><span class="venda-hora">${esc(dataHoraDaVenda(v))}</span></div>
-           ${itens ? `<p class="venda-itens">${itens}</p>` : ''}
-           <div class="venda-rodape"><span class="venda-pag${pag ? '' : ' sem-forma'}">${esc(pagTexto)}</span><span class="venda-valor">${brl(v.valor != null ? v.valor : v.total)}</span></div>
-         </li>`;
-       }).join('')}</ul>` +
-      (ordenadas.length > REGISTROS_VISIVEIS
-        ? `<button type="button" class="vendas-ver-mais" data-acao="registros-todos">${registrosTodos
-            ? 'Mostrar só as ' + REGISTROS_VISIVEIS + ' mais recentes'
-            : 'Ver todas as ' + ordenadas.length + ' vendas de ' + diaTexto}</button>`
-        : '');
-  } else if (r.produtos.length) {
-    const visiveis = produtosTodos ? r.produtos : r.produtos.slice(0, PRODUTOS_VISIVEIS);
-    corpo = `<ol class="resumo-lista">${visiveis.map((x, idx) => `<li><span class="pos">${idx + 1}</span><span class="nome">${esc(x.nome)}</span><span class="qtd">${x.qtd}×</span></li>`).join('')}</ol>` +
-      (r.produtos.length > PRODUTOS_VISIVEIS
-        ? `<button type="button" class="vendas-ver-mais" data-acao="produtos-todos">${produtosTodos
-            ? 'Mostrar só os ' + PRODUTOS_VISIVEIS + ' primeiros'
-            : 'Ver todos os ' + r.produtos.length + ' produtos'}</button>`
-        : '');
-  } else {
-    corpo = `<p class="resumo-vazio">As vendas de ${diaTexto} ainda não têm produtos para mostrar aqui.</p>`;
-  }
-  box.innerHTML = topo + abas + corpo;
+  /* Histórico todo, em ordem de chegada: o primeiro cliente
+     em cima, o último embaixo. Se o mesmo cliente voltar, ele
+     aparece de novo na hora que voltou. */
+  const ordenadas = lista.slice().sort((x, y) =>
+    String(x.registradoEm || x.hora || '').localeCompare(String(y.registradoEm || y.hora || '')));
+  const busca = resumoBusca.trim().toLowerCase();
+  const visiveis = busca
+    ? ordenadas.filter(v => String(v.cliente || '').toLowerCase().includes(busca))
+    : ordenadas;
+  const clientes = `
+    <h4 class="resumo-clientes-titulo">Clientes de ${diaTexto}</h4>
+    <p class="resumo-clientes-sub">Em ordem de chegada: o primeiro em cima, o último embaixo.</p>
+    <input class="resumo-busca" id="resumo-busca" type="search" placeholder="Buscar pelo nome do cliente" value="${esc(resumoBusca)}" aria-label="Buscar pelo nome do cliente">` +
+    (visiveis.length
+      ? `<ul class="vendas-lista">${visiveis.map(v => {
+           const nome = String(v.cliente || '').trim()
+             || (v.num != null ? 'Pedido Nº ' + String(v.num).padStart(2, '0') : 'Cliente sem nome');
+           const itens = (Array.isArray(v.itens) ? v.itens : [])
+             .filter(i => i && String(i.n || '').trim())
+             .map(i => `${Number(i.q) || 0}× ${esc(i.n)}`).join(', ');
+           const forma = pagamentoDe(v);
+           const pag = forma ? PAGAMENTOS[forma] : null;
+           const pagTexto = pag
+             ? 'Pago ' + (forma === 'dinheiro' ? 'em ' : 'no ') + pag.label
+             : 'Pago';
+           return `<li class="venda-item">
+             <div class="venda-topo"><span class="venda-cliente">${esc(nome)}</span><span class="venda-hora">${esc(dataHoraDaVenda(v))}</span></div>
+             ${itens ? `<p class="venda-itens">${itens}</p>` : ''}
+             <div class="venda-rodape"><span class="venda-pag${pag ? '' : ' sem-forma'}">${esc(pagTexto)} · Entregue</span><span class="venda-valor">${brl(v.valor != null ? v.valor : v.total)}</span></div>
+           </li>`;
+         }).join('')}</ul>`
+      : '<p class="resumo-vazio">Nenhum cliente com esse nome ' + diaTexto + '.</p>');
+  box.innerHTML = topo + clientes;
 }
 /* Tocar no botão Histórico (só existe no Balcão): Plus e Pro
    abrem a tela separada do histórico; no Básico, o botão com
@@ -3691,11 +3379,11 @@ function renderDetalheVendas(){
    mostrar número nenhum. Voltar retorna para o Balcão. */
 let historicoViaConfig = false;
 function mostrarDetalheVendas(viaConfig){
+  if (!ehDono()) return;
   if (!viaConfig && !noBalcao()) return;
   historicoViaConfig = !!viaConfig;
-  if (!temResumo()) { mostrarPlanos(false); mostrarUpgradePlus(); return; }
   historicoDia = 'hoje';
-  vendasAba = 'registros'; produtosTodos = false; registrosTodos = false;
+  resumoBusca = '';
   const msgEnviar = document.getElementById('enviar-resumo-msg');
   if (msgEnviar) msgEnviar.textContent = '';
   renderResumo();
@@ -3705,912 +3393,13 @@ function mostrarDetalheVendas(viaConfig){
   if (ov) { ov.hidden = false; ov.scrollTop = 0; }
 }
 function fecharHistorico(){
+  const viaConfig = historicoViaConfig;
   historicoViaConfig = false;
   const ov = document.getElementById('historico-overlay');
   if (ov) ov.hidden = true;
+  if (viaConfig) mostrarConfig('avancados');
 }
 
-/* ===== Central do Negócio (área do proprietário) =====
-   Inteligência comercial universal: serve para qualquer comércio
-   (padaria, lanchonete, mercado, farmácia, loja...), porque só
-   usa o que todo comércio tem — produto, venda, horário e valor.
-   Nenhuma recomendação depende de segmento.
-   Compara as vendas reais de hoje com as de ontem ATÉ ESTA HORA
-   (ontem o dia já fechou; hoje ainda está acontecendo, então
-   comparar com o dia inteiro de ontem enganaria). Só entram
-   vendas da gaveta (Pagamento no Balcão) e produtos cadastrados.
-   Candidatas: produto subindo, produto cadastrado parado,
-   horário fraco e ticket médio caindo — cada uma só aparece
-   passando de um tamanho mínimo, para não transformar ruído de
-   poucas vendas em "oportunidade". A mais forte vira a
-   Oportunidade do Dia, de relance: ícone, número grande
-   (destaque), frase curtíssima (curta) e selo com o dado
-   (seloDado) — o chefe entende em segundos. As 5 partes (o
-   que foi identificado, qual dado comprova, por que merece
-   atenção, qual decisão considerar e os dados daquela
-   oportunidade) só aparecem ao tocar em Explorar, sem virar
-   outro Histórico. Abaixo, até 2 outras compactas. Sem dados
-   suficientes, frase curta e hoje/ontem em número grande —
-   nada inventado, sem gráfico, sem fiscalizar
-   funcionário e sem repetir o total de vendas.
-   Nada aqui altera pedido, plano, preço ou limite: é só leitura. */
-function centralMinutosDaVenda(v){
-  const m = String((v && v.hora) || '').match(/^(\d{1,2}):(\d{2})/);
-  if (m) return Number(m[1]) * 60 + Number(m[2]);
-  const d = v && v.registradoEm ? new Date(v.registradoEm) : null;
-  if (d && !isNaN(d.getTime())) return d.getHours() * 60 + d.getMinutes();
-  return null;
-}
-function centralQtdPorProduto(lista){
-  const mapa = {};
-  (lista || []).forEach(v => {
-    (Array.isArray(v.itens) ? v.itens : []).forEach(i => {
-      const nome = String((i && i.n) || '').trim();
-      if (!nome) return;
-      const chave = nome.toLowerCase();
-      if (!mapa[chave]) mapa[chave] = {nome: nome, qtd: 0};
-      mapa[chave].qtd += Number(i.q) || 0;
-    });
-  });
-  return mapa;
-}
-function centralPedidosComProduto(lista, chave){
-  return (lista || []).filter(v =>
-    (Array.isArray(v.itens) ? v.itens : []).some(i =>
-      String((i && i.n) || '').trim().toLowerCase() === chave && (Number(i.q) || 0) > 0)
-  ).length;
-}
-const centralUn = n => n + (n === 1 ? ' unidade' : ' unidades');
-const centralPed = n => n + (n === 1 ? ' pedido' : ' pedidos');
-/* Explorações abertas, para uma venda nova chegando ao vivo não
-   fechar o painel que o proprietário está lendo. */
-const centralAbertas = new Set();
-function analisarCentral(hoje, ontem, cadastrados, agora, cadastradosProntos){
-  hoje = hoje || []; ontem = ontem || []; cadastrados = cadastrados || [];
-  const agoraMin = agora.getHours() * 60 + agora.getMinutes();
-  const ontemAteAgora = ontem.filter(v => {
-    const min = centralMinutosDaVenda(v);
-    return min != null && min <= agoraMin;
-  });
-  const qHoje = centralQtdPorProduto(hoje);
-  const qOntemAte = centralQtdPorProduto(ontemAteAgora);
-  const qOntemDia = centralQtdPorProduto(ontem);
-  const candidatas = [];
-
-  /* Produto subindo: salto real contra ontem até esta hora. */
-  Object.keys(qHoje).forEach(chave => {
-    const prod = qHoje[chave];
-    const antes = qOntemAte[chave] ? qOntemAte[chave].qtd : 0;
-    if (antes >= 3 && prod.qtd >= 5) {
-      const pct = (prod.qtd - antes) / antes;
-      if (pct >= 0.30 && prod.qtd - antes >= 3) {
-        candidatas.push({
-          tipo: 'subindo', tipoRotulo: 'Produto subindo', chave: 'subindo:' + chave,
-          score: 60 + Math.min(pct, 1.5) * 40 + Math.min(prod.qtd - antes, 20),
-          chamada: prod.nome + ' vendeu ' + Math.round(pct * 100) + '% mais que ontem',
-          destaque: '+' + Math.round(pct * 100) + '%', destaqueSub: 'mais que ontem',
-          curta: prod.nome, seloDado: 'Hoje ' + prod.qtd + ' × Ontem ' + antes,
-          identificou: prod.nome + ' está vendendo bem mais hoje do que ontem até esta hora.',
-          prova: centralUn(prod.qtd) + ' hoje, contra ' + centralUn(antes) + ' ontem até esta hora (+' + Math.round(pct * 100) + '%, +' + centralUn(prod.qtd - antes) + ').',
-          porque: 'É um salto real de procura neste produto. Se o ritmo continuar, ele pode faltar antes do fim do movimento — e venda que falta é venda perdida.',
-          decisao: 'Considere garantir mais unidades de ' + prod.nome + ' disponíveis hoje — em estoque ou preparo, conforme o seu comércio — e deixar esse produto em destaque para o cliente.',
-          explorar: {
-            titulo: 'Só os dados de ' + prod.nome,
-            linhas: [
-              {r: 'Hoje até agora', v: centralUn(prod.qtd)},
-              {r: 'Ontem até esta hora', v: centralUn(antes)},
-              {r: 'Diferença', v: '+' + centralUn(prod.qtd - antes) + ' (+' + Math.round(pct * 100) + '%)'},
-              {r: 'Pedidos com esse produto hoje', v: centralPed(centralPedidosComProduto(hoje, chave))},
-              {r: 'Ontem, o dia inteiro', v: centralUn(qOntemDia[chave] ? qOntemDia[chave].qtd : 0)}
-            ],
-            nota: 'Comparação justa: hoje até agora contra ontem até esta mesma hora, só com as vendas registradas no Pagamento do Balcão.'
-          }
-        });
-      }
-    } else if (antes === 0 && prod.qtd >= 8 && ontemAteAgora.length >= 3) {
-      candidatas.push({
-        tipo: 'subindo', tipoRotulo: 'Produto subindo', chave: 'subindo:' + chave,
-        score: 85 + Math.min(prod.qtd, 20),
-        chamada: prod.nome + ' apareceu forte hoje',
-        destaque: String(prod.qtd), destaqueSub: 'unidades hoje',
-        curta: prod.nome, seloDado: 'Hoje ' + prod.qtd + ' × Ontem 0',
-        identificou: prod.nome + ' não vendeu ontem até esta hora e hoje está saindo bem.',
-        prova: centralUn(prod.qtd) + ' hoje, contra nenhuma ontem até esta hora.',
-        porque: 'Um produto que ontem não saía e hoje vende assim merece atenção: pode faltar se ninguém reforçar, bem no dia em que o cliente está procurando.',
-        decisao: 'Considere garantir mais unidades de ' + prod.nome + ' disponíveis hoje — em estoque ou preparo, conforme o seu comércio — e manter esse produto em destaque.',
-        explorar: {
-          titulo: 'Só os dados de ' + prod.nome,
-          linhas: [
-            {r: 'Hoje até agora', v: centralUn(prod.qtd)},
-            {r: 'Ontem até esta hora', v: 'nenhuma'},
-            {r: 'Pedidos com esse produto hoje', v: centralPed(centralPedidosComProduto(hoje, chave))},
-            {r: 'Ontem, o dia inteiro', v: centralUn(qOntemDia[chave] ? qOntemDia[chave].qtd : 0)}
-          ],
-          nota: 'Comparação justa: hoje até agora contra ontem até esta mesma hora, só com as vendas registradas no Pagamento do Balcão.'
-        }
-      });
-    }
-  });
-
-  /* Ticket médio caindo: menos dinheiro por pedido que ontem. */
-  if (hoje.length >= 5 && ontemAteAgora.length >= 5) {
-    const valor = lista => lista.reduce((soma, v) => soma + (Number(v.valor != null ? v.valor : v.total) || 0), 0);
-    const ticketHoje = valor(hoje) / hoje.length;
-    const ticketOntem = valor(ontemAteAgora) / ontemAteAgora.length;
-    if (ticketOntem > 0) {
-      const queda = (ticketOntem - ticketHoje) / ticketOntem;
-      if (queda >= 0.15 && ticketOntem - ticketHoje >= 2) {
-        candidatas.push({
-          tipo: 'ticket', tipoRotulo: 'Ticket médio', chave: 'ticket',
-          score: 55 + Math.min(queda, 0.6) * 80,
-          chamada: 'O valor médio por pedido caiu ' + Math.round(queda * 100) + '%',
-          destaque: '−' + Math.round(queda * 100) + '%', destaqueSub: 'valor por pedido',
-          curta: 'Menos por pedido', seloDado: 'Hoje ' + brl(ticketHoje) + ' × Ontem ' + brl(ticketOntem),
-          identificou: 'Cada pedido de hoje está valendo menos, em média, do que os de ontem até esta hora.',
-          prova: brl(ticketHoje) + ' por pedido hoje, contra ' + brl(ticketOntem) + ' ontem até esta hora (−' + brl(ticketOntem - ticketHoje) + ' por pedido).',
-          porque: 'Com movimento parecido, entra menos dinheiro por cliente atendido — é valor que fica na mesa sem precisar de mais clientes.',
-          decisao: 'Considere oferecer um item complementar junto do item principal, ou uma condição simples para o cliente levar mais um item, e deixar os itens de maior valor em destaque.',
-          explorar: {
-            titulo: 'Só os dados do valor médio por pedido',
-            linhas: [
-              {r: 'Valor médio por pedido hoje', v: brl(ticketHoje)},
-              {r: 'Ontem até esta hora', v: brl(ticketOntem)},
-              {r: 'Diferença por pedido', v: '−' + brl(ticketOntem - ticketHoje) + ' (−' + Math.round(queda * 100) + '%)'},
-              {r: 'Pedidos pagos hoje', v: centralPed(hoje.length)},
-              {r: 'Pedidos pagos ontem até esta hora', v: centralPed(ontemAteAgora.length)}
-            ],
-            nota: 'Valor médio é o valor dos pedidos pagos dividido pelo número de pedidos, comparando hoje com ontem até esta mesma hora.'
-          }
-        });
-      }
-    }
-  }
-
-  /* Horário fraco: as últimas 2 horas já encerradas, contra o
-     mesmo horário de ontem. Só com o comércio vendendo hoje,
-     para um dia de folga não virar "oportunidade". */
-  const fimH = agora.getHours(), inicioH = fimH - 2;
-  if (inicioH >= 0 && hoje.length >= 3) {
-    const naFaixa = lista => lista.filter(v => {
-      const min = centralMinutosDaVenda(v);
-      return min != null && min >= inicioH * 60 && min < fimH * 60;
-    }).length;
-    const hojeFaixa = naFaixa(hoje), ontemFaixa = naFaixa(ontem);
-    if (ontemFaixa >= 4 && hojeFaixa <= ontemFaixa * 0.5 && ontemFaixa - hojeFaixa >= 3) {
-      const queda = (ontemFaixa - hojeFaixa) / ontemFaixa;
-      const naHora = (lista, h) => lista.filter(v => {
-        const min = centralMinutosDaVenda(v);
-        return min != null && min >= h * 60 && min < (h + 1) * 60;
-      }).length;
-      candidatas.push({
-        tipo: 'horario', tipoRotulo: 'Horário fraco', chave: 'horario:' + inicioH,
-        score: 50 + Math.min(queda, 0.8) * 60,
-        chamada: 'O movimento das ' + inicioH + 'h às ' + fimH + 'h caiu ' + Math.round(queda * 100) + '%',
-        destaque: '−' + Math.round(queda * 100) + '%', destaqueSub: 'movimento',
-        curta: inicioH + 'h às ' + fimH + 'h', seloDado: 'Hoje ' + hojeFaixa + ' × Ontem ' + ontemFaixa,
-        identificou: 'O horário das ' + inicioH + 'h às ' + fimH + 'h, que ontem vendia, hoje ficou fraco.',
-        prova: hojeFaixa + (hojeFaixa === 1 ? ' venda' : ' vendas') + ' hoje nesse horário, contra ' + ontemFaixa + ' ontem no mesmo horário (−' + Math.round(queda * 100) + '%).',
-        porque: 'É um horário com procura comprovada ontem que hoje não se repetiu. Vale agir nele antes de virar costume.',
-        decisao: 'Considere uma ação só nesse horário amanhã — uma promoção ou um produto em destaque nesse período — e compare de novo no dia seguinte.',
-        explorar: {
-          titulo: 'Só os dados das ' + inicioH + 'h às ' + fimH + 'h',
-          linhas: [
-            {r: inicioH + 'h às ' + (inicioH + 1) + 'h', v: 'Hoje ' + naHora(hoje, inicioH) + ' · Ontem ' + naHora(ontem, inicioH)},
-            {r: (inicioH + 1) + 'h às ' + fimH + 'h', v: 'Hoje ' + naHora(hoje, inicioH + 1) + ' · Ontem ' + naHora(ontem, inicioH + 1)},
-            {r: 'Total do horário', v: 'Hoje ' + hojeFaixa + ' · Ontem ' + ontemFaixa}
-          ],
-          nota: 'Vendas registradas no Pagamento do Balcão nesse horário, hoje contra ontem no mesmo horário.'
-        }
-      });
-    }
-  }
-
-  /* Produto cadastrado parado: não vendeu hoje nem ontem,
-     enquanto o comércio vendeu. Fica por último na força:
-     vira a principal só se nada mais forte aparecer. */
-  if (cadastradosProntos && cadastrados.length >= 3 && hoje.length + ontem.length >= 8) {
-    const vendidos = new Set(Object.keys(qHoje).concat(Object.keys(qOntemDia)));
-    const parados = cadastrados
-      .map(p => String((p && p.nome) || '').trim())
-      .filter(nome => nome && !vendidos.has(nome.toLowerCase()));
-    if (parados.length >= 1 && parados.length < cadastrados.length && vendidos.size >= 2) {
-      const precoDe = nome => {
-        const p = cadastrados.find(c => String((c && c.nome) || '').trim().toLowerCase() === nome.toLowerCase());
-        const preco = p ? Number(p.preco) || 0 : 0;
-        return preco > 0 ? ' · ' + brl(preco) : '';
-      };
-      const explorarParados = {
-        titulo: parados.length === 1 ? 'Só os dados de ' + parados[0] : 'Só os dados dos produtos parados',
-        linhas: [
-          {r: 'Produtos cadastrados', v: String(cadastrados.length)},
-          {r: 'Produtos diferentes que venderam hoje ou ontem', v: String(vendidos.size)},
-          {r: 'Parados (sem venda hoje e ontem)', v: String(parados.length)}
-        ],
-        itens: parados.slice(0, 10).map(nome => nome + precoDe(nome))
-          .concat(parados.length > 10 ? ['E mais ' + (parados.length - 10) + ' produtos parados'] : []),
-        nota: 'Parado aqui quer dizer: cadastrado e sem nenhuma venda registrada hoje nem ontem, enquanto o comércio vendeu outros produtos.'
-      };
-      if (parados.length === 1) {
-        candidatas.push({
-          tipo: 'parado', tipoRotulo: 'Produto parado', chave: 'parado',
-          score: 38,
-          chamada: parados[0] + ' está parado',
-          destaque: '0', destaqueSub: 'vendas em 2 dias',
-          curta: parados[0], seloDado: 'Hoje 0 × Ontem 0',
-          identificou: parados[0] + ' está cadastrado, mas não está vendendo.',
-          prova: 'Nenhuma venda hoje nem ontem, enquanto ' + vendidos.size + ' outros produtos venderam nesse período.',
-          porque: 'Produto parado ocupa espaço na sua oferta e não traz dinheiro. Ou ele volta a vender, ou está só fazendo volume.',
-          decisao: 'Considere destacar ' + parados[0] + ', rever o preço ou a apresentação, ou tirar da lista de produtos se não faz mais sentido.',
-          explorar: explorarParados
-        });
-      } else {
-        const nomes = parados.slice(0, 3).join(', ') +
-          (parados.length > 3 ? ' e mais ' + (parados.length - 3) : '');
-        candidatas.push({
-          tipo: 'parado', tipoRotulo: 'Produtos parados', chave: 'parado',
-          score: 35 + Math.min(parados.length, 5) * 3,
-          chamada: parados.length + ' produtos estão parados',
-          destaque: String(parados.length), destaqueSub: 'produtos parados',
-          curta: 'Sem vender há 2 dias', seloDado: parados.length + ' de ' + cadastrados.length + ' cadastrados',
-          identificou: 'Parte dos produtos cadastrados não está vendendo.',
-          prova: 'Sem nenhuma venda hoje nem ontem: ' + nomes + '. Nesse período, ' + vendidos.size + ' outros produtos venderam.',
-          porque: 'Produto parado ocupa espaço na sua oferta e não traz dinheiro. Uma lista de produtos enxuta, só com o que vende, facilita a escolha do cliente.',
-          decisao: 'Considere destacar um deles, rever os preços ou a apresentação, ou tirar da lista de produtos os que não fazem mais sentido.',
-          explorar: explorarParados
-        });
-      }
-    }
-  }
-
-  candidatas.sort((a, b) => b.score - a.score);
-  /* Principal + até 2 outras, preferindo assuntos diferentes. */
-  const escolhidas = candidatas.slice(0, 1);
-  candidatas.slice(1).forEach(c => {
-    if (escolhidas.length < 3 && !escolhidas.some(e => e.tipo === c.tipo)) escolhidas.push(c);
-  });
-  candidatas.slice(1).forEach(c => {
-    if (escolhidas.length < 3 && escolhidas.indexOf(c) === -1) escolhidas.push(c);
-  });
-  return {escolhidas: escolhidas, hojeQtd: hoje.length, ontemAteQtd: ontemAteAgora.length};
-}
-/* Ícones de linha da Central, um por tipo de oportunidade —
-   cara de sistema, sem emoji. */
-function centralIcone(tipo){
-  const caminhos = {
-    subindo: '<path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/>',
-    ticket: '<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/>',
-    horario: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-    parado: '<path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/>'
-  };
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    (caminhos[tipo] || caminhos.subindo) + '</svg>';
-}
-/* Explorar: só ao tocar aparecem as 5 partes — o que foi
-   identificado, o dado que comprova, por que merece atenção,
-   a decisão para considerar e os dados daquela oportunidade.
-   Na tela inicial fica só o relance: número, frase e selo. */
-function centralExplorarHTML(c, idx){
-  const aberta = centralAbertas.has(c.chave);
-  const ex = c.explorar || {titulo: 'Dados desta oportunidade', linhas: []};
-  return '<button type="button" class="central-explorar-btn" data-central-explorar="' + esc(c.chave) +
-      '" aria-expanded="' + aberta + '" aria-controls="central-explorar-' + idx + '">' +
-      (aberta ? 'Ocultar ⌃' : 'Explorar ›') + '</button>' +
-    '<div class="central-explorar" id="central-explorar-' + idx + '"' + (aberta ? '' : ' hidden') + '>' +
-      '<ol class="central-passos">' +
-        '<li><span class="central-num" aria-hidden="true">1</span><span><span class="central-passo-rotulo">O que foi identificado</span><span class="central-passo-texto">' + esc(c.identificou) + '</span></span></li>' +
-        '<li class="central-passo-prova"><span class="central-num" aria-hidden="true">2</span><span><span class="central-passo-rotulo">O dado que comprova</span><span class="central-passo-texto">' + esc(c.prova) + '</span></span></li>' +
-        '<li><span class="central-num" aria-hidden="true">3</span><span><span class="central-passo-rotulo">Por que merece atenção</span><span class="central-passo-texto">' + esc(c.porque) + '</span></span></li>' +
-        '<li><span class="central-num" aria-hidden="true">4</span><span><span class="central-passo-rotulo">Decisão para considerar</span><span class="central-passo-texto">' + esc(c.decisao) + '</span></span></li>' +
-      '</ol>' +
-      '<h4 class="central-explorar-titulo">' + esc(ex.titulo) + '</h4>' +
-      '<dl class="central-explorar-linhas">' +
-        (ex.linhas || []).map(l =>
-          '<div class="central-explorar-linha"><dt>' + esc(l.r) + '</dt><dd>' + esc(l.v) + '</dd></div>').join('') +
-      '</dl>' +
-      (ex.itens && ex.itens.length
-        ? '<ul class="central-explorar-itens">' + ex.itens.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>'
-        : '') +
-      (ex.nota ? '<p class="central-explorar-nota">' + esc(ex.nota) + '</p>' : '') +
-    '</div>';
-}
-/* Hexágonos luminosos Hoje × Ontem até agora, como na imagem
-   de referência, com a frase embaixo. Os números são as vendas
-   reais já carregadas; sem dado ainda, entra um traço — nenhum
-   número é inventado. */
-function centralHexHTML(hojeQtd, ontemQtd){
-  const hex = (classe, valor, rotulo, cor) =>
-    '<div class="central-hex ' + classe + '">' +
-      '<svg viewBox="0 0 150 172" aria-hidden="true" focusable="false">' +
-        '<polygon points="75,3 146,44 146,128 75,169 4,128 4,44" fill="rgba(43,11,78,.55)" stroke="' + cor + '" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<polygon points="75,14 136,49 136,123 75,158 14,123 14,49" fill="none" stroke="' + cor + '" stroke-width="1.4" stroke-dasharray="7 6" stroke-linejoin="round" opacity=".75"/>' +
-      '</svg>' +
-      '<span class="central-hex-conteudo"><span class="central-hex-num">' + valor + '</span>' +
-      '<span class="central-hex-rotulo">' + rotulo + '</span></span></div>';
-  return '<div class="central-hexes">' +
-      hex('hoje', hojeQtd, 'Hoje', '#e9d5ff') +
-      hex('ontem', ontemQtd, 'Ontem até agora', '#a855f7') +
-    '</div>' +
-    '<p class="central-aparece">A oportunidade aparece sozinha</p>';
-}
-function renderCentral(){
-  const box = document.getElementById('central-corpo');
-  if (!box) return;
-  /* Só no Pro: fora dele, nenhuma oportunidade nem contagem
-     é montada, nem escondida atrás do cadeado. */
-  if (!temCentral()) { box.innerHTML = ''; return; }
-  if (!vendasReady || !vendasOntemReady) {
-    box.innerHTML = '<h3 class="central-frase">Analisando as vendas…</h3>' +
-      centralHexHTML('—', '—');
-    return;
-  }
-  if (vendasErro || vendasOntemErro) {
-    box.innerHTML = '<h3 class="central-frase">Sem as vendas agora</h3>' +
-      '<p class="central-vazia-texto">Confira a internet e tente de novo.</p>' +
-      centralHexHTML('—', '—');
-    return;
-  }
-  const r = analisarCentral(vendasHoje, vendasOntem, products, new Date(), productsReady);
-  if (!r.escolhidas.length) {
-    /* Frase curta e verdadeira para cada situação, hexágonos
-       com a contagem real — sem parágrafo e sem inventar. */
-    const frase = (!r.hojeQtd && !r.ontemAteQtd) ? 'Sem vendas ainda'
-      : !r.ontemAteQtd ? 'Falta ontem pra comparar'
-      : !r.hojeQtd ? 'Sem vendas hoje ainda'
-      : 'Nenhuma oportunidade clara';
-    box.innerHTML = '<h3 class="central-frase">' + frase + '</h3>' +
-      centralHexHTML(r.hojeQtd, r.ontemAteQtd);
-    return;
-  }
-  const principal = r.escolhidas[0];
-  const outras = r.escolhidas.slice(1);
-  box.innerHTML =
-    '<section class="central-principal" aria-label="Oportunidade do dia">' +
-      '<div class="central-selos"><span class="central-selo">Oportunidade do dia</span>' +
-      '<span class="central-tipo">' + esc(principal.tipoRotulo) + '</span></div>' +
-      '<h3 class="central-curta">' + esc(principal.curta || principal.chamada) + '</h3>' +
-      '<div class="central-hero"><span class="central-ico" aria-hidden="true">' + centralIcone(principal.tipo) + '</span>' +
-      '<span class="central-numero"><span class="central-grande">' + esc(principal.destaque || '') + '</span>' +
-      '<span class="central-grande-sub">' + esc(principal.destaqueSub || '') + '</span></span>' +
-      '<span class="central-selo-dado">' + esc(principal.seloDado || '') + '</span></div>' +
-      centralHexHTML(r.hojeQtd, r.ontemAteQtd) +
-      centralExplorarHTML(principal, 0) +
-    '</section>' +
-    (outras.length
-      ? '<h3 class="central-outras-titulo">Também vale olhar</h3>' + outras.map((c, i) =>
-          '<article class="central-outra"><div class="central-outra-topo">' +
-          '<span class="central-ico" aria-hidden="true">' + centralIcone(c.tipo) + '</span>' +
-          '<span class="central-outra-texto"><span class="central-outra-tipo">' + esc(c.tipoRotulo) + '</span>' +
-          '<span class="central-outra-curta">' + esc(c.curta || c.chamada) + '</span>' +
-          '<span class="central-outra-selo">' + esc(c.seloDado || '') + '</span></span>' +
-          '<span class="central-outra-grande">' + esc(c.destaque || '') + '</span></div>' +
-          centralExplorarHTML(c, i + 1) + '</article>').join('')
-      : '');
-  box.querySelectorAll('[data-central-explorar]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const chave = btn.getAttribute('data-central-explorar');
-      const painel = document.getElementById(btn.getAttribute('aria-controls'));
-      const abrir = painel.hidden;
-      painel.hidden = !abrir;
-      btn.setAttribute('aria-expanded', String(abrir));
-      btn.textContent = abrir ? 'Ocultar ⌃' : 'Explorar ›';
-      if (abrir) centralAbertas.add(chave); else centralAbertas.delete(chave);
-    });
-  });
-}
-function mostrarCentral(){
-  fecharConfig();
-  /* Básico e Plus: o cadeado leva direto a assinar o Pro,
-     sem abrir a Central. No Pro abre normal. */
-  if (!temCentral()) { mostrarPlanos(false); mostrarUpgradePro(); return; }
-  renderCentral();
-  const ov = document.getElementById('central-overlay');
-  if (ov) { ov.hidden = false; ov.scrollTop = 0; }
-}
-function fecharCentral(){
-  const ov = document.getElementById('central-overlay');
-  if (ov) ov.hidden = true;
-  mostrarConfig('avancados');
-}
-
-/* ===== Lista Inteligente (só do chefe, só no Pro) =====
-   Diferente do Histórico (mostra o que vendeu), da Central
-   (uma oportunidade) e da Calculadora (conta na hora): ela
-   prepara amanhã. Das vendas reais de hoje e de ontem já
-   registradas na gaveta, monta sozinha o que ter mais, o que
-   ter menos e o que manter, com a quantidade sugerida.
-   Universal: só usa produto e quantidade, serve para qualquer
-   comércio. A sugestão parte de ontem, o dia inteiro, ajustada
-   pelo ritmo de hoje contra ontem até esta mesma hora (hoje
-   ainda está acontecendo; comparar com o dia inteiro de ontem
-   enganaria). O ajuste é limitado, para poucas vendas não
-   virarem salto maluco, e produto sem ritmo confiável mantém
-   a quantidade de ontem. Produto que só vendeu hoje entra com
-   o que já vendeu hoje. Sem vendas suficientes dos dois dias,
-   avisa curto e não inventa quantidade nenhuma.
-   Nada aqui altera pedido, plano, preço ou limite: só leitura. */
-const listaFmtQtd = n => Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10).replace('.', ',');
-function analisarLista(hoje, ontem, agora){
-  hoje = hoje || []; ontem = ontem || [];
-  const agoraMin = agora.getHours() * 60 + agora.getMinutes();
-  const ontemAteAgora = ontem.filter(v => {
-    const min = centralMinutosDaVenda(v);
-    return min != null && min <= agoraMin;
-  });
-  const qHoje = centralQtdPorProduto(hoje);
-  const qOntemAte = centralQtdPorProduto(ontemAteAgora);
-  const qOntemDia = centralQtdPorProduto(ontem);
-  const chaves = Object.keys(qHoje).concat(
-    Object.keys(qOntemDia).filter(chave => !qHoje[chave]));
-  const unidades = chaves.reduce((soma, chave) =>
-    soma + (qHoje[chave] ? qHoje[chave].qtd : 0) +
-           (qOntemDia[chave] ? qOntemDia[chave].qtd : 0), 0);
-  if (hoje.length < 3 || ontem.length < 3 || !chaves.length || unidades <= 0) {
-    const frase = (!hoje.length && !ontem.length) ? 'Sem vendas ainda'
-      : (hoje.length >= 3 && ontem.length < 3)
-        ? (ontem.length ? 'Poucas vendas ontem' : 'Falta ontem pra montar')
-      : (ontem.length >= 3 && hoje.length < 3)
-        ? (hoje.length ? 'Poucas vendas hoje ainda' : 'Sem vendas hoje ainda')
-      : (!chaves.length || unidades <= 0) ? 'Sem produtos nas vendas'
-      : 'Poucas vendas ainda';
-    return {suficiente: false, frase: frase,
-            hojeQtd: hoje.length, ontemQtd: ontem.length,
-            mais: [], menos: [], manter: [], totalUn: 0, totalProdutos: 0};
-  }
-  const mais = [], menos = [], manter = [];
-  chaves.forEach(chave => {
-    const nome = (qHoje[chave] || qOntemDia[chave]).nome;
-    const hojeQ = qHoje[chave] ? qHoje[chave].qtd : 0;
-    const ontemQ = qOntemDia[chave] ? qOntemDia[chave].qtd : 0;
-    const antesQ = qOntemAte[chave] ? qOntemAte[chave].qtd : 0;
-    let destino = manter;
-    let sugerida;
-    if (ontemQ > 0 && antesQ >= 2) {
-      const ritmo = Math.min(1.4, Math.max(0.6, hojeQ / antesQ));
-      if (hojeQ / antesQ >= 1.2 && hojeQ - antesQ >= 2) destino = mais;
-      else if (hojeQ / antesQ <= 0.8 && antesQ - hojeQ >= 2) destino = menos;
-      sugerida = destino === manter
-        ? Math.max(1, Math.round(ontemQ))
-        : Math.max(1, Math.round(ontemQ * ritmo));
-    } else if (ontemQ > 0 && hojeQ >= 8 && hojeQ - antesQ >= 5) {
-      /* Ontem até esta hora quase nada e hoje já saiu muito:
-         ter mais, pelo menos o que hoje já vendeu. */
-      destino = mais;
-      sugerida = Math.max(1, Math.round(Math.max(ontemQ, hojeQ)));
-    } else if (ontemQ > 0) {
-      /* Sem ritmo confiável desse produto ainda: mantém ontem. */
-      sugerida = Math.max(1, Math.round(ontemQ));
-    } else {
-      /* Só vendeu hoje: entra com o que já vendeu hoje. */
-      if (hojeQ >= 3) destino = mais;
-      sugerida = Math.max(1, Math.round(hojeQ));
-    }
-    destino.push({nome: nome, hoje: hojeQ, ontem: ontemQ, sugerida: sugerida});
-  });
-  mais.sort((a, b) => (b.sugerida - b.ontem) - (a.sugerida - a.ontem) || b.sugerida - a.sugerida);
-  menos.sort((a, b) => (b.ontem - b.sugerida) - (a.ontem - a.sugerida) || b.ontem - a.ontem);
-  manter.sort((a, b) => b.sugerida - a.sugerida || a.nome.localeCompare(b.nome, 'pt-BR'));
-  const todos = mais.concat(menos, manter);
-  return {suficiente: true, frase: '',
-          hojeQtd: hoje.length, ontemQtd: ontem.length,
-          mais: mais, menos: menos, manter: manter,
-          totalUn: todos.reduce((soma, i) => soma + i.sugerida, 0),
-          totalProdutos: todos.length};
-}
-/* Anéis do HUD da Lista: reator com mira — anel tracejado
-   girando devagar, arcos roxos ao contrário e cruz de mira.
-   Só desenho; os números reais vão no centro, em HTML. */
-function listaAneisSVG(){
-  return '<svg viewBox="0 0 240 240" fill="none" aria-hidden="true">' +
-    '<g class="hud-gira">' +
-      '<circle cx="120" cy="120" r="112" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 10" opacity=".8"/>' +
-      '<path d="M120 2v20M120 218v20M2 120h20M218 120h20" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>' +
-    '</g>' +
-    '<g class="hud-gira-rev">' +
-      '<circle cx="120" cy="120" r="97" stroke="#a855f7" stroke-width="7" stroke-dasharray="72 48 26 48" opacity=".85"/>' +
-      '<circle cx="120" cy="120" r="84" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="26 14" opacity=".7"/>' +
-    '</g>' +
-    '<circle cx="120" cy="120" r="72" stroke="rgba(165,243,252,.65)" stroke-width="1.5"/>' +
-    '<circle cx="120" cy="120" r="66" fill="rgba(4,2,26,.82)" stroke="rgba(168,85,247,.55)" stroke-width="1"/>' +
-    '<path d="M120 42v14M120 184v14M42 120h14M184 120h14" stroke="#a5f3fc" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>' +
-  '</svg>';
-}
-/* Órbita dos mais vendidos no HUD: soma o que cada produto
-   vendeu hoje + ontem, só das vendas já carregadas na tela
-   (vendasHoje/vendasOntem) — girar e trocar é animação no
-   celular, sem leitura nem gravação nova no Firebase. Os 6
-   que mais saíram giram ao redor e o centro muda sozinho de
-   produto em produto, com nome e quantidade. Universal: o
-   holograma é desenhado pelo nome do produto quando dá pra
-   reconhecer, e cai numa caixa genérica no resto. */
-const LISTA_ORBITA_MAX = 6;
-let listaOrbitaItens = [];
-let listaOrbitaIdx = 0;
-let listaOrbitaTimer = null;
-let listaOrbitaTrocaTimer = null;
-let listaOrbitaFase0 = null; /* relógio da órbita: venda nova chegando
-   remonta a tela, mas a órbita continua de onde estava */
-function listaOrbitaDados(hoje, ontem){
-  const qHoje = centralQtdPorProduto(hoje);
-  const qOntem = centralQtdPorProduto(ontem);
-  const mapa = {};
-  Object.keys(qHoje).forEach(chave => {
-    mapa[chave] = {nome: qHoje[chave].nome, hoje: qHoje[chave].qtd, ontem: 0};
-  });
-  Object.keys(qOntem).forEach(chave => {
-    if (!mapa[chave]) mapa[chave] = {nome: qOntem[chave].nome, hoje: 0, ontem: 0};
-    mapa[chave].ontem = qOntem[chave].qtd;
-  });
-  const itens = Object.keys(mapa).map(chave => {
-    const i = mapa[chave];
-    return {nome: i.nome, hoje: i.hoje, ontem: i.ontem, qtd: i.hoje + i.ontem};
-  }).filter(i => i.qtd > 0)
-    .sort((a, b) => b.qtd - a.qtd || b.hoje - a.hoje ||
-      a.nome.localeCompare(b.nome, 'pt-BR'))
-    .slice(0, LISTA_ORBITA_MAX);
-  const temHoje = itens.some(i => i.hoje > 0);
-  const temOntem = itens.some(i => i.ontem > 0);
-  const periodo = (temHoje && temOntem) ? 'hoje + ontem' : temOntem ? 'ontem' : 'hoje';
-  return {itens: itens, periodo: periodo};
-}
-/* Holograma do produto, desenhado no celular (SVG + CSS, sem
-   imagem externa e sem gastar Firebase): desenho luminoso
-   translúcido ciano/roxo, com brilho, linhas de scan, faixa
-   de luz varrendo e flutuação sobre a base de projeção.
-   O desenho vem do nome do produto quando dá pra reconhecer
-   (lanche, café, pão, pizza, doce...); qualquer outro produto
-   de qualquer comércio cai na caixa genérica. */
-function listaHoloTipo(nome){
-  const n = String(nome || '').toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const tem = function(){
-    for (let i = 0; i < arguments.length; i++)
-      if (n.indexOf(arguments[i]) >= 0) return true;
-    return false;
-  };
-  if (tem('pizza')) return 'pizza';
-  if (tem('hot dog', 'hotdog', 'cachorro quente', 'cachorro-quente')) return 'hotdog';
-  if (tem('sorvete', 'acai', 'picole', 'gelato')) return 'sorvete';
-  if (tem('batata frita', 'fritas', 'french fries')) return 'fritas';
-  if (tem('cafe', 'cappuccino', 'espresso', 'expresso', 'chocolate quente') ||
-      /\bcha\b/.test(n)) return 'cafe';
-  if (tem('suco', 'refrigerante', 'coca', 'guarana', 'agua', 'cerveja',
-          'vinho', 'bebida', 'vitamina', 'milkshake', 'milk shake',
-          'energetico', 'leite', 'iogurte', 'fanta', 'sprite')) return 'bebida';
-  if (tem('pastel', 'coxinha', 'esfiha', 'empada', 'salgado',
-          'enroladinho', 'torta salgada', 'quibe')) return 'salgado';
-  if (tem('bolo', 'doce', 'brigadeiro', 'beijinho', 'brownie', 'cookie',
-          'biscoito', 'bolacha', 'donut', 'rosquinha', 'pudim', 'torta',
-          'chocolate', 'cupcake', 'mousse', 'pave')) return 'doce';
-  if (tem('sanduiche', 'misto', 'bauru', 'beirute')) return 'sanduiche';
-  if (tem('lanche', 'hamburguer', 'burger', 'smash', 'pao com', 'com ovo',
-          'x-') || n.indexOf('x ') === 0) return 'lanche';
-  if (tem('pao', 'croissant', 'baguete', 'brioche', 'bisnaga')) return 'pao';
-  if (tem('marmita', 'prato', 'almoco', 'jantar', 'refeicao', 'comida',
-          'frango', 'carne', 'peixe', 'salada', 'sopa') ||
-      /\bpf\b/.test(n)) return 'prato';
-  return 'generico';
-}
-function listaHoloDesenho(tipo){
-  const ciano = 'rgba(34,211,238,.16)';
-  const roxo = 'rgba(168,85,247,.32)';
-  if (tipo === 'lanche') return '<path d="M10 27c0-10 10-17 22-17s22 7 22 17z" fill="' + ciano + '"/>' +
-    '<path d="M22 17l3 2M32 14l3 2M42 17l-3 2" stroke="#d8b4fe" stroke-width="2.2"/>' +
-    '<path d="M8 32q6-5 12 0t12 0t12 0t12 0" stroke="#67e8f9"/>' +
-    '<rect x="11" y="37" width="42" height="6.5" rx="3.25" fill="' + roxo + '" stroke="#c084fc"/>' +
-    '<path d="M11 47h42c0 6-9 9-21 9s-21-3-21-9z" fill="' + ciano + '"/>';
-  if (tipo === 'sanduiche') return '<path d="M9 16h46L32 52z" fill="' + ciano + '"/>' +
-    '<path d="M9 16h46l-4 6H13z" fill="' + roxo + '" stroke="#c084fc"/>' +
-    '<path d="M16 28h32M21 36h22" stroke="#67e8f9"/>' +
-    '<circle cx="28" cy="32" r="2.2" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<circle cx="37" cy="32" r="2.2" fill="' + roxo + '" stroke="#d8b4fe"/>';
-  if (tipo === 'hotdog') return '<g transform="rotate(-16 32 32)">' +
-    '<path d="M8 36q24 16 48 0l-5-9q-19 9-38 0z" fill="' + ciano + '"/>' +
-    '<rect x="9" y="21" width="46" height="10" rx="5" fill="' + roxo + '" stroke="#c084fc"/>' +
-    '<path d="M15 26q4-4 8 0t8 0t8 0t8 0" stroke="#67e8f9" stroke-width="2.2"/></g>';
-  if (tipo === 'pizza') return '<path d="M11 15q21-8 42 0L32 57z" fill="' + ciano + '"/>' +
-    '<path d="M11 15q21-8 42 0l-3 7q-18-6-36 0z" fill="' + roxo + '" stroke="#c084fc"/>' +
-    '<circle cx="25" cy="30" r="4" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<circle cx="39" cy="32" r="3.6" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<circle cx="32" cy="43" r="3.2" fill="' + roxo + '" stroke="#d8b4fe"/>';
-  if (tipo === 'cafe') return '<path d="M24 5q-3 5 0 9M34 5q-3 5 0 9" stroke="#67e8f9"/>' +
-    '<path d="M13 22h34v15c0 9-7 15-17 15s-17-6-17-15z" fill="' + ciano + '"/>' +
-    '<path d="M47 26h3a7 7 0 0 1 0 14h-4"/>' +
-    '<path d="M13 29h34" stroke="#c084fc"/>' +
-    '<path d="M10 58h42" stroke="#67e8f9"/>';
-  if (tipo === 'bebida') return '<path d="M40 6l-5 16" stroke="#d8b4fe"/>' +
-    '<circle cx="18" cy="20" r="5" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<path d="M19 22l4 34h18l4-34z" fill="' + ciano + '"/>' +
-    '<path d="M17 22h30M21 34h22" stroke="#67e8f9"/>' +
-    '<circle cx="28" cy="44" r="2.4" fill="rgba(103,232,249,.55)" stroke="none"/>' +
-    '<circle cx="36" cy="49" r="1.9" fill="rgba(103,232,249,.55)" stroke="none"/>';
-  if (tipo === 'pao') return '<path d="M11 43c-3-13 7-24 21-24s24 11 21 24c-1 6-9 9-21 9s-20-3-21-9z" fill="' + ciano + '"/>' +
-    '<path d="M11 43h42" stroke="#c084fc"/>' +
-    '<path d="M20 28l6 5M30 25l6 5M40 28l6 5" stroke="#67e8f9"/>';
-  if (tipo === 'doce') return '<circle cx="32" cy="10" r="4.5" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<path d="M16 34c-5-7 1-15 8-14 1-7 10-10 15-5 7-2 13 5 10 12 4 3 2 7-3 7z" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<path d="M19 38h26l-4 18H23z" fill="' + ciano + '"/>' +
-    '<path d="M27 40l2 14M37 40l-2 14" stroke="#c084fc"/>';
-  if (tipo === 'sorvete') return '<circle cx="24" cy="23" r="10" fill="' + ciano + '"/>' +
-    '<circle cx="40" cy="23" r="10" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<circle cx="32" cy="14" r="9" fill="' + ciano + '"/>' +
-    '<path d="M18 31h28L32 58z" fill="rgba(168,85,247,.18)"/>' +
-    '<path d="M23 39l14 8M41 39L27 47" stroke="#c084fc" stroke-width="2"/>';
-  if (tipo === 'salgado') return '<path d="M9 46a23 19 0 0 1 46 0z" fill="' + ciano + '"/>' +
-    '<path d="M16 46a16 12 0 0 1 32 0" stroke="#c084fc"/>' +
-    '<path d="M9 46q4 5 8 0t8 0t8 0t8 0t8 0t6 0" stroke="#67e8f9"/>' +
-    '<circle cx="26" cy="36" r="2" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<circle cx="38" cy="33" r="2" fill="' + roxo + '" stroke="#d8b4fe"/>';
-  if (tipo === 'fritas') return '<path d="M22 28V10M32 28V6M42 28V12" stroke="#67e8f9" stroke-width="5"/>' +
-    '<path d="M15 26h34l-5 30H20z" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<path d="M15 26q17 9 34 0" stroke="#67e8f9"/>';
-  if (tipo === 'prato') return '<circle cx="32" cy="13" r="3.5" fill="' + roxo + '" stroke="#d8b4fe"/>' +
-    '<path d="M10 44a22 22 0 0 1 44 0z" fill="' + ciano + '"/>' +
-    '<path d="M19 36a14 14 0 0 1 8-9" stroke="#67e8f9"/>' +
-    '<path d="M7 50h50M14 56h36" stroke="#c084fc"/>';
-  return '<path d="M32 7l23 12v26L32 57 9 45V19z" fill="' + ciano + '"/>' +
-    '<path d="M9 19l23 12 23-12M32 31v26" stroke="#c084fc"/>' +
-    '<path d="M20 13l23 12" stroke="#67e8f9"/>' +
-    '<path d="M53 5v7M49.5 8.5h7" stroke="#d8b4fe" stroke-width="2"/>';
-}
-function listaHolograma(nome, classe, idx, id){
-  return '<span class="lista-holo ' + classe + '"' +
-    (id ? ' id="' + id + '"' : '') +
-    ' style="--holo-atraso:-' + ((idx || 0) * 0.55).toFixed(2) + 's"' +
-    ' aria-hidden="true">' +
-    '<svg viewBox="0 0 64 64" fill="none" stroke="#a5f3fc" ' +
-    'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
-    listaHoloDesenho(listaHoloTipo(nome)) + '</svg>' +
-    '<i class="lista-holo-base"></i></span>';
-}
-function listaOrbitaHTML(dados){
-  const itens = dados.itens;
-  if (!itens.length) return '';
-  const primeiro = itens[0];
-  if (listaOrbitaFase0 == null) listaOrbitaFase0 = Date.now();
-  const fase = ((Date.now() - listaOrbitaFase0) / 1000) % 46;
-  const atraso = ' style="animation-delay:-' + fase.toFixed(2) + 's"';
-  return '<p class="lista-orbita-rotulo">Mais vendidos · ' + dados.periodo + '</p>' +
-    '<div class="lista-orbita" role="group" aria-label="Produtos mais vendidos, ' +
-      dados.periodo + '">' +
-      listaAneisSVG() +
-      '<div class="lista-orbita-gira"' + atraso + '>' + itens.map((i, idx) =>
-        '<button type="button" class="lista-no' + (idx === 0 ? ' ativo' : '') +
-          '" data-orbita="' + idx + '" style="--a:' +
-          (-90 + idx * 360 / itens.length) + 'deg" aria-label="' + esc(i.nome) +
-          ', ' + listaFmtQtd(i.qtd) + ' vendidos ' + dados.periodo + '">' +
-          '<span class="lista-no-inner"' + atraso + '>' +
-            listaHolograma(i.nome, 'lista-no-holo', idx) +
-            '<span class="lista-no-qtd">' + listaFmtQtd(i.qtd) + '</span>' +
-            '<span class="lista-no-nome">' + esc(i.nome) + '</span>' +
-          '</span></button>').join('') +
-      '</div>' +
-      /* O centro é só visual (o leitor de tela usa os botões da
-         órbita): trocar sozinho não fica anunciando sem parar. */
-      '<div class="lista-orbita-centro" aria-hidden="true">' +
-        '<div class="lista-orbita-troca" id="lista-orbita-troca">' +
-          '<span class="lista-orbita-rank" id="lista-orbita-rank">Nº 1</span>' +
-          listaHolograma(primeiro.nome, 'lista-orbita-holo', 0, 'lista-orbita-holo') +
-          '<span class="lista-orbita-nome" id="lista-orbita-nome">' +
-            esc(primeiro.nome) + '</span>' +
-          '<span class="lista-orbita-qtd"><span id="lista-orbita-qtd">' +
-            listaFmtQtd(primeiro.qtd) + '</span> <small>vendidos</small></span>' +
-        '</div></div>' +
-    '</div>';
-}
-function listaOrbitaParar(){
-  if (listaOrbitaTimer) { clearInterval(listaOrbitaTimer); listaOrbitaTimer = null; }
-  if (listaOrbitaTrocaTimer) { clearTimeout(listaOrbitaTrocaTimer); listaOrbitaTrocaTimer = null; }
-}
-function listaOrbitaMostrar(idx, animar){
-  const item = listaOrbitaItens[idx];
-  if (!item) return;
-  listaOrbitaIdx = idx;
-  document.querySelectorAll('#lista-corpo .lista-no').forEach((no, i) =>
-    no.classList.toggle('ativo', i === idx));
-  const aplicar = () => {
-    const rank = document.getElementById('lista-orbita-rank');
-    const nome = document.getElementById('lista-orbita-nome');
-    const qtd = document.getElementById('lista-orbita-qtd');
-    /* O holograma do centro troca junto com o produto. */
-    const holo = document.getElementById('lista-orbita-holo');
-    if (holo) holo.outerHTML =
-      listaHolograma(item.nome, 'lista-orbita-holo', 0, 'lista-orbita-holo');
-    if (rank) rank.textContent = 'Nº ' + (idx + 1);
-    if (nome) nome.textContent = item.nome;
-    if (qtd) qtd.textContent = listaFmtQtd(item.qtd);
-    const troca = document.getElementById('lista-orbita-troca');
-    if (troca) troca.classList.remove('trocando');
-  };
-  const troca = document.getElementById('lista-orbita-troca');
-  if (animar && troca) {
-    troca.classList.add('trocando');
-    if (listaOrbitaTrocaTimer) clearTimeout(listaOrbitaTrocaTimer);
-    listaOrbitaTrocaTimer = setTimeout(aplicar, 240);
-  } else aplicar();
-}
-/* Troca o centro sozinho a cada 3 segundos, só com a Lista
-   aberta na tela e sem movimento reduzido. Não lê nem grava
-   nada: só muda o texto do centro e o destaque da órbita. */
-function listaOrbitaIniciar(){
-  if (listaOrbitaTimer) { clearInterval(listaOrbitaTimer); listaOrbitaTimer = null; }
-  if (listaOrbitaItens.length < 2) return;
-  const ov = document.getElementById('lista-overlay');
-  if (!ov || ov.hidden) return;
-  if (window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  listaOrbitaTimer = setInterval(() => {
-    if (document.hidden) return;
-    listaOrbitaMostrar((listaOrbitaIdx + 1) % listaOrbitaItens.length, true);
-  }, 3000);
-}
-function listaOrbitaIr(idx){
-  if (!listaOrbitaItens[idx]) return;
-  listaOrbitaMostrar(idx, true);
-  listaOrbitaIniciar(); /* a contagem recomeça a partir do toque */
-}
-/* Depois de montar a tela: mantém no centro o produto que já
-   estava lá (venda nova chegando não reinicia a órbita) e
-   liga a troca automática. */
-function listaOrbitaPreparar(dados){
-  const atual = listaOrbitaItens[listaOrbitaIdx];
-  listaOrbitaItens = dados.itens;
-  let idx = atual ? listaOrbitaItens.findIndex(i => i.nome === atual.nome) : 0;
-  if (idx < 0) idx = 0;
-  if (listaOrbitaItens.length) listaOrbitaMostrar(idx, false);
-  listaOrbitaIniciar();
-}
-function listaSecaoHTML(titulo, simbolo, classe, itens){
-  if (!itens.length) return '';
-  return '<section class="lista-secao ' + classe + '">' +
-    '<div class="lista-secao-topo">' +
-      '<span class="lista-mira" aria-hidden="true">' + simbolo + '</span>' +
-      '<h3 class="lista-secao-titulo">' + titulo + '</h3>' +
-      '<span class="lista-secao-qtd">' + itens.length +
-        (itens.length === 1 ? ' produto' : ' produtos') + '</span>' +
-      '<span class="lista-linha" aria-hidden="true"></span>' +
-    '</div>' +
-    '<ul class="lista-itens">' + itens.map(i =>
-      '<li class="lista-item ' + classe + '">' +
-        '<span class="lista-item-texto">' +
-          '<span class="lista-item-nome">' + esc(i.nome) + '</span>' +
-          '<span class="lista-item-dado">Hoje ' + listaFmtQtd(i.hoje) +
-            ' · Ontem todo ' + listaFmtQtd(i.ontem) + '</span>' +
-        '</span>' +
-        '<span class="lista-item-qtd"><strong>' + i.sugerida + '</strong><small>amanhã</small></span>' +
-      '</li>').join('') + '</ul></section>';
-}
-/* Tela curta do HUD (sem dados, carregando ou erro): frase
-   curta e hoje/ontem em leitura grande — sem inventar. Se já
-   tem produto vendido carregado (ex.: hoje vendeu, ontem
-   ainda não), a órbita dos mais vendidos gira mesmo assim;
-   sem nenhum produto, ficam só os anéis. */
-function listaVaziaHTML(frase, chip, hojeQtd, ontemQtd, erro, orbita){
-  return '<div class="lista-vazia">' +
-    (orbita && orbita.itens.length ? listaOrbitaHTML(orbita)
-      : '<div class="lista-aneis" aria-hidden="true">' + listaAneisSVG() + '</div>') +
-    '<h3>' + esc(frase) + '</h3>' +
-    (hojeQtd == null ? '' :
-      '<div class="lista-leituras duas">' +
-        '<div class="lista-leitura"><strong>' + hojeQtd + '</strong><span>Vendas hoje</span></div>' +
-        '<div class="lista-leitura"><strong>' + ontemQtd + '</strong><span>Vendas ontem</span></div>' +
-      '</div>') +
-    '<span class="lista-vazia-chip' + (erro ? ' erro' : '') + '">' + esc(chip) + '</span></div>';
-}
-function renderLista(){
-  const box = document.getElementById('lista-corpo');
-  if (!box) return;
-  const btnEnviar = document.getElementById('btn-enviar-lista');
-  /* Só no Pro: fora dele, nenhuma lista nem contagem é
-     montada, nem escondida atrás do cadeado. */
-  if (!temLista()) {
-    listaOrbitaParar(); listaOrbitaItens = [];
-    box.innerHTML = ''; if (btnEnviar) btnEnviar.hidden = true; return;
-  }
-  if (!vendasReady || !vendasOntemReady) {
-    listaOrbitaParar(); listaOrbitaItens = [];
-    if (btnEnviar) btnEnviar.hidden = true;
-    box.innerHTML = listaVaziaHTML('Montando a lista…', 'Hoje × ontem até agora', null, null, false);
-    return;
-  }
-  if (vendasErro || vendasOntemErro) {
-    listaOrbitaParar(); listaOrbitaItens = [];
-    if (btnEnviar) btnEnviar.hidden = true;
-    box.innerHTML = listaVaziaHTML('Sem as vendas agora', 'Confira a internet e tente de novo', null, null, true);
-    return;
-  }
-  /* Mais vendidos dos dados já carregados: alimenta a órbita
-     do HUD nas duas telas, sem nenhuma leitura nova. */
-  const orbita = listaOrbitaDados(vendasHoje, vendasOntem);
-  const r = analisarLista(vendasHoje, vendasOntem, new Date());
-  if (!r.suficiente) {
-    if (btnEnviar) btnEnviar.hidden = true;
-    box.innerHTML = listaVaziaHTML(r.frase, 'A lista monta sozinha', r.hojeQtd, r.ontemQtd, false, orbita);
-    listaOrbitaPreparar(orbita);
-    return;
-  }
-  if (btnEnviar) btnEnviar.hidden = false;
-  box.innerHTML =
-    '<section class="lista-core" aria-label="Resumo da lista de amanhã">' +
-      listaOrbitaHTML(orbita) +
-      '<div class="lista-leituras">' +
-        '<div class="lista-leitura"><strong>' + r.totalUn + '</strong><span>Unid. amanhã</span></div>' +
-        '<div class="lista-leitura"><strong>' + r.hojeQtd + '</strong><span>Vendas hoje</span></div>' +
-        '<div class="lista-leitura"><strong>' + r.ontemQtd + '</strong><span>Vendas ontem</span></div>' +
-      '</div>' +
-      '<p class="lista-core-nota">Hoje × ontem até agora</p>' +
-    '</section>' +
-    listaSecaoHTML('Ter mais', '▲', 'mais', r.mais) +
-    listaSecaoHTML('Ter menos', '▼', 'menos', r.menos) +
-    listaSecaoHTML('Manter', '=', 'manter', r.manter);
-  listaOrbitaPreparar(orbita);
-}
-function mostrarLista(){
-  fecharConfig();
-  /* Básico e Plus: o cadeado leva direto a assinar o Pro,
-     sem abrir a lista. No Pro abre normal. */
-  if (!temLista()) { mostrarPlanos(false); mostrarUpgradePro(); return; }
-  const msg = document.getElementById('enviar-lista-msg');
-  if (msg) msg.textContent = '';
-  const ov = document.getElementById('lista-overlay');
-  if (ov) { ov.hidden = false; ov.scrollTop = 0; }
-  /* Abre primeiro e monta depois: a órbita só gira e troca o
-     centro com a tela visível. */
-  renderLista();
-}
-function fecharLista(){
-  listaOrbitaParar();
-  const ov = document.getElementById('lista-overlay');
-  if (ov) ov.hidden = true;
-  mostrarConfig('avancados');
-}
-/* Enviar lista: monta o texto com a lista real de amanhã e
-   abre o compartilhamento do celular; se não der, copia o
-   texto para colar onde quiser. Não finge envio: quem escolhe
-   para onde vai é a pessoa, na tela do celular. */
-async function enviarLista(){
-  if (!temLista() || !vendasReady || !vendasOntemReady || vendasErro || vendasOntemErro) return;
-  const r = analisarLista(vendasHoje, vendasOntem, new Date());
-  if (!r.suficiente) return;
-  const linhas = ['Peddio — Lista de amanhã'];
-  const secao = (titulo, itens) => {
-    if (!itens.length) return;
-    linhas.push('', titulo);
-    itens.forEach(i => linhas.push(
-      '• ' + i.nome + ' — ' + i.sugerida + ' un (hoje ' + listaFmtQtd(i.hoje) +
-      ' · ontem todo ' + listaFmtQtd(i.ontem) + ')'));
-  };
-  secao('▲ Ter mais', r.mais);
-  secao('▼ Ter menos', r.menos);
-  secao('= Manter', r.manter);
-  const texto = linhas.join('\n');
-  const msg = document.getElementById('enviar-lista-msg');
-  if (navigator.share) {
-    try {
-      await navigator.share({title: 'Peddio — Lista de amanhã', text: texto});
-      if (msg) msg.textContent = '';
-      return;
-    } catch (e) {
-      if (e && e.name === 'AbortError') return; /* a pessoa fechou a tela de enviar */
-    }
-  }
-  let copiou = false;
-  try {
-    await navigator.clipboard.writeText(texto);
-    copiou = true;
-  } catch (e) {
-    const ta = document.createElement('textarea');
-    ta.value = texto;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { copiou = document.execCommand('copy'); } catch (e2) { copiou = false; }
-    ta.remove();
-  }
-  if (msg) msg.textContent = copiou
-    ? 'Lista copiada. Cole onde quiser enviar.'
-    : 'Não foi possível enviar a lista agora.';
-}
 /* Enviar resumo (botão da foto): monta o texto com os números
    reais do dia escolhido nos botões Hoje/Ontem e abre o
    compartilhamento do celular; se não der, copia o texto para
@@ -4622,9 +3411,9 @@ async function enviarResumoVendas(){
   if (!temResumo() || !(ontem ? vendasOntemReady : vendasReady) || (ontem ? vendasOntemErro : vendasErro)) return;
   const r = calcularResumo(ontem ? vendasOntem : vendasHoje);
   const linhas = [
-    'Peddio — Vendas de ' + diaTexto,
+    'Peddio — Resumo do dia (' + diaTexto + ')',
     'Total vendido: ' + brl(r.totalVendido),
-    r.pedidosPagos + (r.pedidosPagos === 1 ? ' pedido pago' : ' pedidos pagos'),
+    r.pedidosPagos + (r.pedidosPagos === 1 ? ' pedido entregue' : ' pedidos entregues'),
     '',
     'Por forma de pagamento',
     'Pix: ' + brl(r.porForma.pix),
@@ -4633,7 +3422,7 @@ async function enviarResumoVendas(){
   ];
   if (r.produtos.length) {
     linhas.push('', 'Mais vendidos');
-    r.produtos.slice(0, PRODUTOS_VISIVEIS).forEach((x, idx) => {
+    r.produtos.slice(0, 5).forEach((x, idx) => {
       linhas.push((idx + 1) + '. ' + x.nome + ' — ' + x.qtd + '×');
     });
   }
@@ -4641,7 +3430,7 @@ async function enviarResumoVendas(){
   const msg = document.getElementById('enviar-resumo-msg');
   if (navigator.share) {
     try {
-      await navigator.share({title: 'Peddio — Vendas de ' + diaTexto, text: texto});
+      await navigator.share({title: 'Peddio — Resumo do dia (' + diaTexto + ')', text: texto});
       if (msg) msg.textContent = '';
       return;
     } catch (e) {
@@ -8231,25 +7020,10 @@ document.getElementById('btn-cor-preto').addEventListener('click', () => escolhe
 document.getElementById('btn-config-planos').addEventListener('click', () => { fecharConfig(); mostrarPlanos(atingiuLimite()); });
 document.getElementById('btn-config-avancados').addEventListener('click', () => mostrarConfig('avancados'));
 document.getElementById('btn-voltar-config-avancados').addEventListener('click', () => mostrarConfig());
-document.getElementById('btn-config-central').addEventListener('click', mostrarCentral);
-document.getElementById('btn-fechar-central').addEventListener('click', fecharCentral);
-document.getElementById('btn-config-lista').addEventListener('click', mostrarLista);
-document.getElementById('btn-fechar-lista').addEventListener('click', fecharLista);
-document.getElementById('btn-enviar-lista').addEventListener('click', enviarLista);
-/* Tocar num produto da órbita traz ele pro centro do HUD. */
-document.getElementById('lista-corpo').addEventListener('click', e => {
-  const no = e.target.closest('[data-orbita]');
-  if (no) listaOrbitaIr(Number(no.dataset.orbita));
-});
 document.getElementById('btn-config-notify').addEventListener('click', () => { fecharConfig(); pedirPermissaoNotificacao(); });
-document.getElementById('btn-config-historico').addEventListener('click', () => {
+document.getElementById('btn-config-resumo').addEventListener('click', () => {
   fecharConfig();
-  /* No Básico o histórico tem cadeado: abre os planos direto no
-     pagamento do Plus, sem mostrar número nenhum. No Plus e no
-     Pro ele abre de verdade, de qualquer função, pelas
-     Configurações. */
-  if (!temResumo()) { mostrarPlanos(false); mostrarUpgradePlus(); }
-  else mostrarDetalheVendas(true);
+  mostrarDetalheVendas(true);
 });
 aplicarVisualLimpo();
 document.getElementById('btn-trocar-funcao').addEventListener('click', showRolePicker);
@@ -8291,18 +7065,20 @@ document.getElementById('vendas-detalhe').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-acao]');
   if (!btn) return;
   const acao = btn.getAttribute('data-acao');
-  if (acao === 'dia-hoje' || acao === 'dia-ontem') {
-    historicoDia = acao === 'dia-ontem' ? 'ontem' : 'hoje';
-    produtosTodos = false; registrosTodos = false;
-    const msgEnviar = document.getElementById('enviar-resumo-msg');
-    if (msgEnviar) msgEnviar.textContent = '';
-  }
-  else if (acao === 'aba-produtos') vendasAba = 'produtos';
-  else if (acao === 'aba-registros') vendasAba = 'registros';
-  else if (acao === 'produtos-todos') produtosTodos = !produtosTodos;
-  else if (acao === 'registros-todos') registrosTodos = !registrosTodos;
-  else return;
+  if (acao !== 'dia-hoje' && acao !== 'dia-ontem') return;
+  historicoDia = acao === 'dia-ontem' ? 'ontem' : 'hoje';
+  resumoBusca = '';
+  const msgEnviar = document.getElementById('enviar-resumo-msg');
+  if (msgEnviar) msgEnviar.textContent = '';
   renderDetalheVendas();
+});
+document.getElementById('vendas-detalhe').addEventListener('input', (e) => {
+  if (!e.target || e.target.id !== 'resumo-busca') return;
+  resumoBusca = e.target.value;
+  const pos = e.target.selectionStart;
+  renderDetalheVendas();
+  const busca = document.getElementById('resumo-busca');
+  if (busca) { busca.focus(); try { busca.setSelectionRange(pos, pos); } catch (err) {} }
 });
 document.getElementById('btn-voltar-vendas').addEventListener('click', fecharHistorico);
 document.getElementById('btn-enviar-resumo').addEventListener('click', enviarResumoVendas);
@@ -8511,464 +7287,6 @@ applyView();
       .then(function(){ return auth.signInWithEmailAndPassword(email, senha); })
       .then(function(){ err.textContent = ""; })
       .catch(function(e){ err.textContent = msgErro(e && e.code); });
-  });
-})();
-</script>
-<script>
-/* ===== Calculadora do comércio =====
-   Muito mais que a calculadora do celular: troco já com as notas
-   para entregar, desconto com preço final, lucro e margem (e o
-   preço para lucrar o que o chefe quer), dividir a conta sem
-   faltar centavo, preço por peso ou quantidade e a conta normal
-   com as últimas contas guardadas na tela. Teclado próprio roxo,
-   resultado grande e limpar fácil. Não mexe em plano, preço de
-   plano nem limite nenhum, e não salva nada: é só conta na hora. */
-(function(){
-  var overlay = document.getElementById('calc-overlay');
-  if (!overlay) return;
-  var MODOS = [
-    {id:'troco',    ico:'💵', nome:'Troco'},
-    {id:'desconto', ico:'🏷️', nome:'Desconto'},
-    {id:'lucro',    ico:'📈', nome:'Lucro'},
-    {id:'dividir',  ico:'👥', nome:'Dividir'},
-    {id:'peso',     ico:'⚖️', nome:'Peso / qtd'},
-    {id:'conta',    ico:'➕', nome:'Conta'}
-  ];
-  var estado = {
-    modo:'troco', ativo:0, pesoTipo:'kg', expr:'', acabouDeCalcular:false,
-    historico:[],
-    vals:{troco:['',''], desconto:['',''], lucro:['',''], dividir:['',''], peso:['','']}
-  };
-  var acoesAtalho = [];
-
-  function brl(n){ return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
-  function num(n){ return n.toLocaleString('pt-BR',{maximumFractionDigits:4}); }
-  function pct(n){ return n.toLocaleString('pt-BR',{maximumFractionDigits:1}) + '%'; }
-  function ler(s){
-    if (!s) return null;
-    var n = parseFloat(String(s).replace(',','.'));
-    return isFinite(n) ? n : null;
-  }
-  function paraCampo(n){
-    return String(Math.round(n * 100) / 100).replace('.', ',');
-  }
-
-  function camposDoModo(){
-    switch (estado.modo) {
-      case 'troco':    return [{rotulo:'Valor da compra', prefixo:'R$ ', vazio:'0,00'},
-                               {rotulo:'Cliente pagou',   prefixo:'R$ ', vazio:'0,00'}];
-      case 'desconto': return [{rotulo:'Preço do produto', prefixo:'R$ ', vazio:'0,00'},
-                               {rotulo:'Desconto', sufixo:'%', vazio:'0'}];
-      case 'lucro':    return [{rotulo:'Custo para você',  prefixo:'R$ ', vazio:'0,00'},
-                               {rotulo:'Preço de venda',   prefixo:'R$ ', vazio:'0,00'}];
-      case 'dividir':  return [{rotulo:'Valor total', prefixo:'R$ ', vazio:'0,00'},
-                               {rotulo:'Quantas pessoas', vazio:'0'}];
-      case 'peso':
-        return estado.pesoTipo === 'kg'
-          ? [{rotulo:'Preço do kg', prefixo:'R$ ', vazio:'0,00'},
-             {rotulo:'Peso em gramas', sufixo:' g', vazio:'0'}]
-          : [{rotulo:'Preço da unidade', prefixo:'R$ ', vazio:'0,00'},
-             {rotulo:'Quantidade', sufixo:' un', vazio:'0'}];
-    }
-    return [];
-  }
-
-  /* Atalhos de um toque, por modo: notas que o cliente entrega,
-     descontos comuns, margem que o chefe quer, nº de pessoas,
-     pesos comuns. Cada atalho é uma função guardada em acoesAtalho. */
-  function atalhosDoModo(){
-    var linhas = [];
-    function linha(rotulo, itens){ linhas.push({rotulo:rotulo, itens:itens}); }
-    function porCampo(campo, valor){
-      return function(){
-        estado.vals[estado.modo][campo] = valor;
-        estado.ativo = campo;
-      };
-    }
-    if (estado.modo === 'troco') {
-      linha('Pagou com:', [20,50,100,200].map(function(v){
-        return {label:'R$ ' + v, acao:porCampo(1, String(v))};
-      }));
-    } else if (estado.modo === 'desconto') {
-      linha('Desconto de:', [5,10,15,20,30,50].map(function(v){
-        return {label:v + '%', acao:porCampo(1, String(v))};
-      }));
-    } else if (estado.modo === 'lucro') {
-      linha('Quero lucrar:', [20,30,40,50].map(function(m){
-        return {label:m + '%', acao:function(){
-          var custo = ler(estado.vals.lucro[0]);
-          if (custo === null || custo <= 0) { estado.ativo = 0; return; }
-          estado.vals.lucro[1] = paraCampo(custo / (1 - m / 100));
-          estado.ativo = 1;
-        }};
-      }));
-    } else if (estado.modo === 'dividir') {
-      linha('Pessoas:', [2,3,4,5,6,10].map(function(v){
-        return {label:String(v), acao:porCampo(1, String(v))};
-      }));
-    } else if (estado.modo === 'peso') {
-      linha('Calcular por:', [
-        {label:'⚖️ Peso (kg)', marcado:estado.pesoTipo === 'kg', acao:function(){
-          estado.pesoTipo = 'kg'; estado.vals.peso = ['','']; estado.ativo = 0;
-        }},
-        {label:'📦 Quantidade', marcado:estado.pesoTipo === 'un', acao:function(){
-          estado.pesoTipo = 'un'; estado.vals.peso = ['','']; estado.ativo = 0;
-        }}
-      ]);
-      if (estado.pesoTipo === 'kg') {
-        linha('Peso rápido:', [[100,'100 g'],[250,'250 g'],[500,'500 g'],[750,'750 g'],[1000,'1 kg']].map(function(p){
-          return {label:p[1], acao:porCampo(1, String(p[0]))};
-        }));
-      } else {
-        linha('Quantidade:', [6,12,24,50].map(function(v){
-          return {label:v + ' un', acao:porCampo(1, String(v))};
-        }));
-      }
-    }
-    return linhas;
-  }
-
-  function notasDoTroco(valor){
-    var centavos = Math.round(valor * 100);
-    var notas = [[20000,'R$ 200'],[10000,'R$ 100'],[5000,'R$ 50'],[2000,'R$ 20'],
-                 [1000,'R$ 10'],[500,'R$ 5'],[200,'R$ 2'],[100,'R$ 1'],
-                 [50,'50¢'],[25,'25¢'],[10,'10¢'],[5,'5¢']];
-    var partes = [];
-    notas.forEach(function(n){
-      var q = Math.floor(centavos / n[0]);
-      if (q > 0) { partes.push(q + '× ' + n[1]); centavos -= q * n[0]; }
-    });
-    if (centavos > 0) partes.push('sobram ' + centavos + '¢ no arredondamento');
-    return partes.join(' · ');
-  }
-
-  function avaliar(expr){
-    var s = expr.replace(/[+\-×÷,]+$/, '');
-    if (!s) return null;
-    var tokens = s.match(/\d+(?:,\d*)?|[+\-×÷]/g);
-    if (!tokens || tokens.join('') !== s) return null;
-    var nums = [], ops = [], esperaNum = true;
-    for (var i = 0; i < tokens.length; i++) {
-      var t = tokens[i];
-      if (esperaNum) {
-        if (t === '-' && nums.length === 0) { nums.push(0); ops.push('-'); continue; }
-        var n = ler(t);
-        if (n === null) return null;
-        nums.push(n); esperaNum = false;
-      } else {
-        if ('+-×÷'.indexOf(t) < 0) return null;
-        ops.push(t); esperaNum = true;
-      }
-    }
-    if (esperaNum || nums.length !== ops.length + 1) return null;
-    var i2 = 0;
-    while (i2 < ops.length) {
-      if (ops[i2] === '×' || ops[i2] === '÷') {
-        var r = ops[i2] === '×' ? nums[i2] * nums[i2+1] : nums[i2] / nums[i2+1];
-        nums.splice(i2, 2, r); ops.splice(i2, 1);
-      } else i2++;
-    }
-    var total = nums[0];
-    for (var j = 0; j < ops.length; j++) {
-      total = ops[j] === '+' ? total + nums[j+1] : total - nums[j+1];
-    }
-    return isFinite(total) ? total : null;
-  }
-
-  function resultado(){
-    var v = estado.vals[estado.modo] || ['',''];
-    var a = ler(v[0]), b = ler(v[1]);
-    function vazio(rotulo, detalhe){ return {rotulo:rotulo, valor:'—', detalhe:detalhe, tom:''}; }
-
-    if (estado.modo === 'troco') {
-      if (a === null) return vazio('Troco', 'Digite o valor da compra.');
-      if (b === null) return vazio('Troco', 'Digite quanto o cliente pagou — ou toque numa nota aí em cima.');
-      var diff = b - a;
-      if (diff > 0.004) return {rotulo:'Troco para entregar', valor:brl(diff), tom:'ok',
-        detalhe:'Entregue: ' + notasDoTroco(diff)};
-      if (diff < -0.004) return {rotulo:'Ainda falta', valor:brl(-diff), tom:'alerta',
-        detalhe:'O cliente pagou ' + brl(b) + ' de ' + brl(a) + '.'};
-      return {rotulo:'Sem troco', valor:brl(0), tom:'ok', detalhe:'Pagou certinho ✓'};
-    }
-    if (estado.modo === 'desconto') {
-      if (a === null) return vazio('Preço final com desconto', 'Digite o preço do produto.');
-      if (b === null) return vazio('Preço final com desconto', 'Digite o desconto — ou toque numa porcentagem aí em cima.');
-      if (b > 100) return {rotulo:'Preço final com desconto', valor:'—', tom:'alerta',
-        detalhe:'Desconto maior que 100% não existe — confira a porcentagem.'};
-      var final = a * (1 - b / 100);
-      return {rotulo:'Preço final com desconto', valor:brl(final), tom:'ok',
-        detalhe:'Desconto de ' + brl(a - final) + ' (' + pct(b) + ') · de ' + brl(a) + ' para ' + brl(final)};
-    }
-    if (estado.modo === 'lucro') {
-      if (a === null) return vazio('Lucro em cada venda', 'Digite quanto o produto custa para você.');
-      if (b === null) return vazio('Lucro em cada venda', 'Digite o preço de venda — ou toque em “Quero lucrar” aí em cima.');
-      var lucro = b - a;
-      var detalhes = [];
-      if (b > 0) detalhes.push('Margem de ' + pct(lucro / b * 100) + ' sobre a venda');
-      if (a > 0) detalhes.push(pct(lucro / a * 100) + ' sobre o custo');
-      return {rotulo:lucro >= 0 ? 'Lucro em cada venda' : 'Prejuízo em cada venda',
-        valor:brl(lucro), tom:lucro >= 0 ? 'ok' : 'alerta', detalhe:detalhes.join(' · ')};
-    }
-    if (estado.modo === 'dividir') {
-      if (a === null) return vazio('Cada pessoa paga', 'Digite o valor total da conta.');
-      if (b === null || b < 1) return vazio('Cada pessoa paga', 'Digite quantas pessoas vão dividir.');
-      var pessoas = Math.floor(b);
-      var centavos = Math.round(a * 100);
-      var base = Math.floor(centavos / pessoas);
-      var resto = centavos - base * pessoas;
-      var detalhe = resto === 0
-        ? pessoas + ' pessoas × ' + brl(base / 100) + ' — fecha certinho.'
-        : resto + (resto === 1 ? ' pessoa paga ' : ' pessoas pagam ') + brl((base + 1) / 100) +
-          ' e ' + (pessoas - resto) + ((pessoas - resto) === 1 ? ' paga ' : ' pagam ') + brl(base / 100) +
-          ' — fecha certinho, sem faltar centavo.';
-      return {rotulo:'Cada pessoa paga', valor:brl(a / pessoas), tom:'ok', detalhe:detalhe};
-    }
-    if (estado.modo === 'peso') {
-      if (estado.pesoTipo === 'kg') {
-        if (a === null) return vazio('Valor do peso', 'Digite o preço do kg.');
-        if (b === null) return vazio('Valor do peso', 'Digite o peso em gramas — ou toque num peso aí em cima.');
-        var det = num(b) + ' g a ' + brl(a) + '/kg';
-        if (a > 0) det += ' · com ' + brl(10) + ' leva ' + num(Math.round(10 / a * 1000)) + ' g';
-        return {rotulo:'Valor do peso', valor:brl(a * b / 1000), tom:'ok', detalhe:det};
-      }
-      if (a === null) return vazio('Valor total', 'Digite o preço da unidade.');
-      if (b === null) return vazio('Valor total', 'Digite a quantidade.');
-      return {rotulo:'Valor total', valor:brl(a * b), tom:'ok',
-        detalhe:num(b) + ' × ' + brl(a)};
-    }
-    /* conta normal */
-    var r = avaliar(estado.expr);
-    if (r === null) {
-      return {rotulo:'Resultado da conta', valor:'—', tom:'',
-        detalhe:estado.expr ? 'Confira a conta — não dá para dividir por zero.' : 'Digite a conta no teclado roxo.'};
-    }
-    return {rotulo:'Resultado da conta', valor:num(r), tom:'ok', detalhe:''};
-  }
-
-  function renderModos(){
-    document.getElementById('calc-modos').innerHTML = MODOS.map(function(m){
-      return '<button type="button" class="calc-modo" data-modo="' + m.id + '" aria-pressed="' +
-        (estado.modo === m.id) + '"><span class="calc-modo-ico" aria-hidden="true">' + m.ico +
-        '</span>' + m.nome + '</button>';
-    }).join('');
-  }
-
-  function renderCorpo(){
-    var corpo = document.getElementById('calc-corpo');
-    if (estado.modo === 'conta') {
-      acoesAtalho = [];
-      corpo.innerHTML = '<div class="calc-expr' + (estado.expr ? '' : ' vazio') + '">' +
-        (estado.expr || '0') + '</div>';
-    } else {
-      var campos = camposDoModo();
-      var vals = estado.vals[estado.modo];
-      var html = '<div class="calc-campos">' + campos.map(function(c, i){
-        var texto = vals[i]
-          ? (c.prefixo || '') + vals[i] + (c.sufixo || '')
-          : (c.prefixo || '') + c.vazio + (c.sufixo || '');
-        return '<button type="button" class="calc-campo' + (estado.ativo === i ? ' ativo' : '') +
-          '" data-campo="' + i + '" aria-label="' + c.rotulo + '">' +
-          '<span class="calc-campo-rotulo">' + c.rotulo + '</span>' +
-          '<span class="calc-campo-valor' + (vals[i] ? '' : ' vazio') + '">' + texto + '</span></button>';
-      }).join('') + '</div>';
-      acoesAtalho = [];
-      atalhosDoModo().forEach(function(linha){
-        html += '<div class="calc-atalhos"><span class="calc-atalhos-rotulo">' + linha.rotulo + '</span>' +
-          linha.itens.map(function(item){
-            var idx = acoesAtalho.length;
-            acoesAtalho.push(item.acao);
-            return '<button type="button" class="calc-atalho" data-atalho="' + idx + '"' +
-              (item.marcado !== undefined ? ' aria-pressed="' + !!item.marcado + '"' : '') +
-              '>' + item.label + '</button>';
-          }).join('') + '</div>';
-      });
-      corpo.innerHTML = html;
-    }
-    var res = resultado();
-    document.getElementById('calc-resultado-rotulo').textContent = res.rotulo;
-    var valorEl = document.getElementById('calc-resultado-valor');
-    valorEl.textContent = res.valor;
-    valorEl.className = 'calc-resultado-valor' + (res.tom ? ' ' + res.tom : '');
-    document.getElementById('calc-resultado-detalhe').textContent = res.detalhe;
-    var hist = document.getElementById('calc-historico');
-    var mostraHist = estado.modo === 'conta' && estado.historico.length > 0;
-    hist.hidden = !mostraHist;
-    if (mostraHist) {
-      document.getElementById('calc-historico-lista').innerHTML = estado.historico.map(function(h){
-        return '<li><span>' + h.expr + '</span><strong>= ' + h.resultado + '</strong></li>';
-      }).join('');
-    }
-  }
-
-  function renderTeclado(){
-    var teclas = estado.modo === 'conta'
-      ? [['C','apagar'],['⌫','apagar'],['%','op'],['÷','op'],
-         ['7'],['8'],['9'],['×','op'],
-         ['4'],['5'],['6'],['−','op'],
-         ['1'],['2'],['3'],['+','op'],
-         ['0'],[','],['=','igual']]
-      : [['7'],['8'],['9'],['⌫','apagar'],
-         ['4'],['5'],['6'],['C','apagar'],
-         ['1'],['2'],['3'],[',','op'],
-         ['0','zero'],['00'],['Próximo ›','proximo']];
-    document.getElementById('calc-teclas').innerHTML = teclas.map(function(t){
-      return '<button type="button" class="calc-tecla' + (t[1] ? ' ' + t[1] : '') +
-        '" data-tecla="' + t[0] + '" aria-label="' +
-        (t[0] === '⌫' ? 'Apagar último número' : t[0] === 'C' ? 'Limpar campo' : t[0]) +
-        '">' + t[0] + '</button>';
-    }).join('');
-  }
-
-  function renderTudo(){ renderModos(); renderCorpo(); renderTeclado(); }
-
-  function digitarCampo(tecla){
-    var vals = estado.vals[estado.modo];
-    var v = vals[estado.ativo];
-    var soInteiro = (estado.modo === 'dividir' && estado.ativo === 1);
-    if (tecla === '⌫') v = v.slice(0, -1);
-    else if (tecla === 'C') v = '';
-    else if (tecla === 'Próximo ›') { estado.ativo = (estado.ativo + 1) % 2; renderCorpo(); return; }
-    else if (tecla === ',') {
-      if (soInteiro || v.indexOf(',') >= 0) return;
-      v = (v === '' ? '0' : v) + ',';
-    } else {
-      var partes = v.split(',');
-      if (partes.length > 1 && partes[1].length >= 3) return;
-      if (soInteiro && v.length >= 3) return;
-      if (v.length >= 13) return;
-      v = (v === '0' && tecla.length === 1) ? tecla : v + tecla;
-    }
-    vals[estado.ativo] = v;
-    renderCorpo();
-  }
-
-  function digitarConta(tecla){
-    var expr = estado.expr;
-    if (tecla === 'C') { estado.expr = ''; estado.acabouDeCalcular = false; }
-    else if (tecla === '⌫') { estado.expr = expr.slice(0, -1); estado.acabouDeCalcular = false; }
-    else if (tecla === '=') {
-      var r = avaliar(expr);
-      if (r === null) return;
-      if (/[+\-×÷]/.test(expr.replace(/^-/, ''))) {
-        estado.historico.unshift({expr:expr, resultado:num(r)});
-        estado.historico = estado.historico.slice(0, 6);
-      }
-      estado.expr = String(Math.round(r * 10000) / 10000).replace('.', ',');
-      estado.acabouDeCalcular = true;
-    }
-    else if (tecla === '%') {
-      var m = expr.match(/(\d+(?:,\d*)?)$/);
-      if (!m) return;
-      var n = ler(m[1]);
-      estado.expr = expr.slice(0, expr.length - m[1].length) +
-        String(Math.round(n / 100 * 10000) / 10000).replace('.', ',');
-      estado.acabouDeCalcular = false;
-    }
-    else if ('+−×÷'.indexOf(tecla) >= 0) {
-      var op = tecla === '−' ? '-' : tecla;
-      if (!expr) { if (op === '-') estado.expr = '-'; else return; }
-      else if (/[+\-×÷]$/.test(expr)) estado.expr = expr.slice(0, -1) + op;
-      else estado.expr = expr.replace(/,$/, '') + op;
-      estado.acabouDeCalcular = false;
-    }
-    else if (tecla === ',') {
-      if (estado.acabouDeCalcular) { estado.expr = '0,'; estado.acabouDeCalcular = false; }
-      else {
-        var ultimo = expr.split(/[+\-×÷]/).pop();
-        if (ultimo.indexOf(',') >= 0) return;
-        estado.expr = expr + (ultimo === '' ? '0,' : ',');
-      }
-    }
-    else {
-      if (estado.acabouDeCalcular) { estado.expr = tecla; estado.acabouDeCalcular = false; }
-      else if (expr.length < 40) estado.expr = expr + tecla;
-    }
-    renderCorpo();
-  }
-
-  function limparTudo(){
-    if (estado.modo === 'conta') { estado.expr = ''; estado.acabouDeCalcular = false; }
-    else estado.vals[estado.modo] = ['',''];
-    estado.ativo = 0;
-    renderCorpo();
-  }
-
-  function abrirCalc(){
-    var config = document.getElementById('config-overlay');
-    if (config) config.hidden = true;
-    /* No Básico a calculadora tem cadeado: abre os planos
-       direto no pagamento do Plus, sem abrir a calculadora.
-       No Plus e no Pro ela abre de verdade. */
-    if (typeof temCalculadora === 'function' && !temCalculadora()) {
-      overlay.hidden = true;
-      mostrarPlanos(false);
-      mostrarUpgradePlus();
-      return;
-    }
-    overlay.hidden = false;
-    overlay.scrollTop = 0;
-    renderTudo();
-  }
-  function fecharCalc(){ overlay.hidden = true; }
-
-  var btnConfigCalc = document.getElementById('btn-config-calc');
-  if (btnConfigCalc) btnConfigCalc.addEventListener('click', abrirCalc);
-  document.getElementById('btn-fechar-calc').addEventListener('click', fecharCalc);
-  document.getElementById('btn-calc-limpar').addEventListener('click', limparTudo);
-  document.getElementById('btn-calc-limpar-topo').addEventListener('click', limparTudo);
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !overlay.hidden) fecharCalc();
-  });
-
-  document.getElementById('calc-modos').addEventListener('click', function(e){
-    var btn = e.target.closest('[data-modo]');
-    if (!btn) return;
-    estado.modo = btn.getAttribute('data-modo');
-    estado.ativo = 0;
-    renderTudo();
-  });
-  document.getElementById('calc-corpo').addEventListener('click', function(e){
-    var campo = e.target.closest('[data-campo]');
-    if (campo) { estado.ativo = Number(campo.getAttribute('data-campo')); renderCorpo(); return; }
-    var atalho = e.target.closest('[data-atalho]');
-    if (atalho) {
-      var acao = acoesAtalho[Number(atalho.getAttribute('data-atalho'))];
-      if (acao) acao();
-      renderCorpo();
-    }
-  });
-  document.getElementById('calc-teclas').addEventListener('click', function(e){
-    var btn = e.target.closest('[data-tecla]');
-    if (!btn) return;
-    if ('vibrate' in navigator) { try { navigator.vibrate(8); } catch (err) {} }
-    var tecla = btn.getAttribute('data-tecla');
-    if (estado.modo === 'conta') digitarConta(tecla);
-    else digitarCampo(tecla);
-  });
-
-  document.getElementById('btn-calc-copiar').addEventListener('click', function(){
-    var btn = this;
-    var res = resultado();
-    if (res.valor === '—') {
-      btn.textContent = 'Nada para copiar ainda';
-      setTimeout(function(){ btn.textContent = 'Copiar resultado'; }, 1600);
-      return;
-    }
-    var texto = res.rotulo + ': ' + res.valor + (res.detalhe ? ' (' + res.detalhe + ')' : '');
-    function pronto(){
-      btn.textContent = 'Copiado ✓';
-      setTimeout(function(){ btn.textContent = 'Copiar resultado'; }, 1600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(pronto).catch(function(){});
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = texto;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); pronto(); } catch (err) {}
-      ta.remove();
-    }
   });
 })();
 </script>
