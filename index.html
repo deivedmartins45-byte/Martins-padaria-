@@ -2360,6 +2360,84 @@ body.funcao-atendente.tela-pedidos #board{position:relative;z-index:1}
 <script>
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
 </script>
+<style id="planilha-css">
+/* ===== Planilha inteligente (só dono, dentro das Configurações) ===== */
+#planilha-overlay{position:fixed;inset:0;z-index:9998;overflow-y:auto;overflow-x:hidden;background:#000;color:#fff;padding:14px 12px calc(30px + env(safe-area-inset-bottom,0px));font-family:system-ui,-apple-system,Arial,sans-serif}
+#planilha-overlay[hidden]{display:none}
+#planilha-overlay *{box-sizing:border-box}
+.pl-wrap{max-width:560px;margin:0 auto}
+.pl-topo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pl-voltar{background:#17171c;border:1.5px solid #2e2e38;color:#fff;border-radius:14px;min-height:48px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer}
+.pl-titulo{font-size:26px;font-weight:900;margin:0}
+.pl-titulo span{color:#c084fc}
+.pl-exemplo{background:#3b2f0b;border:1.5px solid #a16207;color:#fde68a;border-radius:14px;padding:10px 12px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pl-periodos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.pl-periodos button{background:#17171c;border:1.5px solid #2e2e38;color:#a1a1aa;border-radius:12px;min-height:44px;font-weight:800;font-size:14px;cursor:pointer}
+.pl-periodos button[aria-selected="true"]{background:linear-gradient(90deg,#f0441e,#e91e8c 48%,#7c3aed);color:#fff;border-color:transparent}
+.pl-hero{background:linear-gradient(135deg,#2a0a12,#17171c 55%);border:1.5px solid #3f2a4d;border-radius:20px;padding:16px;margin-bottom:10px}
+.pl-hero small{color:#d8b4fe;font-weight:800;letter-spacing:.06em}
+.pl-sobrou{font-size:44px;font-weight:900;line-height:1.05;margin:2px 0 10px;word-break:break-word}
+.pl-sobrou.neg{color:#f87171}
+.pl-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl-duo>div{background:rgba(0,0,0,.45);border:1px solid #2e2e38;border-radius:14px;padding:10px}
+.pl-duo small{display:block;color:#a1a1aa;font-weight:800}
+.pl-duo strong{font-size:20px}
+.pl-entrou{color:#4ade80}.pl-saiu{color:#f87171}
+.pl-decisao{background:#17171c;border:1.5px solid #7c3aed;border-radius:18px;padding:14px;margin-bottom:10px}
+.pl-decisao small{color:#c084fc;font-weight:900;letter-spacing:.06em}
+.pl-decisao p{font-size:20px;font-weight:900;margin:4px 0 10px}
+.pl-btn{width:100%;border:0;border-radius:14px;min-height:52px;padding:12px;font-size:17px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#f0441e,#e91e8c 48%,#7c3aed);color:#fff}
+.pl-btn.sec{background:#17171c;border:1.5px solid #2e2e38;color:#fff}
+.pl-btn.mini{min-height:44px;font-size:15px}
+.pl-porque{background:none;border:0;color:#d8b4fe;font-weight:800;padding:10px 4px 0;cursor:pointer;font-size:15px}
+.pl-porque-box{color:#d4d4d8;font-size:15px;line-height:1.5;margin-top:6px}
+.pl-precos{margin-bottom:12px;min-height:60px;font-size:19px}
+.pl-bloco{background:#101014;border:1.5px solid #26262e;border-radius:18px;padding:12px;margin-bottom:12px}
+.pl-bloco h3{margin:0 0 8px;font-size:19px}
+.pl-bloco h3 span{color:#a1a1aa;font-size:14px;font-weight:700}
+.pl-cab,.pl-linha{display:grid;grid-template-columns:minmax(0,1.5fr) .62fr .78fr .85fr .72fr;gap:6px;align-items:center}
+.pl-cab{color:#a1a1aa;font-size:12px;font-weight:900;text-transform:uppercase;padding:0 2px 6px}
+.pl-linha{padding:8px 2px;border-top:1px solid #1f1f26;font-size:15px}
+.pl-linha .nome{font-weight:800;min-width:0;overflow-wrap:anywhere}
+.pl-linha .nome small{display:block;color:#fbbf24;font-weight:800}
+.pl-linha.risco{background:rgba(127,29,29,.28);border-radius:10px}
+.pl-linha.atencao{background:rgba(113,63,18,.28);border-radius:10px}
+.pl-num{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pl-celula{width:100%;min-height:42px;background:#000;border:1.5px solid #3f3f4a;border-radius:10px;color:#fff;font-size:15px;font-weight:800;text-align:right;padding:6px 4px}
+.pl-qtd{width:100%;min-height:42px;background:#17171c;border:1.5px solid #2e2e38;border-radius:10px;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.pl-total{border-top:2px solid #2e2e38;padding-top:8px;font-weight:900}
+.pl-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pl-acoes .pl-btn{min-height:48px;font-size:15px}
+.pl-vazio{color:#a1a1aa;padding:10px 2px;line-height:1.45}
+.pl-lanc{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 2px;border-top:1px solid #1f1f26}
+.pl-lanc .info{min-width:0}.pl-lanc .info strong{display:block;overflow-wrap:anywhere}
+.pl-lanc .info small{color:#a1a1aa}
+.pl-lanc .valor{font-weight:900;text-align:right;white-space:nowrap}
+.pl-lanc button{background:#17171c;border:1.5px solid #2e2e38;color:#fff;border-radius:10px;min-height:40px;padding:6px 10px;font-weight:800;cursor:pointer}
+.pl-folha{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.pl-folha[hidden]{display:none}
+.pl-folha-caixa{background:#101014;border:1.5px solid #2e2e38;border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.pl-folha-caixa h3{margin:0 0 12px;font-size:22px}
+.pl-campo{margin-bottom:10px}
+.pl-campo label{display:block;color:#a1a1aa;font-weight:800;margin-bottom:5px;font-size:14px}
+.pl-campo input,.pl-campo select{width:100%;min-height:52px;background:#000;border:1.5px solid #3f3f4a;border-radius:12px;color:#fff;font-size:18px;font-weight:700;padding:10px}
+.pl-grade2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl-formas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pl-formas button{min-height:48px;border-radius:12px;border:1.5px solid #2e2e38;background:#17171c;color:#a1a1aa;font-weight:900;cursor:pointer}
+.pl-formas button[aria-pressed="true"]{background:linear-gradient(90deg,#f0441e,#e91e8c 48%,#7c3aed);color:#fff;border-color:transparent}
+.pl-msg{min-height:22px;color:#fbbf24;font-weight:800;margin:8px 0}
+.pl-abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.pl-abas button{min-height:48px;border-radius:12px;border:1.5px solid #2e2e38;background:#17171c;color:#a1a1aa;font-weight:900;cursor:pointer}
+.pl-abas button[aria-selected="true"]{background:#7c3aed;color:#fff;border-color:transparent}
+.pl-preco-linha{display:grid;grid-template-columns:minmax(0,1fr) 44px 104px 44px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid #1f1f26}
+.pl-preco-linha .nome{font-weight:800;overflow-wrap:anywhere}.pl-preco-linha .nome small{display:block;color:#a1a1aa}
+.pl-preco-linha button{min-height:48px;border-radius:12px;border:1.5px solid #2e2e38;background:#17171c;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.pl-preco-linha input{width:100%;min-height:48px;background:#000;border:1.5px solid #3f3f4a;border-radius:12px;color:#fff;font-size:17px;font-weight:900;text-align:center}
+.pl-atras{margin-top:4px}
+.pl-kv{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-top:1px solid #1f1f26}
+.pl-kv span{color:#a1a1aa}.pl-kv strong{text-align:right}
+@media (max-width:380px){.pl-sobrou{font-size:36px}.pl-linha{font-size:14px}.pl-cab{font-size:11px}}
+</style>
 </head>
 <body class="tela-limpa tela-pedidos">
 
@@ -2519,6 +2597,10 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
   </div>
 </div>
 
+<!-- Planilha inteligente: separada, dentro das Configurações que já
+     existem (Mais avançados), só no modo dono. Um usuário só. -->
+<div id="planilha-overlay" hidden role="dialog" aria-modal="true" aria-label="Planilha"></div>
+
 <!-- Configurações, em qualquer plano: Ativar notificações e
      Histórico moram aqui dentro, fora do topo limpo. No topo
      das Configurações fica a divisão do plano: uma caixa
@@ -2584,6 +2666,14 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         <span class="config-texto">
           <span class="config-nome">Resumo do dia</span>
           <span class="config-desc">Quanto vendeu e cada cliente do dia, em ordem</span>
+        </span>
+        <span class="config-seta" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="config-item" id="btn-config-planilha" aria-label="Abrir a Planilha" hidden>
+        <span class="config-ico" aria-hidden="true">📊</span>
+        <span class="config-texto">
+          <span class="config-nome">Planilha</span>
+          <span class="config-desc">Entrou, saiu, comprou e sobrou · só dono</span>
         </span>
         <span class="config-seta" aria-hidden="true">›</span>
       </button>
@@ -3101,6 +3191,12 @@ function aplicarVisualLimpo(){
   if (planoDesc) planoDesc.textContent = 'Resumo do dia liberado só para o dono, por enquanto.';
   const btnResumo = document.getElementById('btn-config-resumo');
   if (btnResumo) btnResumo.hidden = !ehDono();
+  const btnPlanilha = document.getElementById('btn-config-planilha');
+  if (btnPlanilha) btnPlanilha.hidden = !ehDono();
+  if (!ehDono()) {
+    const ovPlanilha = document.getElementById('planilha-overlay');
+    if (ovPlanilha && !ovPlanilha.hidden) ovPlanilha.hidden = true;
+  }
   if (!ehDono()) {
     const ovResumo = document.getElementById('historico-overlay');
     if (ovResumo && !ovResumo.hidden) ovResumo.hidden = true;
@@ -7348,6 +7444,985 @@ applyView();
       .catch(function(e){ err.textContent = msgErro(e && e.code); });
   });
 })();
+</script>
+<script>
+/* ===== Planilha inteligente do Peddio (só dono) =====
+   Mora nas Configurações que já existem, separada do Resumo do dia.
+   Um usuário só: o dono, no modo dono que já existe.
+   Vendas reais vêm da gaveta "vendas" do Firebase (as mesmas do
+   Resumo do dia). Os dados da planilha (itens, compras, gastos,
+   fiado, contas, gaveta, ajustes) ficam em lojas/{uid}/planilha/estado
+   no Firestore — a regra lojas/{uid}/{document=**} já cobre — com
+   cópia neste celular para abrir rápido e backup em arquivo. */
+(function(){
+'use strict';
+var LS_KEY = 'peddio-planilha-v1';
+var overlay = document.getElementById('planilha-overlay');
+var btnAbrir = document.getElementById('btn-config-planilha');
+if (!overlay || !btnAbrir) return;
+
+var periodo = 'hoje'; /* hoje | ontem | 7dias | mes */
+var vendasReais = []; /* vendas do Peddio no período */
+var vendasCarregadas = false;
+var estado = null;
+var salvandoTimer = null;
+var folhaAtual = null;
+
+function hoje(){ return new Date().toLocaleDateString('en-CA'); }
+function diaOffset(n){ var d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); }
+function faixa(){
+  if (periodo === 'ontem') return {ini: diaOffset(-1), fim: diaOffset(-1), rotulo: 'Ontem'};
+  if (periodo === '7dias') return {ini: diaOffset(-6), fim: hoje(), rotulo: '7 dias'};
+  if (periodo === 'mes') return {ini: diaOffset(-29), fim: hoje(), rotulo: '30 dias'};
+  return {ini: hoje(), fim: hoje(), rotulo: 'Hoje'};
+}
+function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; }
+function r2(v){ return Math.round((Number(v) || 0) * 100) / 100; }
+function fmtQtd(v){ var n = Number(v) || 0; return (Math.round(n * 100) / 100).toLocaleString('pt-BR'); }
+
+function estadoVazio(){
+  return {v: 1, exemplo: false, ultimoBackup: null,
+    ajustes: {meta: 800, margem: 30, abre: '06:00', fecha: '20:00'},
+    produtos: [], ingredientes: [], lancamentos: [], contas: [], gaveta: []};
+}
+function semearDoPeddio(e){
+  try {
+    if (typeof products !== 'undefined' && Array.isArray(products)) {
+      products.forEach(function(p){
+        if (!e.produtos.some(function(x){ return x.peddioId === p.id; })) {
+          e.produtos.push({id: uid(), peddioId: p.id, nome: String(p.nome || 'Produto'),
+            preco: num(p.preco), custo: 0, unidade: 'unidade', estoque: 0, validade: '', receita: []});
+        }
+      });
+    }
+  } catch (err) {}
+  return e;
+}
+function estadoExemplo(){
+  var e = estadoVazio(); e.exemplo = true;
+  var farinha = {id: uid(), nome: 'Farinha de trigo', preco: 4.20, unidade: 'kg', tem: 18, minimo: 25, validade: '', usoDia: 22};
+  var acucar = {id: uid(), nome: 'Açúcar', preco: 4.80, unidade: 'kg', tem: 30, minimo: 10, validade: '', usoDia: 4};
+  var leite = {id: uid(), nome: 'Leite', preco: 5.50, unidade: 'litro', tem: 12, minimo: 8, validade: diaOffset(2), usoDia: 6};
+  e.ingredientes = [farinha, acucar, leite];
+  var pao = {id: uid(), nome: 'Pão francês', preco: 1.00, custo: 0.42, unidade: 'unidade', estoque: 60, validade: hoje(),
+    receita: [{ingId: farinha.id, qtd: 0.05}]};
+  var cox = {id: uid(), nome: 'Coxinha', preco: 7.00, custo: 2.80, unidade: 'unidade', estoque: 14, validade: hoje(), receita: []};
+  var bolo = {id: uid(), nome: 'Bolo (kg)', preco: 42.00, custo: 18.00, unidade: 'kg', estoque: 3.5, validade: diaOffset(1), receita: []};
+  e.produtos = [pao, cox, bolo];
+  var h = hoje();
+  e.lancamentos = [
+    {id: uid(), tipo: 'venda', data: h, itemId: pao.id, nome: pao.nome, qtd: 200, preco: 1.00, total: 200, forma: 'dinheiro', cliente: ''},
+    {id: uid(), tipo: 'venda', data: h, itemId: cox.id, nome: cox.nome, qtd: 35, preco: 7.00, total: 245, forma: 'pix', cliente: ''},
+    {id: uid(), tipo: 'venda', data: h, itemId: bolo.id, nome: bolo.nome, qtd: 2.5, preco: 42.00, total: 105, forma: 'cartao', cliente: ''},
+    {id: uid(), tipo: 'gasto', data: h, nome: 'Gás', total: 135},
+    {id: uid(), tipo: 'compra', data: h, itemId: acucar.id, nome: acucar.nome, qtd: 10, preco: 4.80, total: 48}
+  ];
+  e.contas = [
+    {id: uid(), tipo: 'receber', nome: 'Fiado — exemplo', valor: 60, pago: 0, vencimento: diaOffset(-2), data: diaOffset(-5)},
+    {id: uid(), tipo: 'pagar', nome: 'Energia — exemplo', valor: 320, pago: 0, vencimento: diaOffset(3), data: h}
+  ];
+  return e;
+}
+
+/* ---------- guardar / carregar ---------- */
+function planilhaRef(){
+  try {
+    var user = window.firebase && firebase.auth && firebase.auth().currentUser;
+    if (!user) return null;
+    return firebase.firestore().collection('lojas').doc(user.uid).collection('planilha').doc('estado');
+  } catch (e) { return null; }
+}
+function salvar(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(estado)); } catch (e) {}
+  if (salvandoTimer) clearTimeout(salvandoTimer);
+  salvandoTimer = setTimeout(function(){
+    var ref = planilhaRef();
+    if (ref) ref.set({json: JSON.stringify(estado), atualizadoEm: new Date().toISOString()}).catch(function(){});
+  }, 600);
+}
+function carregarLocal(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) { var e = JSON.parse(raw); if (e && e.v === 1) return e; }
+  } catch (err) {}
+  return null;
+}
+function carregar(){
+  estado = carregarLocal() || semearDoPeddio(estadoVazio());
+  var ref = planilhaRef();
+  if (ref) {
+    ref.get().then(function(doc){
+      if (doc && doc.exists) {
+        try {
+          var remoto = JSON.parse(doc.data().json || 'null');
+          if (remoto && remoto.v === 1 && !estado.exemplo) { estado = remoto; render(); }
+        } catch (e) {}
+      } else { salvar(); }
+    }).catch(function(){});
+  }
+}
+
+/* ---------- vendas reais do Peddio ---------- */
+function carregarVendasReais(){
+  vendasCarregadas = false;
+  var f = faixa();
+  try {
+    var user = window.firebase && firebase.auth && firebase.auth().currentUser;
+    if (!user) { vendasReais = []; vendasCarregadas = true; render(); return; }
+    firebase.firestore().collection('lojas').doc(user.uid).collection('vendas')
+      .where('data', '>=', f.ini).where('data', '<=', f.fim).get()
+      .then(function(snap){
+        vendasReais = snap.docs.filter(function(d){ return d.exists; })
+          .map(function(d){ var v = d.data(); v.id = d.id; return v; });
+        vendasCarregadas = true; render();
+      })
+      .catch(function(){ vendasReais = []; vendasCarregadas = true; render(); });
+  } catch (e) { vendasReais = []; vendasCarregadas = true; render(); }
+}
+
+/* ---------- contas ---------- */
+function noPeriodo(data){ var f = faixa(); return data >= f.ini && data <= f.fim; }
+function lancPeriodo(){ return estado.lancamentos.filter(function(l){ return noPeriodo(l.data); }); }
+function custoProduto(p){
+  if (p.receita && p.receita.length) {
+    var c = 0, ok = false;
+    p.receita.forEach(function(r){
+      var ing = estado.ingredientes.find(function(i){ return i.id === r.ingId; });
+      if (ing) { c += num(r.qtd) * num(ing.preco); ok = true; }
+    });
+    if (ok) return r2(c);
+  }
+  return num(p.custo);
+}
+function margemProduto(p){
+  var preco = num(p.preco); if (!preco) return 0;
+  return Math.round(((preco - custoProduto(p)) / preco) * 100);
+}
+function usoIngrediente(ing){
+  if (num(ing.usoDia) > 0) return num(ing.usoDia);
+  var uso = 0;
+  estado.produtos.forEach(function(p){
+    (p.receita || []).forEach(function(r){
+      if (r.ingId === ing.id) uso += num(r.qtd) * vendasQtdProduto(p);
+    });
+  });
+  return uso;
+}
+function vendasQtdProduto(p){
+  var q = 0;
+  lancPeriodo().forEach(function(l){ if (l.tipo === 'venda' && l.itemId === p.id) q += num(l.qtd); });
+  vendasReais.forEach(function(v){
+    (Array.isArray(v.itens) ? v.itens : []).forEach(function(i){
+      if (String(i.n || '').trim().toLowerCase() === String(p.nome).trim().toLowerCase()) q += num(i.q);
+    });
+  });
+  return q;
+}
+function contasPeriodo(){
+  var lanc = lancPeriodo();
+  var entrouManual = 0, fiadoNovo = 0, saiuGasto = 0, saiuCompra = 0, outro = 0;
+  lanc.forEach(function(l){
+    if (l.tipo === 'venda') { entrouManual += num(l.total); if (l.forma === 'fiado') fiadoNovo += num(l.total); }
+    else if (l.tipo === 'gasto') saiuGasto += num(l.total);
+    else if (l.tipo === 'compra') saiuCompra += num(l.total);
+    else if (l.tipo === 'outro') outro += num(l.total);
+  });
+  var entrouPeddio = 0;
+  vendasReais.forEach(function(v){ entrouPeddio += num(v.valor != null ? v.valor : v.total); });
+  var entrou = r2(entrouPeddio + entrouManual + outro);
+  var saiu = r2(saiuGasto + saiuCompra);
+  var aReceber = 0, aPagar = 0;
+  estado.contas.forEach(function(c){
+    var falta = Math.max(0, num(c.valor) - num(c.pago));
+    if (c.tipo === 'receber') aReceber += falta; else aPagar += falta;
+  });
+  /* Sobrou = dinheiro que ficou: vendeu menos fiado ainda não recebido, menos o que saiu. */
+  var sobrou = r2(entrou - fiadoNovo - saiu);
+  return {entrou: entrou, entrouPeddio: r2(entrouPeddio), entrouManual: r2(entrouManual),
+    outro: r2(outro), saiu: saiu, saiuGasto: r2(saiuGasto), saiuCompra: r2(saiuCompra),
+    fiadoNovo: r2(fiadoNovo), sobrou: sobrou, aReceber: r2(aReceber), aPagar: r2(aPagar)};
+}
+
+/* ---------- decisões ---------- */
+function decisoes(){
+  var lista = [];
+  var c = contasPeriodo();
+  estado.ingredientes.forEach(function(ing){
+    var uso = usoIngrediente(ing);
+    var dura = uso > 0 ? num(ing.tem) / uso : 999;
+    if (num(ing.tem) <= num(ing.minimo) || dura <= 1.5) {
+      var comprarQtd = Math.max(0, Math.ceil((uso * 3 - num(ing.tem)) * 10) / 10);
+      if (!comprarQtd) comprarQtd = Math.max(1, num(ing.minimo));
+      lista.push({urg: dura <= 0.7 ? 100 : 80, tipo: 'comprar', ingId: ing.id, qtd: comprarQtd,
+        texto: 'Comprar ' + ing.nome + ' agora',
+        detalhe: fmtQtd(comprarQtd) + ' ' + ing.unidade + ' · ' + brl(comprarQtd * num(ing.preco)),
+        porque: 'Tem ' + fmtQtd(ing.tem) + ' ' + ing.unidade + '. Usa ' + fmtQtd(uso) + ' por dia. ' +
+          (dura >= 900 ? 'Sem uso medido ainda.' : 'Dura ' + (Math.round(dura * 10) / 10).toLocaleString('pt-BR') + ' dia(s).') +
+          ' Custo ' + brl(comprarQtd * num(ing.preco)) + '. Se não comprar, falta na produção.'});
+    }
+    if (ing.validade && ing.validade <= diaOffset(2) && num(ing.tem) > 0) {
+      lista.push({urg: 70, tipo: 'vencendo', texto: 'Usar ' + ing.nome + ' antes de vencer',
+        detalhe: 'Vence ' + ing.validade.split('-').reverse().join('/'),
+        porque: 'Tem ' + fmtQtd(ing.tem) + ' ' + ing.unidade + ' guardado e a validade está perto. Usar primeiro evita perda de ' + brl(num(ing.tem) * num(ing.preco)) + '.'});
+    }
+  });
+  estado.produtos.forEach(function(p){
+    var vendeu = vendasQtdProduto(p);
+    if (num(p.estoque) <= 5 && vendeu > 0) {
+      lista.push({urg: 75, tipo: 'produzir', prodId: p.id, qtd: Math.max(10, Math.ceil(vendeu * 0.5)),
+        texto: 'Produzir ' + p.nome + ' logo',
+        detalhe: 'Só tem ' + fmtQtd(p.estoque) + ' na vitrine',
+        porque: 'Vendeu ' + fmtQtd(vendeu) + ' no período e sobrou pouco. Produzir agora evita ficar sem para vender.'});
+    }
+    if (p.validade && p.validade <= hoje() && num(p.estoque) > 0) {
+      lista.push({urg: 85, tipo: 'vencendo', texto: p.nome + ' vencendo na vitrine',
+        detalhe: 'Tem ' + fmtQtd(p.estoque) + ' ' + p.unidade,
+        porque: 'Validade de hoje ou já passou. Vender primeiro, baixar preço ou tirar da vitrine.'});
+    }
+    if (num(p.preco) > 0 && custoProduto(p) > 0 && margemProduto(p) < num(estado.ajustes.margem)) {
+      lista.push({urg: 50, tipo: 'margem', texto: 'Margem baixa: ' + p.nome,
+        detalhe: 'Margem ' + margemProduto(p) + '% · custo ' + brl(custoProduto(p)),
+        porque: 'Preço ' + brl(p.preco) + ', custo ' + brl(custoProduto(p)) + ', margem ' + margemProduto(p) +
+          '% abaixo dos ' + num(estado.ajustes.margem) + '% que tu queres. Subir preço ou baixar custo.'});
+    }
+  });
+  estado.contas.forEach(function(ct){
+    var falta = Math.max(0, num(ct.valor) - num(ct.pago));
+    if (!falta) return;
+    var vencida = ct.vencimento && ct.vencimento < hoje();
+    var venceHoje = ct.vencimento === hoje();
+    if (ct.tipo === 'pagar' && (vencida || venceHoje)) {
+      lista.push({urg: vencida ? 95 : 88, tipo: 'pagar', contaId: ct.id,
+        texto: 'Pagar ' + ct.nome, detalhe: brl(falta) + (vencida ? ' · vencida' : ' · vence hoje'),
+        porque: 'Conta de ' + brl(ct.valor) + ', já pago ' + brl(ct.pago) + ', falta ' + brl(falta) + '.'});
+    }
+    if (ct.tipo === 'receber' && (vencida || venceHoje)) {
+      lista.push({urg: vencida ? 90 : 72, tipo: 'cobrar', contaId: ct.id,
+        texto: 'Cobrar ' + ct.nome, detalhe: brl(falta) + (vencida ? ' · atrasado' : ' · vence hoje'),
+        porque: 'Fiado de ' + brl(ct.valor) + ', já recebido ' + brl(ct.pago) + ', falta ' + brl(falta) + '. Cobrar hoje traz o dinheiro de volta.'});
+    }
+  });
+  if (periodo === 'hoje' && c.entrou < num(estado.ajustes.meta)) {
+    lista.push({urg: 30, tipo: 'meta', texto: 'Faltam ' + brl(num(estado.ajustes.meta) - c.entrou) + ' pra meta de hoje',
+      detalhe: 'Meta ' + brl(estado.ajustes.meta),
+      porque: 'Entrou ' + brl(c.entrou) + ' até agora. A meta do dia é ' + brl(estado.ajustes.meta) + '.'});
+  }
+  if (!lista.length) {
+    lista.push({urg: 0, tipo: 'ok', texto: 'Tudo tranquilo agora',
+      detalhe: 'Nada urgente',
+      porque: 'Estoque, contas, fiado e margem sem alerta neste momento.'});
+  }
+  return lista.sort(function(a, b){ return b.urg - a.urg; });
+}
+
+/* ---------- tela ---------- */
+function linhaProduto(p){
+  var vendeuQtd = vendasQtdProduto(p);
+  var total = 0;
+  lancPeriodo().forEach(function(l){ if (l.tipo === 'venda' && l.itemId === p.id) total += num(l.total); });
+  vendasReais.forEach(function(v){
+    (Array.isArray(v.itens) ? v.itens : []).forEach(function(i){
+      if (String(i.n || '').trim().toLowerCase() === String(p.nome).trim().toLowerCase())
+        total += num(i.q) * num(p.preco);
+    });
+  });
+  var aviso = '', classe = '';
+  if (p.validade && p.validade <= hoje() && num(p.estoque) > 0) { aviso = 'vencendo'; classe = 'risco'; }
+  else if (num(p.estoque) <= 5 && vendeuQtd > 0) { aviso = 'produzir logo'; classe = 'atencao'; }
+  else if (num(p.estoque) > 0 && vendeuQtd === 0) { aviso = 'sobrando'; classe = 'atencao'; }
+  return '<div class="pl-linha ' + classe + '">' +
+    '<span class="nome">' + esc(p.nome) + (aviso ? '<small>' + aviso + '</small>' : '') + '</span>' +
+    '<button type="button" class="pl-qtd" data-act="vender-prod" data-id="' + p.id + '" aria-label="Vender ' + esc(p.nome) + '">' + fmtQtd(vendeuQtd) + '</button>' +
+    '<input class="pl-celula" data-preco-prod="' + p.id + '" inputmode="decimal" value="' + num(p.preco).toFixed(2).replace('.', ',') + '" aria-label="Preço de ' + esc(p.nome) + '">' +
+    '<span class="pl-num">' + brl(total) + '</span>' +
+    '<span class="pl-num">' + fmtQtd(p.estoque) + '</span></div>';
+}
+function linhaIngrediente(ing){
+  var uso = usoIngrediente(ing);
+  var dura = uso > 0 ? num(ing.tem) / uso : null;
+  var risco = num(ing.tem) <= num(ing.minimo) || (dura !== null && dura <= 1.5);
+  var aviso = risco ? 'comprar' : (ing.validade && ing.validade <= diaOffset(2) ? 'vencendo' : '');
+  return '<div class="pl-linha ' + (risco ? 'risco' : (aviso ? 'atencao' : '')) + '">' +
+    '<span class="nome">' + esc(ing.nome) + (aviso ? '<small>' + aviso + '</small>' : '') + '</span>' +
+    '<button type="button" class="pl-qtd" data-act="contar-ing" data-id="' + ing.id + '" aria-label="Contar ' + esc(ing.nome) + '">' + fmtQtd(ing.tem) + '</button>' +
+    '<input class="pl-celula" data-preco-ing="' + ing.id + '" inputmode="decimal" value="' + num(ing.preco).toFixed(2).replace('.', ',') + '" aria-label="Preço de compra de ' + esc(ing.nome) + '">' +
+    '<span class="pl-num">' + brl(num(ing.tem) * num(ing.preco)) + '</span>' +
+    '<span class="pl-num">' + (dura === null ? '—' : (Math.round(dura * 10) / 10).toLocaleString('pt-BR') + 'd') + '</span></div>';
+}
+function linhaLanc(l){
+  var rotulo = {venda: 'Vendeu', gasto: 'Saiu', compra: 'Comprou', outro: 'Entrou', fornada: 'Fornada', perda: 'Perdeu'}[l.tipo] || l.tipo;
+  var sinal = (l.tipo === 'gasto' || l.tipo === 'compra') ? '−' : '+';
+  return '<div class="pl-lanc"><span class="info"><strong>' + esc(l.nome || rotulo) + '</strong>' +
+    '<small>' + rotulo + ' · ' + String(l.data || '').split('-').reverse().join('/') +
+    (l.qtd ? ' · ' + fmtQtd(l.qtd) : '') + (l.forma ? ' · ' + esc(l.forma) : '') +
+    (l.cliente ? ' · ' + esc(l.cliente) : '') + '</small></span>' +
+    '<span class="valor">' + sinal + brl(l.total) + '</span>' +
+    '<button type="button" data-act="editar-lanc" data-id="' + l.id + '">Corrigir</button></div>';
+}
+function render(){
+  if (!estado || overlay.hidden) return;
+  var c = contasPeriodo();
+  var dec = decisoes();
+  var d0 = dec[0];
+  var f = faixa();
+  var lanc = lancPeriodo().slice().sort(function(a, b){ return String(b.data).localeCompare(String(a.data)); });
+  var gastos = lanc.filter(function(l){ return l.tipo === 'gasto' || l.tipo === 'compra'; });
+  var guardado = estado.ingredientes.reduce(function(s, i){ return s + num(i.tem) * num(i.preco); }, 0);
+  var ultimoBackup = estado.ultimoBackup
+    ? new Date(estado.ultimoBackup).toLocaleString('pt-BR') : 'nunca';
+  var html = '<div class="pl-wrap">' +
+    '<div class="pl-topo"><button type="button" class="pl-voltar" data-act="voltar">← Voltar</button>' +
+    '<h2 class="pl-titulo">Plani<span>lha</span></h2></div>' +
+    (estado.exemplo
+      ? '<div class="pl-exemplo"><span>EXEMPLO — números de teste</span><button type="button" class="pl-voltar" data-act="zerar">Zerar e usar os meus</button></div>'
+      : '') +
+    '<div class="pl-periodos" role="tablist" aria-label="Período">' +
+      ['hoje', 'ontem', '7dias', 'mes'].map(function(p){
+        var rot = {hoje: 'Hoje', ontem: 'Ontem', '7dias': '7 dias', mes: '30 dias'}[p];
+        return '<button type="button" role="tab" data-act="periodo" data-p="' + p + '" aria-selected="' + (periodo === p) + '">' + rot + '</button>';
+      }).join('') + '</div>' +
+    '<section class="pl-hero"><small>' + f.rotulo.toUpperCase() + ' NA PADARIA · SOBROU</small>' +
+    '<div class="pl-sobrou' + (c.sobrou < 0 ? ' neg' : '') + '">' + brl(c.sobrou) + '</div>' +
+    '<div class="pl-duo"><div><small>ENTROU</small><strong class="pl-entrou">' + brl(c.entrou) + '</strong></div>' +
+    '<div><small>SAIU</small><strong class="pl-saiu">' + brl(c.saiu) + '</strong></div></div>' +
+    (c.fiadoNovo ? '<p style="margin:10px 0 0;color:#fbbf24;font-weight:800">Fiado novo no período: ' + brl(c.fiadoNovo) + ' (ainda não é dinheiro na gaveta)</p>' : '') +
+    (c.entrouPeddio ? '<p style="margin:8px 0 0;color:#a1a1aa">Do Peddio: ' + brl(c.entrouPeddio) + (c.entrouManual ? ' · anotado aqui: ' + brl(c.entrouManual) : '') + '</p>' : '') +
+    (!vendasCarregadas ? '<p style="margin:8px 0 0;color:#a1a1aa">Carregando vendas do Peddio…</p>' : '') +
+    '</section>' +
+    '<section class="pl-decisao"><small>FAZER AGORA</small><p>' + esc(d0.texto) + '</p>' +
+    '<p style="font-size:16px;color:#d4d4d8;margin-top:-4px">' + esc(d0.detalhe || '') + '</p>' +
+    (d0.tipo !== 'ok' && d0.tipo !== 'meta'
+      ? '<button type="button" class="pl-btn" data-act="decisao" data-i="0">' +
+        ({comprar: 'Comprar', produzir: 'Produzir', pagar: 'Pagar', cobrar: 'Receber', margem: 'Ver preços', vencendo: 'Entendi'}[d0.tipo] || 'Fazer') + '</button>'
+      : '') +
+    '<button type="button" class="pl-porque" data-act="porque" data-i="0">Por quê?</button>' +
+    '<div class="pl-porque-box" id="pl-porque-0" hidden>' + esc(d0.porque || '') + '</div>' +
+    dec.slice(1, 4).map(function(d, i){
+      return '<div class="pl-lanc"><span class="info"><strong>' + esc(d.texto) + '</strong><small>' + esc(d.detalhe || '') + '</small></span>' +
+        '<button type="button" data-act="porque" data-i="' + (i + 1) + '">Por quê?</button></div>' +
+        '<div class="pl-porque-box" id="pl-porque-' + (i + 1) + '" hidden>' + esc(d.porque || '') + '</div>';
+    }).join('') +
+    '</section>' +
+    '<button type="button" class="pl-btn pl-precos" data-act="precos">Botar preços</button>' +
+    '<section class="pl-bloco"><h3>ENTROU <span>· vendeu</span></h3>' +
+    '<div class="pl-cab"><span>Item</span><span style="text-align:right">Qtd</span><span style="text-align:right">Preço</span><span style="text-align:right">Total</span><span style="text-align:right">Sobrou</span></div>' +
+    (estado.produtos.length ? estado.produtos.map(linhaProduto).join('')
+      : '<p class="pl-vazio">Nenhum item ainda. Toca em + Novo item ou vê com exemplo no fim da tela.</p>') +
+    '<div class="pl-linha pl-total"><span class="nome">Total</span><span></span><span></span><span class="pl-num">' + brl(c.entrou) + '</span><span></span></div>' +
+    '<div class="pl-acoes">' +
+    '<button type="button" class="pl-btn" data-act="venda">+ Vendeu</button>' +
+    '<button type="button" class="pl-btn sec" data-act="fornada">+ Fez fornada</button>' +
+    '<button type="button" class="pl-btn sec" data-act="perda">+ Sobrou/perdeu</button>' +
+    '<button type="button" class="pl-btn sec" data-act="novo-produto">+ Novo item</button></div></section>' +
+    '<section class="pl-bloco"><h3>SAIU <span>· pagou</span></h3>' +
+    (gastos.length ? gastos.map(linhaLanc).join('')
+      : '<p class="pl-vazio">Nada saiu neste período.</p>') +
+    '<div class="pl-kv"><span>Total que saiu</span><strong class="pl-saiu">' + brl(c.saiu) + '</strong></div>' +
+    '<div class="pl-kv"><span>Contas a pagar (falta)</span><strong>' + brl(c.aPagar) + '</strong></div>' +
+    '<div class="pl-kv"><span>Fiado a receber (falta)</span><strong>' + brl(c.aReceber) + '</strong></div>' +
+    estado.contas.filter(function(ct){ return num(ct.valor) - num(ct.pago) > 0; }).map(function(ct){
+      var falta = num(ct.valor) - num(ct.pago);
+      return '<div class="pl-lanc"><span class="info"><strong>' + esc(ct.nome) + '</strong><small>' +
+        (ct.tipo === 'pagar' ? 'A pagar' : 'A receber') + ' · vence ' +
+        String(ct.vencimento || '').split('-').reverse().join('/') + ' · falta ' + brl(falta) + '</small></span>' +
+        '<button type="button" data-act="quitar" data-id="' + ct.id + '">' + (ct.tipo === 'pagar' ? 'Pagar' : 'Receber') + '</button></div>';
+    }).join('') +
+    '<div class="pl-acoes"><button type="button" class="pl-btn" data-act="gasto">+ Saiu dinheiro</button>' +
+    '<button type="button" class="pl-btn sec" data-act="conta">+ Conta / fiado</button></div></section>' +
+    '<section class="pl-bloco"><h3>COMPROU <span>· guardado</span></h3>' +
+    '<div class="pl-cab"><span>Item</span><span style="text-align:right">Tem</span><span style="text-align:right">Preço</span><span style="text-align:right">Vale</span><span style="text-align:right">Dura</span></div>' +
+    (estado.ingredientes.length ? estado.ingredientes.map(linhaIngrediente).join('')
+      : '<p class="pl-vazio">Nenhum ingrediente ainda. Toca em + Novo item que compro.</p>') +
+    '<div class="pl-linha pl-total"><span class="nome">Guardado</span><span></span><span></span><span class="pl-num">' + brl(guardado) + '</span><span></span></div>' +
+    '<div class="pl-acoes"><button type="button" class="pl-btn" data-act="compra">+ Chegou compra</button>' +
+    '<button type="button" class="pl-btn sec" data-act="novo-ingrediente">+ Novo item que compro</button></div></section>' +
+    '<section class="pl-bloco pl-atras"><h3>Por trás</h3>' +
+    '<div class="pl-kv"><span>Meta do dia</span><strong>' + brl(estado.ajustes.meta) + '</strong></div>' +
+    '<div class="pl-kv"><span>Margem que tu queres</span><strong>' + num(estado.ajustes.margem) + '%</strong></div>' +
+    '<div class="pl-kv"><span>Último backup</span><strong>' + esc(ultimoBackup) + '</strong></div>' +
+    (estado.gaveta.length
+      ? '<div class="pl-kv"><span>Última gaveta conferida</span><strong>' +
+        brl(estado.gaveta[estado.gaveta.length - 1].contado) + ' (' +
+        (estado.gaveta[estado.gaveta.length - 1].diferenca >= 0 ? '+' : '') +
+        brl(estado.gaveta[estado.gaveta.length - 1].diferenca) + ')</strong></div>' : '') +
+    '<div class="pl-acoes">' +
+    '<button type="button" class="pl-btn sec" data-act="gaveta">Conferir gaveta</button>' +
+    '<button type="button" class="pl-btn sec" data-act="ajustes">Ajustes</button>' +
+    '<button type="button" class="pl-btn sec" data-act="backup">Salvar backup</button>' +
+    '<button type="button" class="pl-btn sec" data-act="restaurar">Restaurar backup</button>' +
+    (estado.exemplo ? '' : '<button type="button" class="pl-btn sec" data-act="exemplo">Ver com exemplo</button>') +
+    '<button type="button" class="pl-btn sec" data-act="zerar">Zerar e começar</button>' +
+    '</div></section>' +
+    '<section class="pl-bloco"><h3>Lançamentos <span>· ' + f.rotulo.toLowerCase() + ', toca em Corrigir se errou</span></h3>' +
+    (lanc.length ? lanc.map(linhaLanc).join('') : '<p class="pl-vazio">Nenhum lançamento anotado aqui neste período. As vendas do Peddio entram sozinhas no ENTROU.</p>') +
+    '</section></div>';
+  overlay.innerHTML = html + '<div class="pl-folha" id="pl-folha" hidden><div class="pl-folha-caixa" id="pl-folha-caixa"></div></div>' +
+    '<input type="file" id="pl-backup-file" accept="application/json,.json" hidden>';
+  ligarPrecosCelula();
+}
+function ligarPrecosCelula(){
+  overlay.querySelectorAll('[data-preco-prod]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var p = estado.produtos.find(function(x){ return x.id === inp.getAttribute('data-preco-prod'); });
+      if (!p) return;
+      p.preco = num(inp.value); salvar(); sincronizarPrecoPeddio(p); render();
+    });
+  });
+  overlay.querySelectorAll('[data-preco-ing]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var ing = estado.ingredientes.find(function(x){ return x.id === inp.getAttribute('data-preco-ing'); });
+      if (!ing) return;
+      ing.preco = num(inp.value); salvar(); render();
+    });
+  });
+}
+function sincronizarPrecoPeddio(p){
+  try {
+    if (p.peddioId && typeof db !== 'undefined' && db) {
+      db.collection('produtos').doc(p.peddioId).update({preco: num(p.preco)}).catch(function(){});
+    }
+  } catch (e) {}
+}
+
+/* ---------- folhas (formulários) ---------- */
+function abrirFolha(html){
+  var folha = document.getElementById('pl-folha');
+  var caixa = document.getElementById('pl-folha-caixa');
+  if (!folha || !caixa) return;
+  caixa.innerHTML = html + '<p class="pl-msg" id="pl-msg"></p>' +
+    '<button type="button" class="pl-btn sec" data-act="fechar-folha" style="margin-top:8px">Voltar</button>';
+  folha.hidden = false;
+  folha.onclick = function(e){ if (e.target === folha) fecharFolha(); };
+}
+function fecharFolha(){
+  var folha = document.getElementById('pl-folha');
+  if (folha) folha.hidden = true;
+  folhaAtual = null;
+}
+function msg(texto){ var m = document.getElementById('pl-msg'); if (m) m.textContent = texto; }
+function campo(id, rotulo, valor, tipo, extra){
+  return '<div class="pl-campo"><label for="' + id + '">' + rotulo + '</label>' +
+    '<input id="' + id + '" type="' + (tipo || 'text') + '" value="' + esc(valor == null ? '' : valor) + '" ' + (extra || '') + '></div>';
+}
+function opcoesItens(lista, selecionado){
+  return lista.map(function(i){
+    return '<option value="' + i.id + '"' + (i.id === selecionado ? ' selected' : '') + '>' + esc(i.nome) + '</option>';
+  }).join('');
+}
+function val(id){ var el = document.getElementById(id); return el ? el.value : ''; }
+
+function folhaVenda(prodId, lancId){
+  var l = lancId ? estado.lancamentos.find(function(x){ return x.id === lancId; }) : null;
+  var p = estado.produtos.find(function(x){ return x.id === (l ? l.itemId : prodId); }) || estado.produtos[0];
+  if (!p && !l) { abrirFolha('<h3>Vendeu o quê?</h3><p class="pl-vazio">Primeiro cadastra um item em + Novo item.</p>'); return; }
+  folhaAtual = {tipo: 'venda', lancId: lancId || null, forma: l ? (l.forma || 'pix') : 'pix'};
+  abrirFolha('<h3>' + (l ? 'Corrigir venda' : 'Vendeu o quê?') + '</h3>' +
+    '<div class="pl-campo"><label for="pl-f-item">Item</label><select id="pl-f-item">' + opcoesItens(estado.produtos, p && p.id) + '</select></div>' +
+    '<div class="pl-grade2">' +
+    campo('pl-f-qtd', 'Quantidade', l ? l.qtd : 1, 'text', 'inputmode="decimal"') +
+    campo('pl-f-preco', 'Preço', l ? num(l.preco).toFixed(2).replace('.', ',') : num(p.preco).toFixed(2).replace('.', ','), 'text', 'inputmode="decimal"') +
+    '</div>' +
+    campo('pl-f-data', 'Data', l ? l.data : hoje(), 'date') +
+    '<div class="pl-campo"><label>Como pagou</label><div class="pl-formas">' +
+    ['pix', 'dinheiro', 'cartao', 'fiado'].map(function(fm){
+      return '<button type="button" data-act="forma" data-f="' + fm + '" aria-pressed="' + (folhaAtual.forma === fm) + '">' +
+        ({pix: 'Pix', dinheiro: 'Dinheiro', cartao: 'Cartão', fiado: 'Fiado'}[fm]) + '</button>';
+    }).join('') + '</div></div>' +
+    campo('pl-f-cliente', 'Nome (se fiado)', l ? (l.cliente || '') : '') +
+    '<button type="button" class="pl-btn" data-act="salvar-venda">' + (l ? 'Salvar correção' : 'Entrou') + '</button>' +
+    (l ? '<button type="button" class="pl-btn sec" data-act="apagar-lanc" data-id="' + l.id + '" style="margin-top:8px">Apagar lançamento</button>' : ''));
+  var sel = document.getElementById('pl-f-item');
+  if (sel) sel.addEventListener('change', function(){
+    var np = estado.produtos.find(function(x){ return x.id === sel.value; });
+    var pr = document.getElementById('pl-f-preco');
+    if (np && pr && !l) pr.value = num(np.preco).toFixed(2).replace('.', ',');
+  });
+}
+function folhaGasto(lancId){
+  var l = lancId ? estado.lancamentos.find(function(x){ return x.id === lancId; }) : null;
+  folhaAtual = {tipo: 'gasto', lancId: lancId || null};
+  abrirFolha('<h3>' + (l ? 'Corrigir saída' : 'Saiu dinheiro') + '</h3>' +
+    campo('pl-f-nome', 'O quê', l ? l.nome : '') +
+    campo('pl-f-valor', 'Valor R$', l ? num(l.total).toFixed(2).replace('.', ',') : '', 'text', 'inputmode="decimal"') +
+    campo('pl-f-data', 'Data', l ? l.data : hoje(), 'date') +
+    '<button type="button" class="pl-btn" data-act="salvar-gasto">Saiu</button>' +
+    (l ? '<button type="button" class="pl-btn sec" data-act="apagar-lanc" data-id="' + l.id + '" style="margin-top:8px">Apagar lançamento</button>' : ''));
+}
+function folhaConta(){
+  folhaAtual = {tipo: 'conta'};
+  abrirFolha('<h3>Conta / fiado</h3>' +
+    '<div class="pl-campo"><label for="pl-f-tipo">Tipo</label><select id="pl-f-tipo">' +
+    '<option value="pagar">Conta a pagar</option><option value="receber">Fiado a receber</option></select></div>' +
+    campo('pl-f-nome', 'Nome', '') +
+    campo('pl-f-valor', 'Valor R$', '', 'text', 'inputmode="decimal"') +
+    campo('pl-f-venc', 'Vence em', hoje(), 'date') +
+    '<button type="button" class="pl-btn" data-act="salvar-conta">Guardar</button>');
+}
+function folhaCompra(ingId, qtdSugerida, lancId){
+  var l = lancId ? estado.lancamentos.find(function(x){ return x.id === lancId; }) : null;
+  var ing = estado.ingredientes.find(function(x){ return x.id === (l ? l.itemId : ingId); }) || estado.ingredientes[0];
+  if (!ing && !l) { abrirFolha('<h3>Chegou o quê?</h3><p class="pl-vazio">Primeiro cadastra em + Novo item que compro.</p>'); return; }
+  folhaAtual = {tipo: 'compra', lancId: lancId || null};
+  abrirFolha('<h3>' + (l ? 'Corrigir compra' : 'Chegou o quê?') + '</h3>' +
+    '<div class="pl-campo"><label for="pl-f-item">Item</label><select id="pl-f-item">' + opcoesItens(estado.ingredientes, ing && ing.id) + '</select></div>' +
+    '<div class="pl-grade2">' +
+    campo('pl-f-qtd', 'Quantidade', l ? l.qtd : (qtdSugerida || 1), 'text', 'inputmode="decimal"') +
+    campo('pl-f-preco', 'Preço de compra', l ? num(l.preco).toFixed(2).replace('.', ',') : num(ing.preco).toFixed(2).replace('.', ','), 'text', 'inputmode="decimal"') +
+    '</div>' +
+    campo('pl-f-data', 'Data', l ? l.data : hoje(), 'date') +
+    '<button type="button" class="pl-btn" data-act="salvar-compra">Chegou</button>' +
+    (l ? '<button type="button" class="pl-btn sec" data-act="apagar-lanc" data-id="' + l.id + '" style="margin-top:8px">Apagar lançamento</button>' : ''));
+}
+function folhaFornada(prodId, qtdSugerida){
+  var p = estado.produtos.find(function(x){ return x.id === prodId; }) || estado.produtos[0];
+  if (!p) { abrirFolha('<h3>Fez fornada de quê?</h3><p class="pl-vazio">Primeiro cadastra um item.</p>'); return; }
+  folhaAtual = {tipo: 'fornada'};
+  abrirFolha('<h3>Fez fornada de quê?</h3>' +
+    '<div class="pl-campo"><label for="pl-f-item">Item</label><select id="pl-f-item">' + opcoesItens(estado.produtos, p.id) + '</select></div>' +
+    campo('pl-f-qtd', 'Quantidade feita', qtdSugerida || 50, 'text', 'inputmode="decimal"') +
+    '<button type="button" class="pl-btn" data-act="salvar-fornada">Fez</button>');
+}
+function folhaPerda(){
+  folhaAtual = {tipo: 'perda'};
+  abrirFolha('<h3>Sobrou / perdeu o quê?</h3>' +
+    '<div class="pl-campo"><label for="pl-f-item">Item</label><select id="pl-f-item">' + opcoesItens(estado.produtos, null) + '</select></div>' +
+    campo('pl-f-qtd', 'Quantidade que sobrou/perdeu', 1, 'text', 'inputmode="decimal"') +
+    '<button type="button" class="pl-btn" data-act="salvar-perda">Tirar da vitrine</button>');
+}
+function folhaContar(ingId){
+  var ing = estado.ingredientes.find(function(x){ return x.id === ingId; });
+  if (!ing) return;
+  folhaAtual = {tipo: 'contar', ingId: ingId};
+  abrirFolha('<h3>Contar de verdade</h3><p class="pl-vazio">' + esc(ing.nome) + ' — no sistema tem ' +
+    fmtQtd(ing.tem) + ' ' + esc(ing.unidade) + '. Quanto tem de verdade?</p>' +
+    campo('pl-f-qtd', 'Quantidade contada', ing.tem, 'text', 'inputmode="decimal"') +
+    '<button type="button" class="pl-btn" data-act="salvar-contar">É isso que tem</button>');
+}
+function folhaNovoProduto(){
+  folhaAtual = {tipo: 'novo-produto'};
+  abrirFolha('<h3>Novo item que vendo</h3>' +
+    campo('pl-f-nome', 'Nome', '') +
+    '<div class="pl-grade2">' +
+    campo('pl-f-preco', 'Preço de venda R$', '', 'text', 'inputmode="decimal"') +
+    campo('pl-f-custo', 'Custo R$', '', 'text', 'inputmode="decimal"') + '</div>' +
+    '<div class="pl-grade2">' +
+    '<div class="pl-campo"><label for="pl-f-unidade">Unidade</label><select id="pl-f-unidade">' +
+    '<option value="unidade">unidade</option><option value="kg">kg</option><option value="litro">litro</option><option value="dúzia">dúzia</option></select></div>' +
+    campo('pl-f-estoque', 'Tem na vitrine', 0, 'text', 'inputmode="decimal"') + '</div>' +
+    campo('pl-f-validade', 'Validade', '', 'date') +
+    '<div class="pl-campo"><label for="pl-f-receita-ing">Receita: usa qual ingrediente? (opcional)</label>' +
+    '<select id="pl-f-receita-ing"><option value="">Sem receita</option>' + opcoesItens(estado.ingredientes, null) + '</select></div>' +
+    campo('pl-f-receita-qtd', 'Quanto usa por unidade feita', '', 'text', 'inputmode="decimal"') +
+    '<button type="button" class="pl-btn" data-act="salvar-novo-produto">Guardar item</button>');
+}
+function folhaNovoIngrediente(){
+  folhaAtual = {tipo: 'novo-ingrediente'};
+  abrirFolha('<h3>Novo item que compro</h3>' +
+    campo('pl-f-nome', 'Nome', '') +
+    '<div class="pl-grade2">' +
+    campo('pl-f-preco', 'Preço de compra R$', '', 'text', 'inputmode="decimal"') +
+    '<div class="pl-campo"><label for="pl-f-unidade">Unidade</label><select id="pl-f-unidade">' +
+    '<option value="kg">kg</option><option value="litro">litro</option><option value="dúzia">dúzia</option><option value="unidade">unidade</option></select></div></div>' +
+    '<div class="pl-grade2">' +
+    campo('pl-f-tem', 'Tem guardado', 0, 'text', 'inputmode="decimal"') +
+    campo('pl-f-minimo', 'Avisar quando chegar em', 0, 'text', 'inputmode="decimal"') + '</div>' +
+    campo('pl-f-uso', 'Usa por dia (se souber)', '', 'text', 'inputmode="decimal"') +
+    campo('pl-f-validade', 'Validade', '', 'date') +
+    '<button type="button" class="pl-btn" data-act="salvar-novo-ingrediente">Guardar item</button>');
+}
+function folhaPrecos(aba){
+  aba = aba || 'venda';
+  folhaAtual = {tipo: 'precos', aba: aba};
+  var linhas = '';
+  if (aba === 'venda') {
+    linhas = estado.produtos.map(function(p){
+      return '<div class="pl-preco-linha"><span class="nome">' + esc(p.nome) +
+        '<small>custo ' + brl(custoProduto(p)) + ' · margem ' + margemProduto(p) + '%</small></span>' +
+        '<button type="button" data-act="preco-menos" data-id="' + p.id + '">−</button>' +
+        '<input data-preco-folha-prod="' + p.id + '" inputmode="decimal" value="' + num(p.preco).toFixed(2).replace('.', ',') + '">' +
+        '<button type="button" data-act="preco-mais" data-id="' + p.id + '">+</button></div>';
+    }).join('') || '<p class="pl-vazio">Nenhum item ainda.</p>';
+  } else {
+    linhas = estado.ingredientes.map(function(ing){
+      var uso = usoIngrediente(ing);
+      return '<div class="pl-preco-linha"><span class="nome">' + esc(ing.nome) +
+        '<small>tem ' + fmtQtd(ing.tem) + ' ' + esc(ing.unidade) + ' · usa ' + fmtQtd(uso) + '/dia</small></span>' +
+        '<button type="button" data-act="preco-ing-menos" data-id="' + ing.id + '">−</button>' +
+        '<input data-preco-folha-ing="' + ing.id + '" inputmode="decimal" value="' + num(ing.preco).toFixed(2).replace('.', ',') + '">' +
+        '<button type="button" data-act="preco-ing-mais" data-id="' + ing.id + '">+</button></div>';
+    }).join('') || '<p class="pl-vazio">Nenhum ingrediente ainda.</p>';
+  }
+  abrirFolha('<h3>Botar preços</h3><div class="pl-abas">' +
+    '<button type="button" data-act="precos-aba" data-aba="venda" aria-selected="' + (aba === 'venda') + '">Preço de venda</button>' +
+    '<button type="button" data-act="precos-aba" data-aba="compra" aria-selected="' + (aba === 'compra') + '">Preço de compra</button></div>' +
+    linhas +
+    '<button type="button" class="pl-btn sec" data-act="' + (aba === 'venda' ? 'novo-produto' : 'novo-ingrediente') + '" style="margin-top:10px">+ Novo item</button>');
+  var caixa = document.getElementById('pl-folha-caixa');
+  caixa.querySelectorAll('[data-preco-folha-prod]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var p = estado.produtos.find(function(x){ return x.id === inp.getAttribute('data-preco-folha-prod'); });
+      if (p) { p.preco = num(inp.value); salvar(); sincronizarPrecoPeddio(p); folhaPrecos('venda'); render(); }
+    });
+  });
+  caixa.querySelectorAll('[data-preco-folha-ing]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var ing = estado.ingredientes.find(function(x){ return x.id === inp.getAttribute('data-preco-folha-ing'); });
+      if (ing) { ing.preco = num(inp.value); salvar(); folhaPrecos('compra'); render(); }
+    });
+  });
+}
+function folhaGaveta(){
+  var c = contasPeriodo();
+  folhaAtual = {tipo: 'gaveta'};
+  abrirFolha('<h3>Conferir gaveta</h3><p class="pl-vazio">Pelo sistema, sobrou ' + brl(c.sobrou) +
+    ' no período. Conta o dinheiro e lança aqui.</p>' +
+    campo('pl-f-contado', 'Quanto contou R$', '', 'text', 'inputmode="decimal"') +
+    '<button type="button" class="pl-btn" data-act="salvar-gaveta">Conferi</button>');
+}
+function folhaAjustes(){
+  folhaAtual = {tipo: 'ajustes'};
+  abrirFolha('<h3>Ajustes da planilha</h3>' +
+    campo('pl-f-meta', 'Meta de venda do dia R$', num(estado.ajustes.meta).toFixed(2).replace('.', ','), 'text', 'inputmode="decimal"') +
+    campo('pl-f-margem', 'Margem mínima %', estado.ajustes.margem, 'text', 'inputmode="numeric"') +
+    '<div class="pl-grade2">' +
+    campo('pl-f-abre', 'Abre às', estado.ajustes.abre, 'time') +
+    campo('pl-f-fecha', 'Fecha às', estado.ajustes.fecha, 'time') + '</div>' +
+    '<button type="button" class="pl-btn" data-act="salvar-ajustes">Guardar ajustes</button>' +
+    '<h3 style="margin-top:18px">Apagar item</h3>' +
+    estado.produtos.map(function(p){
+      return '<div class="pl-lanc"><span class="info"><strong>' + esc(p.nome) + '</strong><small>item que vendo</small></span>' +
+        '<button type="button" data-act="apagar-produto" data-id="' + p.id + '">Apagar</button></div>';
+    }).join('') +
+    estado.ingredientes.map(function(ing){
+      return '<div class="pl-lanc"><span class="info"><strong>' + esc(ing.nome) + '</strong><small>item que compro</small></span>' +
+        '<button type="button" data-act="apagar-ingrediente" data-id="' + ing.id + '">Apagar</button></div>';
+    }).join(''));
+}
+function folhaQuitar(contaId){
+  var ct = estado.contas.find(function(x){ return x.id === contaId; });
+  if (!ct) return;
+  var falta = Math.max(0, num(ct.valor) - num(ct.pago));
+  folhaAtual = {tipo: 'quitar', contaId: contaId};
+  abrirFolha('<h3>' + (ct.tipo === 'pagar' ? 'Pagar' : 'Receber') + ' — ' + esc(ct.nome) + '</h3>' +
+    '<p class="pl-vazio">Total ' + brl(ct.valor) + ' · já ' + (ct.tipo === 'pagar' ? 'pago' : 'recebido') +
+    ' ' + brl(ct.pago) + ' · falta ' + brl(falta) + '. Pode pagar pela metade.</p>' +
+    campo('pl-f-valor', 'Valor agora R$', falta.toFixed(2).replace('.', ','), 'text', 'inputmode="decimal"') +
+    '<button type="button" class="pl-btn" data-act="salvar-quitar">Confirmar</button>');
+}
+
+/* ---------- ações ---------- */
+function desfazerLanc(l){
+  if (!l) return;
+  if (l.tipo === 'venda') {
+    var p = estado.produtos.find(function(x){ return x.id === l.itemId; });
+    if (p) p.estoque = r2(num(p.estoque) + num(l.qtd));
+    if (l.forma === 'fiado' && l.contaId) {
+      estado.contas = estado.contas.filter(function(c){ return c.id !== l.contaId; });
+    }
+  } else if (l.tipo === 'compra') {
+    var ing = estado.ingredientes.find(function(x){ return x.id === l.itemId; });
+    if (ing) ing.tem = r2(num(ing.tem) - num(l.qtd));
+  }
+}
+function aplicarLanc(l){
+  if (l.tipo === 'venda') {
+    var p = estado.produtos.find(function(x){ return x.id === l.itemId; });
+    if (p) p.estoque = r2(num(p.estoque) - num(l.qtd));
+    if (l.forma === 'fiado') {
+      var conta = {id: uid(), tipo: 'receber', nome: 'Fiado — ' + (l.cliente || l.nome),
+        valor: num(l.total), pago: 0, vencimento: l.data, data: l.data};
+      l.contaId = conta.id;
+      estado.contas.push(conta);
+    }
+  } else if (l.tipo === 'compra') {
+    var ing = estado.ingredientes.find(function(x){ return x.id === l.itemId; });
+    if (ing) { ing.tem = r2(num(ing.tem) + num(l.qtd)); ing.preco = num(l.preco); }
+  }
+}
+function fecharERender(){ salvar(); fecharFolha(); render(); }
+
+overlay.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!btn) return;
+  var act = btn.getAttribute('data-act');
+  var id = btn.getAttribute('data-id');
+  if (act === 'voltar') { fecharPlanilha(); }
+  else if (act === 'fechar-folha') { fecharFolha(); }
+  else if (act === 'periodo') { periodo = btn.getAttribute('data-p'); carregarVendasReais(); render(); }
+  else if (act === 'porque') {
+    var box = document.getElementById('pl-porque-' + btn.getAttribute('data-i'));
+    if (box) box.hidden = !box.hidden;
+  }
+  else if (act === 'decisao') {
+    var d = decisoes()[0];
+    if (d.tipo === 'comprar') folhaCompra(d.ingId, d.qtd);
+    else if (d.tipo === 'produzir') folhaFornada(d.prodId, d.qtd);
+    else if (d.tipo === 'pagar' || d.tipo === 'cobrar') folhaQuitar(d.contaId);
+    else if (d.tipo === 'margem') folhaPrecos('venda');
+    else render();
+  }
+  else if (act === 'precos') folhaPrecos('venda');
+  else if (act === 'precos-aba') folhaPrecos(btn.getAttribute('data-aba'));
+  else if (act === 'preco-mais' || act === 'preco-menos') {
+    var p1 = estado.produtos.find(function(x){ return x.id === id; });
+    if (p1) { p1.preco = Math.max(0, r2(num(p1.preco) + (act === 'preco-mais' ? 0.10 : -0.10))); salvar(); sincronizarPrecoPeddio(p1); folhaPrecos('venda'); render(); }
+  }
+  else if (act === 'preco-ing-mais' || act === 'preco-ing-menos') {
+    var i1 = estado.ingredientes.find(function(x){ return x.id === id; });
+    if (i1) { i1.preco = Math.max(0, r2(num(i1.preco) + (act === 'preco-ing-mais' ? 0.10 : -0.10))); salvar(); folhaPrecos('compra'); render(); }
+  }
+  else if (act === 'venda') folhaVenda(null);
+  else if (act === 'vender-prod') folhaVenda(id);
+  else if (act === 'forma') {
+    if (folhaAtual) folhaAtual.forma = btn.getAttribute('data-f');
+    overlay.querySelectorAll('[data-act="forma"]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+  }
+  else if (act === 'salvar-venda') {
+    var p2 = estado.produtos.find(function(x){ return x.id === val('pl-f-item'); });
+    var qtd = num(val('pl-f-qtd')), preco = num(val('pl-f-preco'));
+    if (!p2 || qtd <= 0) { msg('Confere item e quantidade.'); return; }
+    var lanc = {id: uid(), tipo: 'venda', data: val('pl-f-data') || hoje(), itemId: p2.id,
+      nome: p2.nome, qtd: qtd, preco: preco, total: r2(qtd * preco),
+      forma: (folhaAtual && folhaAtual.forma) || 'pix', cliente: val('pl-f-cliente').trim()};
+    if (folhaAtual && folhaAtual.lancId) {
+      var antigo = estado.lancamentos.find(function(x){ return x.id === folhaAtual.lancId; });
+      desfazerLanc(antigo);
+      estado.lancamentos = estado.lancamentos.filter(function(x){ return x.id !== folhaAtual.lancId; });
+    }
+    estado.lancamentos.push(lanc); aplicarLanc(lanc); fecharERender();
+  }
+  else if (act === 'gasto') folhaGasto(null);
+  else if (act === 'salvar-gasto') {
+    var nomeG = val('pl-f-nome').trim(), valorG = num(val('pl-f-valor'));
+    if (!nomeG || valorG <= 0) { msg('Confere o quê e o valor.'); return; }
+    if (folhaAtual && folhaAtual.lancId)
+      estado.lancamentos = estado.lancamentos.filter(function(x){ return x.id !== folhaAtual.lancId; });
+    estado.lancamentos.push({id: uid(), tipo: 'gasto', data: val('pl-f-data') || hoje(), nome: nomeG, total: r2(valorG)});
+    fecharERender();
+  }
+  else if (act === 'conta') folhaConta();
+  else if (act === 'salvar-conta') {
+    var nomeC = val('pl-f-nome').trim(), valorC = num(val('pl-f-valor'));
+    if (!nomeC || valorC <= 0) { msg('Confere nome e valor.'); return; }
+    estado.contas.push({id: uid(), tipo: val('pl-f-tipo'), nome: nomeC, valor: r2(valorC),
+      pago: 0, vencimento: val('pl-f-venc') || hoje(), data: hoje()});
+    fecharERender();
+  }
+  else if (act === 'quitar') folhaQuitar(id);
+  else if (act === 'salvar-quitar') {
+    var ct = estado.contas.find(function(x){ return x.id === (folhaAtual && folhaAtual.contaId); });
+    var valorQ = num(val('pl-f-valor'));
+    if (!ct || valorQ <= 0) { msg('Confere o valor.'); return; }
+    ct.pago = r2(Math.min(num(ct.valor), num(ct.pago) + valorQ));
+    estado.lancamentos.push({id: uid(), tipo: ct.tipo === 'pagar' ? 'gasto' : 'outro',
+      data: hoje(), nome: (ct.tipo === 'pagar' ? 'Pagou ' : 'Recebeu ') + ct.nome, total: r2(valorQ)});
+    fecharERender();
+  }
+  else if (act === 'compra') folhaCompra(null);
+  else if (act === 'salvar-compra') {
+    var ing2 = estado.ingredientes.find(function(x){ return x.id === val('pl-f-item'); });
+    var qtdC = num(val('pl-f-qtd')), precoC = num(val('pl-f-preco'));
+    if (!ing2 || qtdC <= 0) { msg('Confere item e quantidade.'); return; }
+    if (folhaAtual && folhaAtual.lancId) {
+      var antigoC = estado.lancamentos.find(function(x){ return x.id === folhaAtual.lancId; });
+      desfazerLanc(antigoC);
+      estado.lancamentos = estado.lancamentos.filter(function(x){ return x.id !== folhaAtual.lancId; });
+    }
+    var lancC = {id: uid(), tipo: 'compra', data: val('pl-f-data') || hoje(), itemId: ing2.id,
+      nome: ing2.nome, qtd: qtdC, preco: precoC, total: r2(qtdC * precoC)};
+    estado.lancamentos.push(lancC); aplicarLanc(lancC); fecharERender();
+  }
+  else if (act === 'fornada') folhaFornada(null);
+  else if (act === 'salvar-fornada') {
+    var p3 = estado.produtos.find(function(x){ return x.id === val('pl-f-item'); });
+    var qtdF = num(val('pl-f-qtd'));
+    if (!p3 || qtdF <= 0) { msg('Confere item e quantidade.'); return; }
+    p3.estoque = r2(num(p3.estoque) + qtdF);
+    (p3.receita || []).forEach(function(r){
+      var ing3 = estado.ingredientes.find(function(x){ return x.id === r.ingId; });
+      if (ing3) ing3.tem = r2(num(ing3.tem) - num(r.qtd) * qtdF);
+    });
+    estado.lancamentos.push({id: uid(), tipo: 'fornada', data: hoje(), itemId: p3.id,
+      nome: p3.nome, qtd: qtdF, total: 0});
+    fecharERender();
+  }
+  else if (act === 'perda') folhaPerda();
+  else if (act === 'salvar-perda') {
+    var p4 = estado.produtos.find(function(x){ return x.id === val('pl-f-item'); });
+    var qtdP = num(val('pl-f-qtd'));
+    if (!p4 || qtdP <= 0) { msg('Confere item e quantidade.'); return; }
+    p4.estoque = r2(Math.max(0, num(p4.estoque) - qtdP));
+    estado.lancamentos.push({id: uid(), tipo: 'perda', data: hoje(), itemId: p4.id,
+      nome: p4.nome, qtd: qtdP, total: r2(qtdP * custoProduto(p4))});
+    fecharERender();
+  }
+  else if (act === 'contar-ing') folhaContar(id);
+  else if (act === 'salvar-contar') {
+    var ing4 = estado.ingredientes.find(function(x){ return x.id === (folhaAtual && folhaAtual.ingId); });
+    if (ing4) ing4.tem = num(val('pl-f-qtd'));
+    fecharERender();
+  }
+  else if (act === 'novo-produto') folhaNovoProduto();
+  else if (act === 'salvar-novo-produto') {
+    var nomeP = val('pl-f-nome').trim();
+    if (!nomeP) { msg('Bota o nome do item.'); return; }
+    var receitaIng = val('pl-f-receita-ing'), receitaQtd = num(val('pl-f-receita-qtd'));
+    estado.produtos.push({id: uid(), nome: nomeP, preco: num(val('pl-f-preco')),
+      custo: num(val('pl-f-custo')), unidade: val('pl-f-unidade'),
+      estoque: num(val('pl-f-estoque')), validade: val('pl-f-validade'),
+      receita: (receitaIng && receitaQtd > 0) ? [{ingId: receitaIng, qtd: receitaQtd}] : []});
+    fecharERender();
+  }
+  else if (act === 'novo-ingrediente') folhaNovoIngrediente();
+  else if (act === 'salvar-novo-ingrediente') {
+    var nomeI = val('pl-f-nome').trim();
+    if (!nomeI) { msg('Bota o nome do item.'); return; }
+    estado.ingredientes.push({id: uid(), nome: nomeI, preco: num(val('pl-f-preco')),
+      unidade: val('pl-f-unidade'), tem: num(val('pl-f-tem')), minimo: num(val('pl-f-minimo')),
+      usoDia: num(val('pl-f-uso')), validade: val('pl-f-validade')});
+    fecharERender();
+  }
+  else if (act === 'editar-lanc') {
+    var l2 = estado.lancamentos.find(function(x){ return x.id === id; });
+    if (!l2) return;
+    if (l2.tipo === 'venda') folhaVenda(null, id);
+    else if (l2.tipo === 'compra') folhaCompra(null, null, id);
+    else if (l2.tipo === 'gasto' || l2.tipo === 'outro') folhaGasto(id);
+    else {
+      folhaAtual = {tipo: 'apagar', lancId: id};
+      abrirFolha('<h3>' + esc(l2.nome || 'Lançamento') + '</h3>' +
+        '<p class="pl-vazio">' + esc(l2.tipo) + ' · ' + String(l2.data || '').split('-').reverse().join('/') +
+        (l2.qtd ? ' · ' + fmtQtd(l2.qtd) : '') + '</p>' +
+        '<button type="button" class="pl-btn sec" data-act="apagar-lanc" data-id="' + id + '">Apagar lançamento</button>');
+    }
+  }
+  else if (act === 'apagar-lanc') {
+    if (btn.getAttribute('data-confirm') !== '1') {
+      btn.setAttribute('data-confirm', '1');
+      btn.textContent = 'Toca de novo pra apagar';
+      return;
+    }
+    var l3 = estado.lancamentos.find(function(x){ return x.id === id; });
+    desfazerLanc(l3);
+    estado.lancamentos = estado.lancamentos.filter(function(x){ return x.id !== id; });
+    fecharERender();
+  }
+  else if (act === 'gaveta') folhaGaveta();
+  else if (act === 'salvar-gaveta') {
+    var contado = num(val('pl-f-contado'));
+    var esperado = contasPeriodo().sobrou;
+    estado.gaveta.push({data: hoje(), contado: r2(contado), esperado: esperado,
+      diferenca: r2(contado - esperado)});
+    folhaAtual = null; salvar(); render();
+    abrirFolha('<h3>Gaveta conferida</h3><p class="pl-vazio">Contou ' + brl(contado) +
+      '. Pelo sistema era ' + brl(esperado) + '. Diferença: <strong>' +
+      brl(contado - esperado) + '</strong>.</p>');
+  }
+  else if (act === 'ajustes') folhaAjustes();
+  else if (act === 'salvar-ajustes') {
+    estado.ajustes = {meta: num(val('pl-f-meta')), margem: num(val('pl-f-margem')),
+      abre: val('pl-f-abre') || '06:00', fecha: val('pl-f-fecha') || '20:00'};
+    fecharERender();
+  }
+  else if (act === 'apagar-produto' || act === 'apagar-ingrediente') {
+    if (btn.getAttribute('data-confirm') !== '1') {
+      btn.setAttribute('data-confirm', '1'); btn.textContent = 'Toca de novo pra apagar'; return;
+    }
+    if (act === 'apagar-produto') estado.produtos = estado.produtos.filter(function(x){ return x.id !== id; });
+    else estado.ingredientes = estado.ingredientes.filter(function(x){ return x.id !== id; });
+    salvar(); folhaAjustes(); render();
+  }
+  else if (act === 'backup') salvarBackup();
+  else if (act === 'restaurar') {
+    var file = document.getElementById('pl-backup-file');
+    if (file) file.click();
+  }
+  else if (act === 'exemplo') { estado = estadoExemplo(); salvar(); render(); }
+  else if (act === 'zerar') {
+    if (btn.getAttribute('data-confirm') !== '1') {
+      btn.setAttribute('data-confirm', '1');
+      btn.textContent = 'Toca de novo pra zerar tudo';
+      return;
+    }
+    estado = semearDoPeddio(estadoVazio());
+    salvar(); render();
+  }
+});
+overlay.addEventListener('change', function(e){
+  if (e.target && e.target.id === 'pl-backup-file' && e.target.files && e.target.files[0]) {
+    restaurarBackup(e.target.files[0]);
+  }
+});
+
+/* ---------- backup ---------- */
+function salvarBackup(){
+  estado.ultimoBackup = new Date().toISOString();
+  salvar();
+  var blob = new Blob([JSON.stringify({app: 'peddio-planilha', versao: 1,
+    salvoEm: estado.ultimoBackup, estado: estado}, null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'peddio-planilha-backup-' + hoje() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  render();
+}
+function restaurarBackup(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var dados = JSON.parse(String(reader.result || ''));
+      var novo = dados && dados.estado ? dados.estado : dados;
+      if (!novo || novo.v !== 1 || !Array.isArray(novo.produtos)) throw new Error('arquivo');
+      folhaAtual = {tipo: 'restaurar', novoEstado: novo};
+      abrirFolha('<h3>Restaurar backup?</h3><p class="pl-vazio">Isso troca os dados atuais da planilha pelos do arquivo' +
+        (dados.salvoEm ? ' de ' + new Date(dados.salvoEm).toLocaleString('pt-BR') : '') +
+        '. Os pedidos do Peddio não mudam.</p>' +
+        '<button type="button" class="pl-btn" data-act="confirmar-restaurar">Restaurar</button>');
+      var caixa = document.getElementById('pl-folha-caixa');
+      caixa.querySelector('[data-act="confirmar-restaurar"]').addEventListener('click', function(){
+        estado = folhaAtual.novoEstado;
+        fecharERender();
+      });
+    } catch (err) {
+      abrirFolha('<h3>Não deu pra restaurar</h3><p class="pl-vazio">Esse arquivo não é um backup da planilha.</p>');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- abrir / fechar ---------- */
+function abrirPlanilha(){
+  if (typeof ehDono === 'function' && !ehDono()) return;
+  if (!estado) carregar();
+  overlay.hidden = false;
+  overlay.scrollTop = 0;
+  render();
+  carregarVendasReais();
+}
+function fecharPlanilha(){
+  overlay.hidden = true;
+  fecharFolha();
+  if (typeof mostrarConfig === 'function') mostrarConfig('avancados');
+}
+btnAbrir.addEventListener('click', function(){
+  if (typeof fecharConfig === 'function') fecharConfig();
+  abrirPlanilha();
+});
+function atualizarVisibilidade(){
+  var dono = typeof ehDono === 'function' ? ehDono() : false;
+  btnAbrir.hidden = !dono;
+  if (!dono && !overlay.hidden) overlay.hidden = true;
+}
+atualizarVisibilidade();
+setInterval(atualizarVisibilidade, 1500);
+window.__planilhaPeddio = {abrir: abrirPlanilha, estado: function(){ return estado; },
+  contas: contasPeriodo, decisoes: decisoes};
+})();
+
 </script>
 </body>
 </html>
