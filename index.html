@@ -2358,12 +2358,55 @@ body.funcao-atendente.tela-pedidos #board{position:relative;z-index:1}
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
-if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
+/* Planilha v2: força sair da tela velha guardada no celular.
+   Limpa só Cache Storage e o service worker antigo (sw.js) uma vez.
+   Não apaga localStorage, login nem dados do Firebase e não recarrega
+   a página, para não criar loop. */
+(function(){
+  try {
+    var FLAG = 'peddio-planilha-v2-cache-limpo';
+    var jaLimpou = false;
+    try { jaLimpou = localStorage.getItem(FLAG) === '1'; } catch (e) {}
+    function registrarNovo(){
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js?v=planilha2").catch(function(){});
+      }
+    }
+    if (jaLimpou) { registrarNovo(); return; }
+    try { localStorage.setItem(FLAG, '1'); } catch (e) {}
+    var tarefas = [];
+    if (window.caches && caches.keys) {
+      tarefas.push(caches.keys().then(function(nomes){
+        return Promise.all(nomes.map(function(nome){ return caches.delete(nome); }));
+      }).catch(function(){}));
+    }
+    if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
+      tarefas.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+        return Promise.all(regs.map(function(reg){
+          var sw = reg.active || reg.waiting || reg.installing;
+          var url = sw && sw.scriptURL ? sw.scriptURL : '';
+          /* Só remove o sw.js antigo do Peddio; não mexe no SW de
+             notificações do Firebase. */
+          if (/\/sw\.js(\?|$)/.test(url)) return reg.unregister().catch(function(){});
+          if (reg.update) return reg.update().catch(function(){});
+          return null;
+        }));
+      }).catch(function(){}));
+    }
+    Promise.all(tarefas).then(registrarNovo).catch(registrarNovo);
+  } catch (e) {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js?v=planilha2").catch(function(){});
+    }
+  }
+})();
 </script>
 <style id="planilha-css">
 /* ===== Planilha inteligente (só dono, dentro das Configurações) ===== */
 #planilha-overlay{position:fixed;inset:0;z-index:9998;overflow-y:auto;overflow-x:hidden;background:#000;color:#fff;padding:14px 12px calc(30px + env(safe-area-inset-bottom,0px));font-family:system-ui,-apple-system,Arial,sans-serif}
 #planilha-overlay[hidden]{display:none}
+#btn-config-planilha.somente-dono-visivel{display:flex!important;visibility:visible!important;opacity:1!important}
+#btn-config-planilha.somente-dono-oculto{display:none!important}
 #planilha-overlay *{box-sizing:border-box}
 .pl-wrap{max-width:560px;margin:0 auto}
 .pl-topo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -2669,11 +2712,11 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
         </span>
         <span class="config-seta" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="config-item" id="btn-config-planilha" aria-label="Abrir a Planilha" hidden>
+      <button type="button" class="config-item somente-dono-oculto" id="btn-config-planilha" data-versao="planilha-v2" aria-label="Abrir a Planilha" hidden>
         <span class="config-ico" aria-hidden="true">📊</span>
         <span class="config-texto">
           <span class="config-nome">Planilha</span>
-          <span class="config-desc">Entrou, saiu, comprou e sobrou · só dono</span>
+          <span class="config-desc">Entrou, saiu, comprou e sobrou · só dono · novo</span>
         </span>
         <span class="config-seta" aria-hidden="true">›</span>
       </button>
@@ -2687,6 +2730,55 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").ca
       </button>
     </div>
     <button type="button" class="config-fechar" id="btn-voltar-config-avancados">← Voltar</button>
+    <script>
+    /* Entrada da Planilha refeita (v2), independente dos outros scripts.
+       Regra única: modo dono, igual ao Resumo do dia, em qualquer plano
+       (Básico, Plus e Pro). Se o Resumo está visível, a Planilha aparece
+       junto, sem depender só do atributo hidden. */
+    (function(){
+      function donoLigado(){
+        try { return localStorage.getItem('martins-login-sempre-v3') === '1'; }
+        catch (e) { return false; }
+      }
+      function resumoVisivel(){
+        var r = document.getElementById('btn-config-resumo');
+        if (!r || r.hidden) return false;
+        try { return getComputedStyle(r).display !== 'none'; } catch (e) { return true; }
+      }
+      function atualizarEntradaPlanilha(){
+        try {
+          var btn = document.getElementById('btn-config-planilha');
+          if (!btn) return;
+          var mostrar = donoLigado() || resumoVisivel();
+          btn.classList.toggle('somente-dono-visivel', mostrar);
+          btn.classList.toggle('somente-dono-oculto', !mostrar);
+          if (mostrar) {
+            btn.removeAttribute('hidden');
+            btn.style.display = 'flex';
+          } else {
+            btn.setAttribute('hidden', '');
+            btn.style.display = 'none';
+            var ov = document.getElementById('planilha-overlay');
+            if (ov) ov.hidden = true;
+          }
+        } catch (e) {}
+      }
+      window.__peddioAtualizarEntradaPlanilha = atualizarEntradaPlanilha;
+      atualizarEntradaPlanilha();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', atualizarEntradaPlanilha);
+      }
+      setInterval(atualizarEntradaPlanilha, 400);
+      document.addEventListener('click', function(ev){
+        var t = ev.target;
+        var btn = t && t.closest ? t.closest('#btn-config-planilha') : null;
+        if (!btn) return;
+        if (!donoLigado() && !resumoVisivel()) {
+          ev.preventDefault(); ev.stopPropagation(); atualizarEntradaPlanilha();
+        }
+      }, true);
+    })();
+    </script>
     </div>
   </div>
 </div>
@@ -3192,7 +3284,16 @@ function aplicarVisualLimpo(){
   const btnResumo = document.getElementById('btn-config-resumo');
   if (btnResumo) btnResumo.hidden = !ehDono();
   const btnPlanilha = document.getElementById('btn-config-planilha');
-  if (btnPlanilha) btnPlanilha.hidden = !ehDono();
+  if (btnPlanilha) {
+    const mostrarPlanilha = ehDono();
+    btnPlanilha.hidden = !mostrarPlanilha;
+    btnPlanilha.classList.toggle('somente-dono-visivel', mostrarPlanilha);
+    btnPlanilha.classList.toggle('somente-dono-oculto', !mostrarPlanilha);
+    btnPlanilha.style.display = mostrarPlanilha ? 'flex' : 'none';
+  }
+  if (window.__peddioAtualizarEntradaPlanilha) {
+    try { window.__peddioAtualizarEntradaPlanilha(); } catch (e) {}
+  }
   if (!ehDono()) {
     const ovPlanilha = document.getElementById('planilha-overlay');
     if (ovPlanilha && !ovPlanilha.hidden) ovPlanilha.hidden = true;
@@ -3236,6 +3337,9 @@ carregarCorTelas();
 function mostrarConfig(aba){
   limparVozPedido(); /* saiu da tela da Atendente: para de ouvir */
   aplicarVisualLimpo();
+  if (window.__peddioAtualizarEntradaPlanilha) {
+    try { window.__peddioAtualizarEntradaPlanilha(); } catch (e) {}
+  }
   const inicio = document.getElementById('config-inicio');
   const avancados = document.getElementById('config-avancados');
   const abrirAvancados = aba === 'avancados';
@@ -8396,12 +8500,20 @@ function restaurarBackup(file){
 
 /* ---------- abrir / fechar ---------- */
 function abrirPlanilha(){
-  if (typeof ehDono === 'function' && !ehDono()) return;
-  if (!estado) carregar();
+  try { if (typeof ehDono === 'function' && !ehDono()) return; } catch (e) {}
   overlay.hidden = false;
   overlay.scrollTop = 0;
-  render();
-  carregarVendasReais();
+  try {
+    if (!estado) carregar();
+    render();
+  } catch (e) {
+    overlay.innerHTML = '<div class="pl-wrap"><div class="pl-topo">' +
+      '<button type="button" class="pl-voltar" data-act="voltar">← Voltar</button>' +
+      '<h2 class="pl-titulo">Plani<span>lha</span></h2></div>' +
+      '<p>Não consegui abrir os números agora. Fecha e abre de novo; ' +
+      'seus dados continuam guardados.</p></div>';
+  }
+  try { carregarVendasReais(); } catch (e) {}
 }
 function fecharPlanilha(){
   overlay.hidden = true;
@@ -8413,12 +8525,24 @@ btnAbrir.addEventListener('click', function(){
   abrirPlanilha();
 });
 function atualizarVisibilidade(){
-  var dono = typeof ehDono === 'function' ? ehDono() : false;
-  btnAbrir.hidden = !dono;
-  if (!dono && !overlay.hidden) overlay.hidden = true;
+  try {
+    var dono = false;
+    try { dono = typeof ehDono === 'function' ? ehDono() : false; } catch (e) {}
+    if (!dono) {
+      var r = document.getElementById('btn-config-resumo');
+      if (r && !r.hidden) {
+        try { dono = getComputedStyle(r).display !== 'none'; } catch (e) { dono = true; }
+      }
+    }
+    btnAbrir.hidden = !dono;
+    btnAbrir.classList.toggle('somente-dono-visivel', dono);
+    btnAbrir.classList.toggle('somente-dono-oculto', !dono);
+    btnAbrir.style.display = dono ? 'flex' : 'none';
+    if (!dono && !overlay.hidden) overlay.hidden = true;
+  } catch (e) {}
 }
-atualizarVisibilidade();
-setInterval(atualizarVisibilidade, 1500);
+try { atualizarVisibilidade(); } catch (e) {}
+setInterval(atualizarVisibilidade, 700);
 window.__planilhaPeddio = {abrir: abrirPlanilha, estado: function(){ return estado; },
   contas: contasPeriodo, decisoes: decisoes};
 })();
